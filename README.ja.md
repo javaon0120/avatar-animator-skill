@@ -1,0 +1,148 @@
+<p align="center"><img src="skills/avatar-animator/persona-mcp/assets/drop.svg" width="64" height="64" alt=""></p>
+
+<h1 align="center">Avatar Animator</h1>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <strong>日本語</strong> · <a href="README.ko.md">한국어</a><br>
+  <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.ru.md">Русский</a>
+</p>
+
+<p align="center">
+  <strong>AI で SVG キャラクターに命を吹き込もう。</strong><br>
+  デザイナーと開発者のためのエージェントスキルです。動きを言葉で伝え、ブラウザで確認し、React や Web SDK でアプリに組み込めます。
+</p>
+
+<p align="center">
+  <a href="#はじめに">はじめに</a> ·
+  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">デモを見る</a> ·
+  <a href="#主な機能">主な機能</a> ·
+  <a href="#活用例">活用例</a> ·
+  <a href="#ドキュメント">ドキュメント</a>
+</p>
+
+![紫の四角がウインクし、緑の芽が跳ね、オレンジのしずくが首をかしげる。](docs/assets/guide/hello.webp)
+
+## 作例
+
+[**デモを見る · 0:43**](https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4) — 形を選び、オリジナルのしぐさを作り、チャット画面に登場させるまでをご覧ください。
+
+ひとつの芽に、3つの反応。メッセージが届くと跳ね、更新中はくるりと回り、作業が終わると笑います。
+
+![同じ芽が跳ねる、回る、笑う様子を並べて比較。](docs/assets/guide/motions.webp)
+
+## 主な機能
+
+### 好きな形と色を選ぶ
+
+ツールバーの5種類の形から選ぶか、自分の SVG を読み込みます。色を選んだら、キャラクターをドラッグして角度を変えてみましょう。
+
+![オレンジのしずく、紫の四角、黄色の三角、青い丸、ピンクの八角形。](docs/assets/guide/shapes.png)
+
+芽を試すには [sprout.svg](docs/assets/guide/sprout.svg) を保存し、**+** から開きます。色を `#25BD88` に設定し、**Happy** を再生してください。
+
+![芽の輪郭に目が付き、笑顔になるまで。](docs/assets/guide/import.png)
+
+### しぐさで個性を出す
+
+同じキャラクターで **Listening**、**Thinking**、**Speaking** を試すと、視線と首の動きだけで話す順番が伝わります。キャンバスの下には **17種類の標準モーション** があり、**Peek**、**Acknowledge**、**Doze** の3つの作例も編集できます。
+
+### AI と動きを作る
+
+チャットの左側に届いたメッセージを読んでうなずく動きを作ります。先に視線を動かすと、何に気づいたのかが自然に伝わります。
+
+> Quick glance という名前で2秒のループを作って。まず目だけ左に向け、次に顔を左に向けて。正面に戻って一度うなずいて。今のキャラクターで再生して。
+
+### 対話で調整する
+
+読む時間が短すぎたら、元の動きと比べられるよう別名で保存しましょう。
+
+> 2つ目は Long glance として保存して。左を向いたまま0.5秒長く待って。うなずく速さは変えず、最後の間を短くして。
+
+![左の芽がうなずき、右の芽はさらに0.5秒待ってうなずく。](docs/assets/guide/timing.webp)
+
+左の芽がうなずくとき、右の芽はまだ読んでいます。どちらのループも同時に終わります。
+
+同じ動きを再現するには、[Quick glance](docs/assets/guide/quick-glance.json) と [Long glance](docs/assets/guide/long-glance.json) のキーフレームをエージェントに渡し、それぞれ `save_motion` で保存するよう頼みます。
+
+### 書き出して使う
+
+試作にはループ動画を、アプリには **React** または **Web SDK** を使えます。どちらのパッケージにもオフラインプレビューと単独で動くプレーヤーが付属します。
+
+<p align="center"><img src="docs/assets/guide/export.png" width="740" alt="書き出しパネルで透明な1024 × 1024のPNGを選択。"></p>
+
+## 活用例
+
+**音声アシスタントの状態を伝える。** 会話の状態とプレーヤーを連動させます。マイクがオンなら `listen`、話し終えたら `think`、応答の読み上げ中は `talk`、終了後は `idle` に戻します。
+
+| 場面 | 使い方 |
+| --- | --- |
+| ウェブサイト | ヘルプを開くと顔を出し、質問を送信するとうなずきます。 |
+| 操作への反応 | アップロード中は **Working**、成功時は **Happy**、再試行の案内には **Confused**。 |
+| スタンプやSNS | ウインクをループ GIF にしたり、製品紹介に短い MP4 を添えたりできます。 |
+
+## はじめに
+
+[Node.js 22+](https://nodejs.org/)、最新のブラウザ、ローカルコマンドを実行できる AI エージェントが必要です。
+
+**1. プロジェクトのディレクトリでスキルをインストール**
+
+```bash
+npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+```
+
+**2. 同じプロジェクトで新しい会話を始め、キャンバスを開く**
+
+> Avatar Animator を開いてキャンバスを見せて。
+
+ブラウザが自動で開かない場合は、エージェントが返したローカル URL を開いてください。
+
+**3. 同じ会話で最初のしぐさを作る**
+
+> オレンジのしずくに上を向かせて、2回まばたきしてから、うれしそうに軽く跳ねさせて。Hello という名前で保存し、ループ再生して。
+
+## ドキュメント
+
+[スキル仕様（英語）](skills/avatar-animator/SKILL.md) · [操作ガイド（中国語）](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [問題を報告](https://github.com/javaon0120/avatar-animator-skill/issues)
+
+<details>
+<summary>対応クライアントとローカル設定</summary>
+
+ブラウザと同じ端末でスキルを読み込み、Node.js コマンドを実行できるエージェントを使います。`persona` MCP サーバーに接続すればツールを直接呼び出せます。OpenCode の専用プラグインでは `/avatar` も使えます。下書きはブラウザに保存され、エージェントが取得した設定やプレビューは会話に含まれる場合があります。
+
+</details>
+
+<details>
+<summary>書き出し形式とブラウザの対応状況</summary>
+
+| 用途 | Export での選択 |
+| --- | --- |
+| 静止画 | 透過した現在のフレームは **PNG**、元の輪郭は **SVG**。 |
+| 動画 | ループ用の **GIF** と動画用の **MP4** は白背景。**WebM** は透過に対応。 |
+| アプリ連携 | **Web SDK** または **React** の `index.html` でオフライン確認後、状態を `idle`、`think`、`nod` などに割り当てます。 |
+| バックアップ | **JSON** に設定と独自モーションを保存します。 |
+
+動画の書き出しはブラウザで利用できるエンコーダーに依存します。
+
+</details>
+
+<details>
+<summary>AI なしでも試せますか？</summary>
+
+```bash
+git clone https://github.com/javaon0120/avatar-animator-skill.git
+cd avatar-animator-skill
+node skills/avatar-animator/persona-mcp/server.mjs --ensure
+```
+
+表示された URL を開き、キャンバス下の **Thinking** を選びます。
+
+</details>
+
+<details>
+<summary>どんな SVG が適していますか？</summary>
+
+背景が透明なひとつのシルエットを使い、中央に目を置く余白を残します。[sprout.svg](docs/assets/guide/sprout.svg) を参考にしてください。
+
+</details>
+
+**ライセンス** — 現在、リポジトリ全体のライセンスは明示されていません。依存関係については[第三者のライセンス表記](skills/avatar-animator/persona-mcp/THIRD-PARTY.txt)をご覧ください。

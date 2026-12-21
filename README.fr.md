@@ -1,0 +1,148 @@
+<p align="center"><img src="skills/avatar-animator/persona-mcp/assets/drop.svg" width="64" height="64" alt=""></p>
+
+<h1 align="center">Avatar Animator</h1>
+
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a><br>
+  <a href="README.es.md">Español</a> · <strong>Français</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.ru.md">Русский</a>
+</p>
+
+<p align="center">
+  <strong>Donnez vie à vos personnages SVG avec l’IA.</strong><br>
+  Une compétence pour agents IA destinée aux équipes de design et de développement. Décrivez le mouvement, vérifiez le résultat dans votre navigateur et intégrez la mascotte à votre application avec React ou le SDK web.
+</p>
+
+<p align="center">
+  <a href="#premiers-pas">Premiers pas</a> ·
+  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">Voir la démo</a> ·
+  <a href="#fonctionnalités">Fonctionnalités</a> ·
+  <a href="#cas-pratiques">Cas pratiques</a> ·
+  <a href="#documentation">Documentation</a>
+</p>
+
+![Un carré violet fait un clin d’œil, une pousse verte bondit et une goutte orange penche la tête.](docs/assets/guide/hello.webp)
+
+## Galerie
+
+[**Voir la démo · 0:43**](https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4) — Suivez la création d’une mascotte, du choix de la forme à son premier geste personnalisé dans une messagerie.
+
+Une pousse, trois réactions. Elle saute à l’arrivée d’un message, tourne pendant l’actualisation et sourit une fois la tâche terminée.
+
+![La même pousse saute, tourne et sourit.](docs/assets/guide/motions.webp)
+
+## Fonctionnalités
+
+### Choisissez son apparence
+
+Choisissez une des cinq formes de la barre d’outils ou importez votre SVG. Sélectionnez une couleur et faites glisser le personnage pour le voir sous différents angles.
+
+![Goutte orange, carré violet, triangle jaune, cercle bleu et octogone rose.](docs/assets/guide/shapes.png)
+
+Enregistrez [sprout.svg](docs/assets/guide/sprout.svg) et ouvrez le fichier avec **+**. Réglez la couleur sur `#25BD88` et lancez **Happy**.
+
+![La silhouette de la pousse prend vie avec des yeux puis un sourire.](docs/assets/guide/import.png)
+
+### Donnez-lui du caractère
+
+Essayez **Listening**, **Thinking** et **Speaking**. Le regard et les mouvements de tête indiquent à qui revient la parole. Sous la zone de dessin, vous trouverez **17 mouvements prédéfinis**. Vous pouvez aussi modifier **Peek**, **Acknowledge** et **Doze**.
+
+### Créez un geste avec l’IA
+
+Imaginez un assistant qui lit un message à gauche puis hoche la tête. En dirigeant d’abord son regard, vous montrez ce qui a attiré son attention.
+
+> Crée une boucle de deux secondes appelée Quick glance. Déplace d’abord les yeux vers la gauche, puis tourne la tête. Reviens de face et hoche la tête une fois. Joue cette animation sur le personnage actuel.
+
+### Affinez le mouvement en dialoguant
+
+Si le personnage se détourne trop vite pour lire le message, demandez une variante et conservez l’original pour les comparer.
+
+> Enregistre une deuxième version sous le nom Long glance. Garde la tête tournée une demi-seconde de plus. Conserve la vitesse du hochement de tête et raccourcis la pause finale.
+
+![La pousse de droite hoche la tête une demi-seconde après celle de gauche.](docs/assets/guide/timing.webp)
+
+La pousse de droite lit encore quand celle de gauche hoche la tête. Les deux boucles se terminent en même temps.
+
+Pour reproduire la comparaison, donnez à l’agent les images clés de [Quick glance](docs/assets/guide/quick-glance.json) et [Long glance](docs/assets/guide/long-glance.json) et demandez-lui d’enregistrer chaque mouvement avec `save_motion`.
+
+### Exportez votre création
+
+Exportez une boucle pour une maquette ou intégrez le personnage avec **React** ou le **Web SDK**. Les deux options incluent un aperçu hors ligne et un lecteur indépendant du studio.
+
+<p align="center"><img src="docs/assets/guide/export.png" width="740" alt="Export d’un PNG transparent de 1024 × 1024 pixels."></p>
+
+## Cas pratiques
+
+**Montrez quand l’assistant vocal écoute.** Reliez le lecteur aux états de la conversation. Utilisez `listen` quand le micro est ouvert, `think` quand la personne finit de parler, `talk` pendant la réponse et `idle` à la fin.
+
+| Contexte | Exemple |
+| --- | --- |
+| Site interactif | La mascotte se montre à l’ouverture de l’aide et hoche la tête à l’envoi d’une question. |
+| Suivi des actions | Lancez **Working** pendant l’envoi, **Happy** en cas de succès et **Confused** pour inviter à réessayer. |
+| Réseaux sociaux | Exportez un clin d’œil en GIF animé ou ajoutez un court MP4 à une annonce. |
+
+## Premiers pas
+
+Il vous faut [Node.js 22+](https://nodejs.org/), un navigateur récent et un agent IA capable d’exécuter des commandes locales.
+
+**1. Installez la compétence depuis le dossier du projet**
+
+```bash
+npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+```
+
+**2. Ouvrez la zone de dessin dans une nouvelle session du même projet**
+
+> Ouvre Avatar Animator et montre-moi la zone de dessin.
+
+Si le navigateur ne s’ouvre pas, suivez l’URL locale fournie par l’agent.
+
+**3. Créez votre premier geste dans cette session**
+
+> Fais lever les yeux à la goutte orange, puis fais-la cligner des yeux deux fois et faire un petit bond de joie. Enregistre le geste sous le nom Hello et joue-le en boucle.
+
+## Documentation
+
+[Référence en anglais](skills/avatar-animator/SKILL.md) · [Guide en chinois](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [Signaler un problème](https://github.com/javaon0120/avatar-animator-skill/issues)
+
+<details>
+<summary>Clients compatibles et configuration locale</summary>
+
+L’agent doit charger la compétence et exécuter Node.js sur la même machine que le navigateur. Avec le serveur MCP `persona`, il peut appeler les outils directement. L’extension OpenCode ajoute `/avatar`. Le navigateur conserve les brouillons. Les réglages et aperçus demandés par l’agent peuvent figurer dans la conversation.
+
+</details>
+
+<details>
+<summary>Formats d’export et compatibilité</summary>
+
+| Besoin | Option dans Export |
+| --- | --- |
+| Image fixe | **PNG** pour l’image actuelle avec transparence ou **SVG** pour le contour d’origine. |
+| Animation | **GIF** en boucle et **MP4** sur fond blanc. **WebM** conserve la transparence. |
+| Application | Avec **Web SDK** ou **React**, ouvrez `index.html` hors ligne puis associez les états à `idle`, `think` et `nod`. |
+| Sauvegarde | **JSON** conserve les réglages et les mouvements personnalisés. |
+
+L’export vidéo dépend des encodeurs disponibles dans votre navigateur.
+
+</details>
+
+<details>
+<summary>Puis-je essayer le studio sans IA ?</summary>
+
+```bash
+git clone https://github.com/javaon0120/avatar-animator-skill.git
+cd avatar-animator-skill
+node skills/avatar-animator/persona-mcp/server.mjs --ensure
+```
+
+Ouvrez l’URL affichée et choisissez **Thinking** sous la zone de dessin.
+
+</details>
+
+<details>
+<summary>Quel type de SVG choisir ?</summary>
+
+Privilégiez une silhouette unique sur fond transparent avec de la place au centre pour les yeux, comme dans [sprout.svg](docs/assets/guide/sprout.svg).
+
+</details>
+
+**Licence** — Le dépôt ne précise pas encore de licence pour l’ensemble du projet. Consultez les [mentions relatives aux composants tiers](skills/avatar-animator/persona-mcp/THIRD-PARTY.txt) pour les dépendances.

@@ -3,6 +3,11 @@
 <h1 align="center">Avatar Animator</h1>
 
 <p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a><br>
+  <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.ru.md">Русский</a>
+</p>
+
+<p align="center">
   <strong>Bring your SVG characters to life with AI.</strong><br>
   An agent skill for designers and developers. Describe how your mascot should move,<br>
   preview it in your browser, and bring it into your app with React or the Web SDK.
@@ -13,8 +18,7 @@
   <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">Watch the demo</a> ·
   <a href="#features">Features</a> ·
   <a href="#use-cases">Use cases</a> ·
-  <a href="#documentation">Docs</a> ·
-  <a href="skills/avatar-animator/README.md">中文指南</a>
+  <a href="#documentation">Docs</a>
 </p>
 
 ![A purple square winks, a green sprout bounces, and an orange drop tilts its head.](docs/assets/guide/hello.webp)
