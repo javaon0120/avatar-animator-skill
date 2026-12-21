@@ -1,106 +1,59 @@
-<div align="center">
-
 # Avatar Animator
 
-**Create, animate, and export expressive SVG characters by talking to your AI agent.**
+**Turn a simple SVG into an animated mascot you can direct by chatting with your AI agent.**
 
-Shape a character, give it a personality, and turn a simple idea into a looping motion — without learning animation software.
+Give it a flat or plush look, describe how it should move, then preview the result in a local browser studio. Export a video for your launch or a React component for your app.
 
-[![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933)](#requirements)
-[![Agent Skill](https://img.shields.io/badge/Agent-Skill-111111)](#how-it-works)
-[![skills.sh](https://img.shields.io/badge/skills.sh-Listed-black)](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator)
+[Try it in your project ↓](#quick-start)
 
-<img src="docs/assets/plush-demo.gif" width="400" alt="A plush orange character peeks, blinks, dozes off, and wakes up">
+![The same orange mascot in flat and plush styles dozes off, then wakes with a start.](docs/assets/flat-and-plush.gif)
 
-*Peek, blink, doze, wake — made in one session.*
-
-</div>
-
-## What is Avatar Animator?
-
-Avatar Animator is an **AI-native animation studio for tiny SVG characters**.
-
-Instead of learning a timeline from scratch, you describe what you want in plain language — "make it orange and plush", "look left, pause, then nod" — and your agent handles the canvas. You can refine the character visually, scrub through the motion, and export it as ready-to-use assets.
-
-It works as a standard Agent Skill (`SKILL.md`) and runs locally in your browser. The character editor, animation canvas, and export pipeline are all in one package.
-
-## What you can do
-
-- **Start from any shape** — Use a built-in shape or bring your own transparent SVG.
-- **Make it feel alive** — Switch between flat and plush materials, and adjust color, eyes, fur, shading, and proportions.
-- **Direct motion by conversation** — Peeks, nods, blinks, dozes, wake-ups, or your own keyframed performances.
-- **Reuse a consistent personality** — Save expressions, motions, and project versions you can revisit.
-- **Ship the result** — Export images, videos, a Web SDK, a React component, or raw project JSON.
-
-## See the canvas
-
-<img src="docs/assets/canvas.png" width="820" alt="The Avatar Animator canvas with a character in the center and motion options along the bottom">
-
-Adjust the character by hand or ask your agent to change something specific. The studio runs locally in your browser, and drafts are saved in the browser.
+*Same character, same motion. Flat on the left, plush on the right.*
 
 ## Quick start
 
-### Requirements
-
-- Node.js 22 or newer
-- A modern browser on the same machine
-- An agent that supports MCP tools or can run local commands, such as Claude Code, Codex, or OpenCode
-
-### Install
+You’ll need Node.js 22+, a modern browser, and an agent that can run local commands. No separate `npm install` is needed.
 
 ```bash
 npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 ```
 
-Then ask your agent:
+Open a new session in the project where you installed the skill and ask:
 
-> Open Avatar Animator. Make the character orange and plush, then create a motion where it looks left, gets sleepy, falls asleep, and wakes up with a start. Call it "Doze and Wake".
+> Open Avatar Animator. Make the character orange and plush, then play Doze on a loop.
 
-Your agent will start the local editor and open the canvas in your browser.
+Open the canvas link if it doesn’t open automatically. You’ll see the mascot drift off and wake up. To make your own motion, try: “Look up-left, pause, then smile and nod.”
 
 <details>
-<summary><strong>Prefer to run the studio directly?</strong></summary>
+<summary>Try the studio without an AI agent</summary>
 
 ```bash
-node skills/avatar-animator/persona-mcp/server.mjs --start
+git clone https://github.com/javaon0120/avatar-animator-skill.git
+cd avatar-animator-skill
+node skills/avatar-animator/persona-mcp/server.mjs --ensure
 ```
 
-Runtime files are bundled, so no separate `npm install` is required.
+Open the printed URL in your browser and select **Thinking** in the motion bar.
 
 </details>
 
-## Export anywhere
+## From SVG to mascot
 
-| Format | What it's for |
-|---|---|
-| **PNG / SVG** | Static previews, illustrations, and favicons |
-| **GIF / MP4 / WebM** | Demos, social posts, docs, and launch pages |
-| **Web SDK / React** | Embedding a character in a product or agent UI |
-| **JSON** | Saving, sharing, and editing the full project |
+- **Make it yours.** Pick a built-in shape or import a transparent SVG silhouette. Change the color, eyes, and material without starting over.
+- **Give it something to do.** Start with a built-in motion, or describe a new one and refine it on the canvas. This is a character animator, not a general-purpose SVG timeline editor.
+- **Put it in your project.** Export PNG or SVG for still assets, or GIF, MP4, or WebM for motion. Use the Web SDK or React export to make your mascot respond to states like idle or thinking. Export JSON to keep editing later. Video support depends on your browser’s encoders.
 
-When you embed the result, map your app's state to a motion: `idle`, `think`, and `nod` are always available, and custom motions live in the exported project.
+<details>
+<summary>See the studio</summary>
 
-## How it works
+![Avatar Animator’s browser studio, with shape and color controls and a row of motion presets.](docs/assets/canvas.png)
 
-Avatar Animator has two layers:
+</details>
 
-1. **A local visual studio** — shape, material, eyes, motions, keyframes, and export.
-2. **An Agent Skill** — lets your agent operate the studio through natural language.
+## Project notes
 
-The Skill uses the `persona` MCP server when your client supports it, and falls back to the same API through local commands. Characters are plain SVG geometry, so everything stays editable and exportable.
+This repository distributes the **v1.8.1** skill bundle. The studio runs locally, and drafts are stored in your browser. When you use an AI agent, the canvas state and previews it requests can enter that session.
 
-## Good to know
+[View on skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [Agent instructions](skills/avatar-animator/SKILL.md) · [Detailed guide (中文)](skills/avatar-animator/README.md) · [Report an issue](https://github.com/javaon0120/avatar-animator-skill/issues)
 
-- The editor runs locally, and draft state is saved in the browser.
-- Direct SVG import uses transparency to extract a clean silhouette.
-- Video export depends on the browser's supported encoders.
-- Full setup and manual workflow: [`skills/avatar-animator/README.md`](skills/avatar-animator/README.md).
-- Agent instructions: [`skills/avatar-animator/SKILL.md`](skills/avatar-animator/SKILL.md) and [`references/motion-reference.md`](skills/avatar-animator/references/motion-reference.md).
-
-## Contributing
-
-Ideas, bug reports, and new character examples are welcome. If Avatar Animator helps you make something, open an issue or share what you built — it helps this project grow.
-
-## Third-party notices
-
-The package includes third-party components and assets. See [`THIRD-PARTY.txt`](skills/avatar-animator/persona-mcp/THIRD-PARTY.txt) for details.
+[Third-party notices](skills/avatar-animator/persona-mcp/THIRD-PARTY.txt) cover bundled dependencies and assets. This repository does not currently declare a project-wide license.
