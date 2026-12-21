@@ -7,10 +7,10 @@
 <p align="center"><strong>Turn an SVG into an animated mascot. Tell your AI agent how it should move.</strong></p>
 
 <p align="center">
-  <a href="docs/assets/avatar-animator-demo.mp4"><img src="docs/assets/avatar-animator-preview.webp" width="960" alt="Avatar Animator product preview: a character changes shape, performs a custom nod, and is exported for a chat interface." /></a>
+  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4"><img src="docs/assets/avatar-animator-preview.webp" width="960" alt="Watch the Avatar Animator demo: a character changes shape, performs a custom nod, and appears in a chat interface." /></a>
 </p>
 
-<p align="center"><a href="docs/assets/avatar-animator-demo.mp4">Watch the full 43-second demo</a></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">Watch the full demo · 43 sec</a></p>
 
 ## What you can do
 
