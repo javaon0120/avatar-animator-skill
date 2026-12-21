@@ -1,0 +1,96 @@
+{
+  "id": "user_glance500",
+  "label": "Long glance",
+  "loop": true,
+  "durationMs": 2000,
+  "keyframes": [
+    {
+      "atMs": 0,
+      "values": {
+        "lookX": 0,
+        "yaw": 0,
+        "roll": 0,
+        "pitch": 0,
+        "lift": 0,
+        "blink": 0
+      }
+    },
+    {
+      "atMs": 200,
+      "values": {
+        "lookX": -0.65,
+        "yaw": 0,
+        "roll": 0,
+        "pitch": 0,
+        "lift": 0,
+        "blink": 0
+      }
+    },
+    {
+      "atMs": 480,
+      "values": {
+        "lookX": -0.65,
+        "yaw": -22,
+        "roll": -12,
+        "pitch": 0,
+        "lift": 0,
+        "blink": 0
+      }
+    },
+    {
+      "atMs": 1030,
+      "values": {
+        "lookX": -0.65,
+        "yaw": -22,
+        "roll": -12,
+        "pitch": 0,
+        "lift": 0,
+        "blink": 0
+      }
+    },
+    {
+      "atMs": 1290,
+      "values": {
+        "lookX": 0,
+        "yaw": 0,
+        "roll": 0,
+        "pitch": 0,
+        "lift": 0,
+        "blink": 0
+      }
+    },
+    {
+      "atMs": 1460,
+      "values": {
+        "lookX": 0,
+        "yaw": 0,
+        "roll": 0,
+        "pitch": -23,
+        "lift": -17,
+        "blink": 1
+      }
+    },
+    {
+      "atMs": 1680,
+      "values": {
+        "lookX": 0,
+        "yaw": 0,
+        "roll": 0,
+        "pitch": 5,
+        "lift": 0,
+        "blink": 0
+      }
+    },
+    {
+      "atMs": 1850,
+      "values": {
+        "lookX": 0,
+        "yaw": 0,
+        "roll": 0,
+        "pitch": 0,
+        "lift": 0,
+        "blink": 0
+      }
+    }
+  ]
+}
