@@ -1,57 +1,121 @@
+<p align="center"><img src="skills/avatar-animator/persona-mcp/assets/drop.svg" width="64" height="64" alt=""></p>
+
 <h1 align="center">Avatar Animator</h1>
 
 <p align="center">
-  <strong>Turn an SVG into an animated mascot with your AI agent.</strong><br>
-  Describe a gesture, preview it in your browser, then export a clip or a React component.
+  <strong>Bring your SVG characters to life with AI.</strong><br>
+  An agent skill for designers and developers. Describe how your mascot should move,<br>
+  preview it in your browser, and bring it into your app with React or the Web SDK.
 </p>
 
 <p align="center">
-  <a href="#install-the-skill">Install the skill</a> ·
-  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">Watch the 43-second demo</a> ·
+  <a href="#getting-started">Install the skill</a> ·
+  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">Watch the demo</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#use-cases">Use cases</a> ·
+  <a href="#documentation">Docs</a> ·
   <a href="skills/avatar-animator/README.md">中文指南</a>
 </p>
 
 ![A purple square winks, a green sprout bounces, and an orange drop tilts its head.](docs/assets/guide/hello.webp)
 
-## 01 · Try a motion
+## Showcase
 
-Pick a motion below the canvas. Click it again to stop. Try **Bounce** for a new message, **Spin** for a refresh, or **Happy** when a task finishes.
+[**Watch the full demo · 43 seconds**](https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4) — Follow a mascot from its first shape to a custom gesture in a chat interface.
+
+One sprout, three reactions. It bounces when a message arrives, spins during a refresh, and smiles when the task is done.
 
 ![The same sprout bounces, spins, and smiles side by side.](docs/assets/guide/motions.webp)
 
-Start with any of **17 built-in motions**, including Listening, Thinking, and Speaking. A fresh project also includes three examples you can edit — Peek, Acknowledge, and Doze.
+## Features
 
-## 02 · Choose a shape and color
+### Make it yours
 
-Select a shape at the top of the canvas, then pick a color below the character. Drag the character to check how its silhouette looks from another angle.
+Start with one of five shapes in the toolbar or import your own SVG. Choose a color and drag the character to see how it looks from different angles.
 
 ![The five shapes in the toolbar shown in different colors. Orange drop, purple square, yellow triangle, blue circle, and pink octagon.](docs/assets/guide/shapes.png)
 
-## 03 · Bring your own SVG
-
-Save [sprout.svg](docs/assets/guide/sprout.svg), click **+** in the shape bar, and open the file. Set the color to `#25BD88` and play **Happy** to recreate the last pose.
+To try the sprout, save [sprout.svg](docs/assets/guide/sprout.svg), click **+**, and open the file. Set the color to `#25BD88` and play **Happy**.
 
 ![The original sprout silhouette, the imported character with eyes, and its smiling Happy pose.](docs/assets/guide/import.png)
 
-For your own mascot, use a single silhouette on a transparent background. Leave room near the center for the eyes.
+### Give it personality
 
-## 04 · Direct the timing with your agent
+Try **Listening**, **Thinking**, and **Speaking** on the same character. Watch how the eyes and head move together to signal whose turn it is to speak.
 
-Ask your agent to create a gesture on the current character.
+Choose from **17 built-in motions** below the canvas. For a more expressive starting point, open one of three editable examples — **Peek**, **Acknowledge**, or **Doze**.
 
-> Make a two-second loop called Quick glance. Look left with the eyes first, then turn the head. Come back to center and nod once.
+### Animate with AI
 
-Watch the result, then change one detail.
+Imagine a chat assistant that notices a new message on the left, reads it, then nods to acknowledge it. Tell your agent where the character should look and which movement comes first.
+
+> Create a two-second loop called Quick glance. Look left with the eyes first, then turn the head. Come back to center and nod once. Play it on the current character.
+
+The eyes lead the turn, so the viewer can follow the character’s attention. The nod gives the gesture a clear ending.
+
+### Refine through conversation
+
+If the character looks away too quickly to read the message, ask for a second take. Keep the original so you can compare the two.
 
 > Save a second version called Long glance. Hold the turn for half a second longer. Keep the nod at the same speed and shorten the rest at the end.
 
 ![Two synchronized loops. The left sprout nods while the right sprout is still looking left, then the right one follows half a second later.](docs/assets/guide/timing.webp)
 
-For the exact movements above, give your agent the [quick glance](docs/assets/guide/quick-glance.json) and [long glance](docs/assets/guide/long-glance.json) keyframes and ask it to save each with `save_motion`.
+Watch the first nod. The character on the right is still reading when the one on the left responds. Both loops finish together.
 
-## 05 · Export a frame, a loop, or a component
+To reproduce the comparison, give your agent the [Quick glance](docs/assets/guide/quick-glance.json) and [Long glance](docs/assets/guide/long-glance.json) keyframes and ask it to save each with `save_motion`.
+
+### Export anywhere
+
+Export a loop for a prototype or bring the character into your app with **React** or the **Web SDK**. Both packages include an offline preview and a player that runs independently of the studio.
 
 <p align="center"><img src="docs/assets/guide/export.png" width="740" alt="The sprout in the local studio with Export open and a transparent 1024 × 1024 PNG selected."></p>
+
+## Use cases
+
+**Show when a voice assistant is listening.** Connect your app’s conversation states to the exported player. While the microphone is open, play `listen`. Switch to `think` when the user finishes, then play `talk` while the reply is audible. Return to `idle` when playback ends.
+
+| Where | Try this |
+| --- | --- |
+| Interactive website | Have the mascot peek out when a visitor opens the help panel and nod when they submit a question. |
+| Product feedback | Play **Working** while a file uploads, **Happy** on success, or **Confused** alongside a retry message. |
+| Stickers and social posts | Export a wink as a looping GIF or add a short MP4 reaction to a product announcement. |
+
+## Getting started
+
+You’ll need [Node.js 22+](https://nodejs.org/), a modern browser, and an AI agent that can run local commands.
+
+**1. Install the skill** from your project directory.
+
+```bash
+npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+```
+
+**2. Open the canvas** in a new agent session in that project.
+
+> Open Avatar Animator and show me the canvas.
+
+If the browser doesn’t open automatically, follow the local URL your agent returns.
+
+**3. Make your first gesture.** Paste this into the same session.
+
+> Make the orange drop look up, blink twice, then give a small happy bounce. Save it as Hello and play it on a loop.
+
+## Documentation
+
+[Skill reference](skills/avatar-animator/SKILL.md) · [中文指南](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [Report an issue](https://github.com/javaon0120/avatar-animator-skill/issues)
+
+<details>
+<summary>Compatible clients and local setup</summary>
+
+Use an agent that can load the skill and run Node.js commands on the same machine as your browser. Clients with the `persona` MCP server connected can call its tools directly. In OpenCode, the separate plugin also provides the `/avatar` command.
+
+The studio saves drafts in your browser. When you work with an agent, canvas settings and previews it requests can enter that session.
+
+</details>
+
+<details>
+<summary>Export formats and browser support</summary>
 
 | What you need | Choose in Export |
 | --- | --- |
@@ -62,22 +126,10 @@ For the exact movements above, give your agent the [quick glance](docs/assets/gu
 
 Video export depends on the encoders available in your browser.
 
-## Install the skill
-
-Use [Node.js 22+](https://nodejs.org/), a modern browser, and an AI agent that can run local commands. Run this from your project directory.
-
-```bash
-npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
-```
-
-Start a new agent session in that project and ask it to open the studio.
-
-> Open Avatar Animator and play Thinking on a loop.
-
-If the browser doesn’t open automatically, follow the local URL your agent returns.
+</details>
 
 <details>
-<summary>Try the studio without an AI agent</summary>
+<summary>Can I try the studio without an AI agent?</summary>
 
 ```bash
 git clone https://github.com/javaon0120/avatar-animator-skill.git
@@ -89,8 +141,11 @@ Open the printed URL and select **Thinking** below the canvas.
 
 </details>
 
-The studio saves drafts in your browser. When you work with an agent, canvas settings and previews it requests can enter that session.
+<details>
+<summary>What kind of SVG works best?</summary>
 
-[skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [Report an issue](https://github.com/javaon0120/avatar-animator-skill/issues) · [Third-party notices](skills/avatar-animator/persona-mcp/THIRD-PARTY.txt)
+Use a single silhouette on a transparent background. Leave room near the center for the eyes. The [sprout example](docs/assets/guide/sprout.svg) shows how much detail the outline needs.
 
-This repository does not currently declare a project-wide license.
+</details>
+
+**License** — This repository does not currently declare a project-wide license. See [third-party notices](skills/avatar-animator/persona-mcp/THIRD-PARTY.txt) for bundled dependencies.
