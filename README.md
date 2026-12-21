@@ -12,13 +12,38 @@
 
 <p align="center"><a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">Watch the full demo · 43 sec</a></p>
 
-## What you can do
+## 01 · Play a motion
 
-- **Play different motions.** Try Idle, Thinking, Listening, Happy, and Spin right on the canvas.
-- **Pick a shape.** Start with a drop, circle, triangle, or another built-in shape. Change the color and try the same motion on a different character.
-- **Bring your own SVG.** Drop in a transparent SVG silhouette, like a cloud, a heart, or your own mascot.
-- **Direct it with AI.** Describe an expression or a new motion in plain English, watch it on the canvas, then refine it in the same conversation. Try: “Look down shyly, then give two happy nods.”
-- **Export it for your project.** Save a PNG frame, the SVG silhouette, or an animated GIF, MP4, or WebM. Use the Web SDK or React export in your app, or save the project as JSON to edit it later. Video formats depend on your browser’s encoders.
+See how the same mascot listens, thinks, smiles, or spins. Pick a motion from the bar below the canvas to preview it. Start with **Idle**, **Listening**, or **Thinking** if you’re designing a character for an AI interface.
+
+![The orange mascot switches between the Idle, Thinking, Listening, Happy, and Spin presets.](docs/assets/features/motion-presets.webp)
+
+## 02 · Choose a character shape
+
+Try a **drop, rounded square, triangle, circle, or octagon** right from the shape bar. Pick a color, then audition the same motion on a few silhouettes before committing to one.
+
+![Five built-in characters rendered in Avatar Animator: drop, rounded square, triangle, circle, and octagon.](docs/assets/features/built-in-shapes.webp)
+
+## 03 · Import your own SVG
+
+Start with a logo, mascot, or shape you drew yourself. Drag a transparent SVG onto the canvas or use the **+** button to open it. Avatar Animator uses the file’s silhouette as the character’s body, so start with a clear outline rather than a detailed illustration.
+
+![A cloud SVG is dragged into the studio and becomes an animated character, followed by heart, cat, and star silhouettes.](docs/assets/features/custom-svg.webp)
+
+## 04 · Create and refine motion with AI
+
+Describe a movement that isn’t in the preset library. Start with an intention, watch the result on the canvas, then ask your agent to adjust the timing, gaze, or expression without starting over.
+
+> “Look down shyly, then give two happy nods.”  
+> “Keep the nods, but hold the glance a little longer.”
+
+![The product demo shows a prompt turning a simple nod into a custom shy nod for the purple Bloom character.](docs/assets/features/ai-direction.webp)
+
+## 05 · Export the result
+
+Choose what you want to take out of the studio: **PNG** for a frame, **SVG** for the outline, **GIF / MP4 / WebM** for a clip, or **JSON** to keep editing later. Use the **Web SDK** or **React** export to connect the mascot to states like idle, listening, and thinking in your own app. Video formats depend on your browser’s encoders.
+
+![The Export panel switches between image, animation, and developer formats, including React.](docs/assets/features/export-options.webp)
 
 ## Install the skill
 
