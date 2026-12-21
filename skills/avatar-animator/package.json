@@ -1,0 +1,12 @@
+{
+  "name": "avatar-animator",
+  "version": "1.8.1",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./persona-mcp/index.js"
+  }
+}

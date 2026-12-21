@@ -1,0 +1,763 @@
+{
+  "version": 1,
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\"><path d=\"M100 3 C115 3 180 75 180 117 A80 80 0 1 1 20 117 C20 75 85 3 100 3Z\"/></svg>",
+  "name": "水滴",
+  "controls": {
+    "color": "#ff5937",
+    "puff": 83,
+    "depth": 12,
+    "bevel": 100,
+    "eyeSize": 60,
+    "material": "plush",
+    "furLength": 62,
+    "yaw": 18.694805194805202,
+    "pitch": 12.167207792207783,
+    "roll": 0.6,
+    "expression": "auto",
+    "gaze": "auto"
+  },
+  "selected": "user_drowsy_startle",
+  "expressions": [
+    {
+      "id": "user_shy_eyes",
+      "label": "害羞 · 偷看",
+      "values": {
+        "tiltL": 17,
+        "tiltR": 17,
+        "bendL": 0.13,
+        "bendR": 0.13,
+        "lengthL": 0.67,
+        "lengthR": 0.67,
+        "upL": -0.025,
+        "upR": -0.025
+      }
+    },
+    {
+      "id": "user_gentle",
+      "label": "会意 · 浅笑",
+      "values": {
+        "tiltL": 86,
+        "bendL": 0.27,
+        "widthL": 0.8,
+        "lengthL": 0.9,
+        "tiltR": 86,
+        "bendR": 0.27,
+        "widthR": 0.8,
+        "lengthR": 0.9
+      }
+    },
+    {
+      "id": "user_sleep_lids",
+      "label": "睡着 · 垂弧眼",
+      "values": {
+        "tiltL": 90,
+        "bendL": -0.62,
+        "widthL": 0.58,
+        "lengthL": 0.98,
+        "upL": -0.027,
+        "tiltR": 90,
+        "bendR": -0.62,
+        "widthR": 0.58,
+        "lengthR": 0.98,
+        "upR": -0.027
+      }
+    },
+    {
+      "id": "user_startled",
+      "label": "惊醒 · 圆睁",
+      "values": {
+        "widthL": 1.46,
+        "lengthL": 0.66,
+        "upL": 0.022,
+        "widthR": 1.46,
+        "lengthR": 0.66,
+        "upR": 0.022
+      }
+    }
+  ],
+  "motions": [
+    {
+      "id": "user_shy_turn",
+      "label": "偷看 · 害羞 · 探头 · 转圈",
+      "durationMs": 5480,
+      "loop": false,
+      "keyframes": [
+        {
+          "atMs": 170,
+          "values": {
+            "lookX": -0.83,
+            "lookY": 0.35
+          },
+          "ease": "out"
+        },
+        {
+          "atMs": 430,
+          "values": {
+            "yaw": -17,
+            "pitch": 9,
+            "roll": 12,
+            "shift": -18
+          }
+        },
+        {
+          "atMs": 640,
+          "values": {
+            "blink": 0
+          }
+        },
+        {
+          "atMs": 735,
+          "values": {
+            "blink": 1
+          }
+        },
+        {
+          "atMs": 850,
+          "values": {
+            "blink": 0,
+            "lookX": -0.83,
+            "lookY": 0.35
+          }
+        },
+        {
+          "atMs": 1040,
+          "values": {
+            "scale": 1,
+            "stretch": 0,
+            "lift": 0,
+            "yaw": -17,
+            "pitch": 9,
+            "roll": 12,
+            "shift": -18
+          }
+        },
+        {
+          "atMs": 1240,
+          "values": {
+            "lookX": 0,
+            "lookY": -0.7
+          },
+          "expression": "user_shy_eyes"
+        },
+        {
+          "atMs": 1490,
+          "values": {
+            "scale": 0.57,
+            "stretch": -0.2,
+            "lift": -119,
+            "yaw": 9,
+            "pitch": -19,
+            "roll": -9,
+            "shift": 10
+          },
+          "ease": "out"
+        },
+        {
+          "atMs": 1650,
+          "expression": "closed",
+          "values": {
+            "scale": 0.61,
+            "stretch": -0.08,
+            "lift": -107
+          }
+        },
+        {
+          "atMs": 2050,
+          "expression": "closed",
+          "values": {
+            "scale": 0.61,
+            "stretch": -0.08,
+            "lift": -107,
+            "lookX": 0,
+            "lookY": -0.7
+          }
+        },
+        {
+          "atMs": 2290,
+          "expression": "user_shy_eyes",
+          "values": {
+            "closeL": 0.82,
+            "lookX": 0.53,
+            "lookY": 0.78
+          }
+        },
+        {
+          "atMs": 2520,
+          "values": {
+            "scale": 0.67,
+            "lift": -90,
+            "shift": 23,
+            "roll": -14,
+            "yaw": 14,
+            "pitch": 4
+          }
+        },
+        {
+          "atMs": 2980,
+          "expression": "user_shy_eyes",
+          "values": {
+            "scale": 0.82,
+            "lift": -38,
+            "stretch": 0.06,
+            "shift": 40,
+            "roll": -16,
+            "yaw": 12,
+            "pitch": 13
+          }
+        },
+        {
+          "atMs": 3380,
+          "expression": "neutral",
+          "values": {
+            "lookX": 0,
+            "lookY": 0,
+            "scale": 1,
+            "lift": 5,
+            "stretch": 0,
+            "shift": 0,
+            "roll": 0,
+            "yaw": 0,
+            "pitch": 8
+          }
+        },
+        {
+          "atMs": 3650,
+          "expression": "closed",
+          "values": {
+            "yaw": -14,
+            "lift": -18,
+            "stretch": -0.1
+          }
+        },
+        {
+          "atMs": 3810,
+          "expression": "happy",
+          "values": {
+            "yaw": 0,
+            "turn": 0,
+            "roll": 7,
+            "lift": 16,
+            "stretch": 0.06
+          }
+        },
+        {
+          "atMs": 4250,
+          "expression": "happy",
+          "values": {
+            "lift": 72,
+            "stretch": 0,
+            "roll": -8
+          }
+        },
+        {
+          "atMs": 4720,
+          "expression": "happy",
+          "values": {
+            "turn": 371,
+            "yaw": 0,
+            "lift": -11,
+            "stretch": -0.08,
+            "roll": 5
+          }
+        },
+        {
+          "atMs": 4920,
+          "expression": "happy",
+          "values": {
+            "turn": 360,
+            "lift": 5,
+            "stretch": 0.026
+          }
+        },
+        {
+          "atMs": 5130,
+          "expression": "closed",
+          "values": {
+            "turn": 360,
+            "roll": 0
+          }
+        },
+        {
+          "atMs": 5480,
+          "expression": "neutral",
+          "values": {
+            "turn": 360
+          }
+        }
+      ]
+    },
+    {
+      "id": "user_got_it",
+      "label": "收到 · 微笑点头",
+      "durationMs": 3140,
+      "keyframes": [
+        {
+          "atMs": 0,
+          "expression": "neutral"
+        },
+        {
+          "atMs": 350,
+          "values": {
+            "lookX": 0.32,
+            "lookY": 0.42
+          }
+        },
+        {
+          "atMs": 685,
+          "expression": "closed"
+        },
+        {
+          "atMs": 817,
+          "expression": "user_gentle"
+        },
+        {
+          "atMs": 1800,
+          "expression": "user_gentle",
+          "values": {
+            "lookX": 0,
+            "lookY": 0
+          }
+        },
+        {
+          "atMs": 1980,
+          "expression": "closed"
+        },
+        {
+          "atMs": 2100,
+          "expression": "neutral"
+        }
+      ],
+      "clips": [
+        {
+          "motion": "nod",
+          "atMs": 700,
+          "durationMs": 1340
+        },
+        {
+          "motion": "blink",
+          "atMs": 2420,
+          "durationMs": 720
+        }
+      ],
+      "loop": false
+    },
+    {
+      "id": "user_drowsy_startle",
+      "label": "打瞌睡 · 惊醒张望",
+      "durationMs": 7200,
+      "keyframes": [
+        {
+          "atMs": 0,
+          "expression": "neutral",
+          "values": {
+            "lookX": 0,
+            "lookY": 0
+          }
+        },
+        {
+          "atMs": 190,
+          "expression": "neutral",
+          "values": {
+            "scale": 1,
+            "stretch": 0,
+            "lift": 0,
+            "shift": 0
+          }
+        },
+        {
+          "atMs": 680,
+          "values": {
+            "pitch": 22,
+            "roll": 3,
+            "lift": -15,
+            "lookY": -0.22,
+            "blink": 0.12,
+            "widthL": 1,
+            "lengthL": 0.82,
+            "widthR": 1,
+            "lengthR": 0.82
+          }
+        },
+        {
+          "atMs": 1100,
+          "values": {
+            "pitch": 9,
+            "roll": 6,
+            "stretch": -0.035,
+            "lift": -39,
+            "shift": -4,
+            "lookY": -0.41,
+            "blink": 0.5,
+            "widthL": 0.97,
+            "lengthL": 0.42,
+            "widthR": 0.97,
+            "lengthR": 0.42
+          }
+        },
+        {
+          "atMs": 1260,
+          "values": {
+            "pitch": 4,
+            "lift": -48,
+            "blink": 0.72,
+            "widthL": 0.94,
+            "lengthL": 0.29,
+            "widthR": 0.94,
+            "lengthR": 0.29
+          }
+        },
+        {
+          "atMs": 1490,
+          "ease": "out",
+          "values": {
+            "pitch": 15,
+            "roll": 2.5,
+            "stretch": 0,
+            "lift": -33,
+            "lookY": -0.05,
+            "blink": 0.09,
+            "widthL": 1,
+            "lengthL": 0.79,
+            "widthR": 1,
+            "lengthR": 0.79
+          }
+        },
+        {
+          "atMs": 1730,
+          "values": {
+            "pitch": 14,
+            "roll": 3,
+            "lift": -34,
+            "lookY": -0.09,
+            "blink": 0.13,
+            "widthL": 1,
+            "lengthL": 0.77,
+            "widthR": 1,
+            "lengthR": 0.77
+          }
+        },
+        {
+          "atMs": 2330,
+          "values": {
+            "pitch": 2,
+            "roll": 7,
+            "stretch": -0.038,
+            "lift": -63,
+            "shift": 3,
+            "lookY": -0.27,
+            "blink": 0.41,
+            "widthL": 1,
+            "lengthL": 0.46,
+            "widthR": 1,
+            "lengthR": 0.46
+          }
+        },
+        {
+          "atMs": 2690,
+          "values": {
+            "pitch": -5,
+            "roll": 10,
+            "stretch": -0.065,
+            "lift": -84,
+            "lookY": -0.38,
+            "blink": 0.76,
+            "widthL": 0.93,
+            "lengthL": 0.21,
+            "widthR": 0.93,
+            "lengthR": 0.21
+          }
+        },
+        {
+          "atMs": 2780,
+          "values": {
+            "blink": 0.87,
+            "tiltL": 0,
+            "bendL": 0,
+            "widthL": 0.86,
+            "lengthL": 0.16,
+            "tiltR": 0,
+            "bendR": 0,
+            "widthR": 0.86,
+            "lengthR": 0.16
+          }
+        },
+        {
+          "atMs": 2880,
+          "values": {
+            "blink": 0.39,
+            "tiltL": 90,
+            "bendL": -0.52,
+            "widthL": 0.78,
+            "lengthL": 0.42,
+            "tiltR": 90,
+            "bendR": -0.52,
+            "widthR": 0.78,
+            "lengthR": 0.42
+          }
+        },
+        {
+          "atMs": 3050,
+          "expression": "user_sleep_lids",
+          "values": {
+            "yaw": 4,
+            "pitch": -10,
+            "roll": 12,
+            "scale": 0.97,
+            "stretch": -0.103,
+            "lift": -103,
+            "shift": 10,
+            "lookY": -0.22
+          }
+        },
+        {
+          "atMs": 3420,
+          "values": {
+            "pitch": -9,
+            "roll": 12.5,
+            "stretch": -0.084,
+            "lift": -99
+          }
+        },
+        {
+          "atMs": 3850,
+          "expression": "user_sleep_lids",
+          "values": {
+            "yaw": 4,
+            "pitch": -11,
+            "roll": 13,
+            "stretch": -0.11,
+            "lift": -106,
+            "shift": 10,
+            "lookY": -0.22
+          }
+        },
+        {
+          "atMs": 3940,
+          "expression": "user_sleep_lids",
+          "values": {
+            "yaw": 4,
+            "pitch": -13,
+            "roll": 13,
+            "scale": 0.97,
+            "stretch": -0.135,
+            "lift": -112,
+            "shift": 10,
+            "lookY": -0.22
+          }
+        },
+        {
+          "atMs": 3980,
+          "expression": "closed",
+          "values": {
+            "yaw": 4,
+            "pitch": -13,
+            "roll": 13,
+            "scale": 0.97,
+            "stretch": -0.135,
+            "lift": -112,
+            "shift": 10
+          }
+        },
+        {
+          "atMs": 4070,
+          "ease": "out",
+          "expression": "user_startled",
+          "values": {
+            "scale": 1.035,
+            "stretch": 0.12,
+            "lookY": 0.38
+          }
+        },
+        {
+          "atMs": 4180,
+          "ease": "out",
+          "values": {
+            "yaw": 0,
+            "pitch": 17,
+            "roll": -4.5,
+            "stretch": 0.055,
+            "lift": 76,
+            "shift": -3
+          }
+        },
+        {
+          "atMs": 4300,
+          "values": {
+            "pitch": 18,
+            "roll": -3,
+            "scale": 1.02,
+            "stretch": 0.005,
+            "lift": 86,
+            "lookY": 0.2
+          }
+        },
+        {
+          "atMs": 4520,
+          "ease": "in",
+          "expression": "user_startled",
+          "values": {
+            "pitch": 8,
+            "roll": 2.5,
+            "scale": 1,
+            "stretch": -0.077,
+            "lift": -11,
+            "shift": 0,
+            "lookY": 0.12
+          }
+        },
+        {
+          "atMs": 4670,
+          "values": {
+            "pitch": 10,
+            "roll": 0,
+            "stretch": 0.023,
+            "lift": 9
+          }
+        },
+        {
+          "atMs": 4820,
+          "expression": "user_startled",
+          "values": {
+            "yaw": 0,
+            "pitch": 10,
+            "roll": 0,
+            "stretch": 0,
+            "lift": 3,
+            "shift": 0,
+            "lookX": 0,
+            "lookY": 0.08
+          }
+        },
+        {
+          "atMs": 4940,
+          "ease": "out",
+          "values": {
+            "lookX": -0.91,
+            "lookY": 0.18
+          }
+        },
+        {
+          "atMs": 5020,
+          "values": {
+            "widthL": 1.14,
+            "lengthL": 1.08,
+            "widthR": 1.14,
+            "lengthR": 1.08
+          }
+        },
+        {
+          "atMs": 5160,
+          "ease": "out",
+          "values": {
+            "yaw": -24,
+            "pitch": 7,
+            "roll": 10,
+            "lift": 5,
+            "shift": -23,
+            "lookX": -0.62
+          }
+        },
+        {
+          "atMs": 5280,
+          "values": {
+            "yaw": -21,
+            "pitch": 8,
+            "roll": 8,
+            "lift": 1,
+            "shift": -18
+          }
+        },
+        {
+          "atMs": 5510,
+          "values": {
+            "yaw": -21,
+            "pitch": 8,
+            "roll": 8,
+            "shift": -18,
+            "lookX": -0.62,
+            "lookY": 0.18
+          }
+        },
+        {
+          "atMs": 5660,
+          "ease": "out",
+          "values": {
+            "lookX": 0.83,
+            "lookY": 0.04
+          }
+        },
+        {
+          "atMs": 5860,
+          "ease": "out",
+          "values": {
+            "yaw": 24,
+            "pitch": 5,
+            "roll": -11,
+            "lift": 7,
+            "shift": 24,
+            "lookX": 0.56
+          }
+        },
+        {
+          "atMs": 5990,
+          "values": {
+            "yaw": 20,
+            "pitch": 6,
+            "roll": -8,
+            "lift": 3,
+            "shift": 19
+          }
+        },
+        {
+          "atMs": 6190,
+          "expression": "neutral",
+          "values": {
+            "lookX": 0.56,
+            "lookY": 0.04
+          }
+        },
+        {
+          "atMs": 6300,
+          "values": {
+            "blink": 1
+          }
+        },
+        {
+          "atMs": 6420,
+          "values": {
+            "yaw": 20,
+            "pitch": 6,
+            "roll": -8,
+            "shift": 19,
+            "lookX": 0.56,
+            "lookY": 0.04,
+            "blink": 0
+          }
+        },
+        {
+          "atMs": 6620,
+          "values": {
+            "lookX": 0,
+            "lookY": 0
+          }
+        },
+        {
+          "atMs": 6830,
+          "values": {
+            "yaw": -1,
+            "pitch": 23,
+            "roll": 1,
+            "lift": 0,
+            "shift": 0
+          }
+        },
+        {
+          "atMs": 7200,
+          "expression": "neutral",
+          "values": {}
+        }
+      ],
+      "loop": false
+    }
+  ]
+}

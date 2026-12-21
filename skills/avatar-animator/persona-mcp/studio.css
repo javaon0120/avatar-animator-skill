@@ -1,0 +1,24 @@
+#studio{border-top:1px solid #eee;margin-top:18px;padding-top:16px;text-align:left;font-size:13px}
+#studio div{display:flex;margin:0;align-items:center;justify-content:space-between;gap:8px}
+#studio>div:first-child{flex-wrap:wrap}
+#studio select,#studio input:not([type=range]){min-width:0;max-width:100%;background:white;padding:6px 8px;border:1px solid #e0e0dd;border-radius:8px;font:inherit;color:inherit}
+#studio button{font-size:13px;line-height:1.4;padding:7px 12px;border-radius:9px;white-space:nowrap}
+#studio #toggle{background:#232428;color:white;border-color:#232428;min-width:58px}
+#studio #motionList{flex:1;font-weight:600}
+#studio #clock{font:12px ui-monospace,monospace;white-space:nowrap;flex-basis:100%;text-align:right}
+#studio #scrub{width:100%;cursor:ew-resize;display:block;margin:0;height:22px;accent-color:#3858ff}
+#studio #rail{position:relative;margin:7px 8px 0;height:15px}
+#rail button{position:absolute;top:0;transform:translateX(-50%);padding:0;width:12px;height:15px;background:none;border:none}
+#rail button:after{display:block;content:'';width:7px;height:7px;margin:auto;transform:rotate(45deg);border-radius:1px;background:#8891ac}
+#rail button:hover:after,#rail button:focus-visible:after,#rail button[aria-current=true]:after{background:#3858ff;scale:1.35}
+#studio summary{cursor:pointer;user-select:none;color:#555968;padding:6px 0}
+#studio #fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 12px}
+#fields label{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin:0;font-size:12px}
+#studio button:disabled{opacity:.43;cursor:default}
+#studio #report{color:#555968;margin:6px 0;font-size:12px;overflow-wrap:anywhere}
+#studio #report[data-error=true]{color:#a32920}
+#studio #report:empty{display:none}
+#exportPanel.toolcraft{padding:0;border:none;border-radius:12px}
+@media(max-width:670px){#exportPanel.toolcraft{max-height:min(72dvh,calc(100dvh - 62px));border-radius:12px 12px 0 0}}
+@media(min-width:671px) and (max-width:730px){nav{gap:8px}nav button{font-size:14px}}
+@media(max-width:730px){#studio{margin-top:12px}#studio #clock{font-size:11px}#studio button{padding:6px 8px}}

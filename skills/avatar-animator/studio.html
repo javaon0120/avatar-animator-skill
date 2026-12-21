@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avatar Animator</title>
+<link rel="stylesheet" href="persona-mcp/screen.css">
+<main>
+<header>
+ <div id="shapes" role="group" aria-label="切换造型">
+  <button data-shape="drop" aria-label="水滴" title="水滴" aria-pressed="true"></button>
+  <button data-shape="square" aria-label="圆角正方形" title="圆角正方形" aria-pressed="false"></button>
+  <button data-shape="triangle" aria-label="圆角三角形" title="圆角三角形" aria-pressed="false"></button>
+  <button data-shape="circle" aria-label="圆形" title="圆形" aria-pressed="false"></button>
+  <button data-shape="octagon" aria-label="八边形" title="八边形" aria-pressed="false"></button>
+  <button id="open" aria-label="上传 SVG" title="上传 SVG"><img src="persona-mcp/assets/add.svg" alt=""></button>
+ </div>
+ <nav aria-label="画布菜单"><button aria-controls="settings" aria-expanded="false" hidden>Setting</button><button aria-controls="exportPanel" aria-expanded="false">Export</button></nav>
+ <input type="file" id="file" accept=".svg,image/svg+xml" hidden>
+</header>
+<p id="error" role="alert"></p>
+<article id="stage">
+<div id="poster"><img src="persona-mcp/assets/drop-preview.png" alt=""></div>
+<canvas width="900" height="900" tabindex="0" aria-label="角色预览，可拖动或用方向键旋转，双击回正"></canvas>
+</article>
+<div id="colors" role="group" aria-label="角色颜色">
+ <button style="--color:#ff5937" aria-label="橘红色" aria-pressed="true"><img src="persona-mcp/assets/orange-selected.svg" alt=""></button>
+ <button style="--color:#0088ff" aria-label="蓝色"><img src="persona-mcp/assets/blue.svg" alt=""></button>
+ <button style="--color:#9d1dff" aria-label="紫色"><img src="persona-mcp/assets/purple.svg" alt=""></button>
+ <button style="--color:#00d296" aria-label="绿色"><img src="persona-mcp/assets/green.svg" alt=""></button>
+ <button id="customColor" title="自定义颜色" aria-label="自定义颜色" popovertarget="palette" aria-haspopup="dialog"></button>
+</div>
+<section id="palette" popover role="dialog" aria-label="自定义颜色"></section>
+<div id="moves" role="group" aria-label="角色动作">
+ <button data-motion="idle" data-loop aria-pressed="true">Idle</button><button data-motion="listen" data-loop>Listening</button><button data-motion="think" data-loop>Thinking</button><button data-motion="work" data-loop>Working</button><button data-motion="talk" data-loop>Speaking</button>
+ <button data-motion="jump">Bounce</button><button data-motion="spin">Spin</button><button data-motion="blink">Blink</button><button data-motion="wink">Wink</button><button data-motion="nod">Nod</button><button data-motion="shake">Shake Head</button><button data-motion="surprise">Surprised</button>
+ <button data-motion="look">Look Around</button><button data-motion="curious">Curious</button><button data-motion="doubt">Skeptical</button><button data-motion="puzzle">Confused</button><button data-motion="happy">Happy</button>
+</div>
+<aside class="panel" id="settings" aria-label="角色设置" hidden>
+<h1>Setting</h1>
+<p id="name" aria-live="polite">水滴</p>
+<section id="finish"><label for="material">材质</label><select id="material"><option value="flat">纯色</option><option value="plush">毛绒</option></select></section>
+<label id="pile" hidden>绒长<output></output><input id="furLength" type="range" min="0" max="100" value="55"></label>
+<label>鼓包<output></output><input id="puff" type="range" min="0" max="100" value="83"></label>
+<label>侧壁厚度<output></output><input id="depth" type="range" min="0" max="100" value="12"></label>
+<label>倒角<output></output><input id="bevel" type="range" min="0" max="100" value="100"></label>
+<label>眼睛大小<output></output><input id="eyes" type="range" min="35" max="130" value="60"></label>
+<p id="hint">拖动角色旋转，双击回正。点击顶部加号或拖入透明底 SVG 更换造型。</p>
+</aside>
+<aside class="panel" id="exportPanel" aria-label="导出" hidden>
+<h2>Export</h2>
+<section id="pngExport" aria-label="导出当前帧"></section>
+</aside></main>
+<script id="png-controls">
+function setupPngExport(encode, filename){
+ const panel=document.getElementById('pngExport');
+ panel.innerHTML=`<style>
+  #pngExport{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;margin-top:16px;align-items:center}
+  #pngExport select,#pngExport button{height:40px;font:500 14px system-ui;padding:0 8px;border-radius:10px}
+  #pngExport select{background:white;border:1px solid #dcdcdf;color:inherit}
+  #pngExport button{color:white;background:#202127;border:none}
+  #pngExport button:hover{background:#3858ff}
+  #pngExport button:disabled{opacity:.6;cursor:progress}
+  #pngExport small{grid-column:1/-1;color:#686972;font-size:12px}
+ </style>
+ <select aria-label="PNG 图片尺寸"><option value="512">512 × 512</option><option value="1024" selected>1024 × 1024</option><option value="2048">2048 × 2048</option></select>
+ <button type="button">导出 PNG</button><small role="status">当前帧 · 透明背景</small>`;
+ const select=panel.querySelector('select'),button=panel.querySelector('button'),status=panel.querySelector('small');
+ select.onchange=()=>{status.textContent='当前帧 · 透明背景'};
+ button.onclick=async()=>{
+  const size=Number(select.value),name=filename().replace(/\.svg$/i,'').replace(/[\\/:*?"<>|\x00-\x1f]/g,'-').trim().slice(0,80)||'persona';
+  select.disabled=button.disabled=true;button.textContent='导出中…';
+  try{
+   const blob=await encode(size);
+   const a=document.createElement('a');a.download=`${name}-${size}.png`;a.href=URL.createObjectURL(blob);
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+   status.textContent=`已生成 ${size} × ${size} · 透明背景`;
+  }catch(e){status.textContent=e.message||'导出失败，请重试'}
+  finally{select.disabled=button.disabled=false;button.textContent='导出 PNG'}
+ };
+}
+</script>
+<script>
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d');
+const defaultAngles={yaw:0,pitch:0,roll:0};
+let shape,sourceSVG,ink='#ff5937',opacity=100;
+let {yaw,pitch,roll}=defaultAngles;
+let action=null,start=0,raf,token=0;
+const moves=[...document.querySelectorAll('#moves button')];
+const colors=[...document.querySelectorAll('#colors button:not(#customColor)')];
+let drag,lastPose,fromPose,looping=false,playSpeed=1;
+function appearance(){return {depth:+$('#depth').value,bevel:+$('#bevel').value,puff:+$('#puff').value,eyeSize:+$('#eyes').value,material:$('#material').value,furLength:+$('#furLength').value}}
+$('#material').onchange=()=>{
+ $('#pile').hidden=$('#material').value!=='plush';
+ if(!action)resizePreview();
+};
+async function load(text,name,id,{preserve=false}={}){
+ try{
+  const decoded=await decodeShape(text,()=>id===token);
+  if(!decoded)return false;
+  shape=decoded;sourceSVG=text;
+  $('#poster').hidden=true;
+  for(const btn of document.querySelectorAll('[data-shape]'))btn.setAttribute('aria-pressed',shapeSources[btn.dataset.shape]===text);
+  $('#name').textContent=name;$('#error').textContent=shape.room<.14?'这个图形的实心区域较窄，双眼会比较小。':'';
+  if(!preserve){stop();selectMotion('idle');({yaw,pitch,roll}=defaultAngles);draw()}
+  return true;
+ }catch(err){if(id===token)$('#error').textContent=err.message||'加载失败，请换一张 SVG。';return false}
+}
+async function upload(f){if(!f)return;const id=++token;try{await load(await f.text(),f.name,id)}catch{if(id===token)$('#error').textContent='文件读取失败。'}}
+$('#open').onclick=()=>$('#file').click();$('#file').onchange=e=>{upload(e.target.files[0]);e.target.value=''};
+window.ondragover=e=>{e.preventDefault();document.body.classList.add('drag')};window.ondragleave=()=>document.body.classList.remove('drag');
+window.ondrop=e=>{e.preventDefault();document.body.classList.remove('drag');upload(e.dataTransfer.files[0])};
+</script>
+<script id="persona-core">
+const {min,max,abs,sqrt,sin,cos,PI}=Math;
+const M=768,mid=M/2,scale=mid-3;
+// 二次距离变换：沿行和列分别计算抛物线下包络，得到与最近边界的距离。
+function distances(mask,seed){
+ const d=new Float32Array(M*M),line=new Float64Array(M),cut=new Float64Array(M+1),idx=new Int32Array(M);
+ for(let i=0;i<d.length;i++)d[i]=mask[i]===seed?0:1e8;
+ for(const step of [1,M])for(let row=0;row<M;row++){
+  const base=step===1?row*M:row;
+  for(let i=0;i<M;i++)line[i]=d[base+i*step];
+  let k=0;idx[0]=0;cut[0]=-Infinity;cut[1]=Infinity;
+  for(let i=1;i<M;i++){
+   let s;
+   while(true){const j=idx[k];s=(line[i]-line[j]+i*i-j*j)/(2*(i-j));if(s>cut[k])break;k--}
+   idx[++k]=i;cut[k]=s;cut[k+1]=Infinity;
+  }
+  k=0;
+  for(let i=0;i<M;i++){while(cut[k+1]<i)k++;const j=idx[k];d[base+i*step]=line[j]+(i-j)**2}
+ }
+ return d;
+}
+// 在轮廓内解 -Δu=4，外边缘与孔洞固定为零。圆形上 u=R²-x²-y²，
+// 取平方根即半球；其他形状的宽阔区域鼓起，狭窄区域自然收紧。
+function membrane(field){
+ let prev;
+ for(let n=48;n<=M;n*=2){
+  const u=new Float32Array(n*n),cells=new Int32Array(n*n),stride=M/n;
+  let count=0;
+  for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){
+   const k=y*n+x;
+   if(field[(y*stride+(stride>>1))*M+x*stride+(stride>>1)]>=0)continue;
+   cells[count++]=k;
+   if(prev){
+    const i=(y>>1)*(n/2)+(x>>1),j=i+(x%2?1:-1),off=(y%2?1:-1)*n/2;
+    u[k]=(9*prev[i]+3*prev[j]+3*prev[i+off]+prev[j+off])/16;
+   }
+  }
+  const source=(stride/scale)**2,omega=n===48?1.85:1.68;
+  for(let pass=0;pass<(n===48?95:n===M?6:20);pass++){
+   for(let i=0;i<count;i++){
+    const k=cells[i];
+    u[k]+=omega*((u[k-1]+u[k+1]+u[k-n]+u[k+n])*.25+source-u[k]);
+   }
+  }
+  prev=u;
+ }
+ let peak=0;
+ const bounds=new Float32Array(257);
+ for(let i=0;i<prev.length;i++){
+  const u=prev[i]=max(0,min(prev[i],-2.4*field[i]));
+  if(!u)continue;
+  peak=max(peak,u);
+  const bin=min(256,Math.ceil(u*128));
+  bounds[bin]=max(bounds[bin],((i%M+.5-mid)**2+(mid-(i/M|0)-.5)**2)/scale**2);
+ }
+ return {pressure:prev,peak:sqrt(peak),bounds};
+}
+function build(img){
+ const temp=document.createElement('canvas');temp.width=temp.height=M;
+ const g=temp.getContext('2d',{willReadFrequently:true});
+ const ratio=M/max(img.width,img.height),w=img.width*ratio,h=img.height*ratio;
+ g.drawImage(img,0,0,w,h);
+ const alpha=g.getImageData(0,0,M,M).data;
+ let x0=M,y0=M,x1=-1,y1=-1,peak=0;
+ for(let i=3;i<alpha.length;i+=4)peak=max(peak,alpha[i]);
+ if(!peak)throw Error('没有找到可见图形，请检查填充和外部资源。');
+ for(let j=0;j<M;j++)for(let i=0;i<M;i++)if(alpha[(j*M+i)*4+3]>=peak*.5){
+  x0=min(x0,i);x1=max(x1,i);y0=min(y0,j);y1=max(y1,j);
+ }
+ const k=2*scale/max(x1-x0+1,y1-y0+1);
+ g.clearRect(0,0,M,M);g.drawImage(img,mid-k*(x0+x1+1)/2,mid-k*(y0+y1+1)/2,w*k,h*k);
+ const px=g.getImageData(0,0,M,M).data,mask=new Uint8Array(M*M);
+ let radius2=0;
+ for(let i=0;i<mask.length;i++)if(px[i*4+3]>=peak*.5){mask[i]=1;radius2=max(radius2,(i%M-mid)**2+(mid-(i/M|0))**2)}
+ if(!radius2)throw Error('轮廓太小，请放大主体再试。');
+ const field=distances(mask,1),inside=distances(mask,0);
+ let best=-Infinity,cx=0,cy=0,room=0;
+ for(let i=0;i<field.length;i++){
+  field[i]=(mask[i] ? .5-sqrt(inside[i]) : sqrt(field[i])-.5)/scale;
+  if(!mask[i])continue;
+  const x=(i%M+.5-mid)/scale,y=(mid-(i/M|0)-.5)/scale;
+  const score=-field[i]-.38*(x*x+(y-.055)**2);
+  if(score>best){best=score;cx=x;cy=y;room=-field[i]}
+ }
+ return {field,cx,cy,room,radius:sqrt(radius2)/scale,...membrane(field)};
+}
+async function decodeShape(text,current){
+  const doc=new DOMParser().parseFromString(text,'image/svg+xml'),svg=doc.documentElement;
+  if(svg.localName!=='svg'||doc.querySelector('parsererror'))throw Error('无法读取 SVG，请检查文件格式。');
+  // 只在图像解码器中加载；不将输入的 SVG 节点挂到页面。
+  svg.querySelectorAll('script,foreignObject,animate,animateTransform,animateMotion,set').forEach(el=>el.remove());
+  const vb=(svg.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
+  const length=key=>{const v=svg.getAttribute(key)||'';return v.includes('%')?0:parseFloat(v)};
+  const w=length('width')||vb[2]||300,h=length('height')||vb[3]||150;
+  if(!(w>0&&h>0))throw Error('请检查 SVG 的宽高。');
+  if(!svg.hasAttribute('viewBox'))svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  svg.setAttribute('width',1536*w/max(w,h));svg.setAttribute('height',1536*h/max(w,h));
+  if(!svg.getAttribute('xmlns'))svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  const img=new Image(),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
+  try{img.src=url;await img.decode();return current()?build(img):null}finally{URL.revokeObjectURL(url)}
+}
+// 图形局部坐标 -> 双线性采样二维有符号距离场。
+function sdf(field,x,y){
+ const u=mid-.5+x*scale,v=mid-.5-y*scale,i=u|0,j=v|0,s=u-i,t=v-j,k=j*M+i;
+ return (field[k]*(1-s)+field[k+1]*s)*(1-t)+(field[k+M]*(1-s)+field[k+M+1]*s)*t;
+}
+const layer=document.createElement('canvas'),surface=layer.getContext('2d');
+// 在物体坐标中采样绒毛。每个根部有固定法线、梳理方向和几根相邻绒毛共用的色差。
+// 转动、播放、调色和改变毛长时复用同一批样本。
+function seedPile({field,pressure},[H,L,bulge]){
+ let state=12473;
+ function random(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
+ let roots=new Float32Array(12*180000);
+ let count=0;
+ function fiber(x,y,z,nx,ny,nz){
+  const k=12*count++;
+  if(k===roots.length){const larger=new Float32Array(roots.length*2);larger.set(roots);roots=larger}
+  const u=14*x+sin(11*y+3*z),v=13*y+sin(14*z-9*x),w=15*z+sin(12*x+7*y);
+  const twist=sin(v+2.5*sin(u))+sin(w*1.9-u*1.3)*.52+sin(u*3.75+v*2.1)*.35;
+  const r=random()*2*PI,spread=.13+.51*random();
+  let dx=.5*twist+.23*sin(4*y+z)+cos(r)*spread;
+  let dy=-.73+.40*cos(u-2*sin(w))+.22*sin(v*3-w)+sin(r)*spread;
+  let dz=.43*cos(v+u*1.4)+.27*sin(w*3+v*3)+.72*(random()-.5);
+  const proj=dx*nx+dy*ny+dz*nz;
+  dx-=proj*nx;dy-=proj*ny;dz-=proj*nz;
+  roots[k]=x;roots[k+1]=y;roots[k+2]=z;
+  roots[k+3]=nx;roots[k+4]=ny;roots[k+5]=nz;
+  roots[k+6]=dx;roots[k+7]=dy;roots[k+8]=dz;
+  roots[k+9]=.54+random()*.52+random()**15*.52+.09*twist;
+  roots[k+10]=.55*random()+.45*random();
+  roots[k+11]=.5*sin(u*2.1+v-w)+.31*cos(v*4.8+w*3.7)+.19*sin(w*8.4+u*7.2);
+ }
+ const density=16500,unit=1/scale,epsilon=unit*3;
+ function height(x,y){
+  const rim=max(0,sdf(field,x,y)+L);
+  return H-L+sqrt(max(0,L*L+bulge*sdf(pressure,x,y)-rim*rim));
+ }
+ for(let j=3;j<M-3;j+=2)for(let i=3;i<M-3;i+=2){
+  const x=(i+1-mid)*unit,y=(mid-j-1)*unit,d=sdf(field,x,y);
+  if(d>1.5*unit)continue;
+  const x0=max(-1,x-epsilon),x1=min(1,x+epsilon),y0=max(-1,y-epsilon),y1=min(1,y+epsilon);
+  const dx=(height(x0,y)-height(x1,y))/(x1-x0),dy=(height(x,y0)-height(x,y1))/(y1-y0);
+  const slope=sqrt(1+dx*dx+dy*dy);
+  // 正反两面按面积取样，越接近侧面，单位投影面积内的绒毛越多。
+  const weight=2*density*(2*unit)**2*slope;
+  for(let n=random();n<weight;n++){
+   const u=x+unit*(2*random()-1),v=y+unit*(2*random()-1);
+   if(abs(u)>1||abs(v)>1||sdf(field,u,v)>0)continue;
+   const sign=random()<.5?-1:1;
+   fiber(u,v,sign*height(u,v),dx/slope,dy/slope,sign/slope);
+  }
+  // 把窄边界带内的点投到轮廓，再沿厚度轴铺满侧壁。
+  if(abs(d)<unit){
+   const gx=sdf(field,x1,y)-sdf(field,x0,y),gy=sdf(field,x,y1)-sdf(field,x,y0);
+   const len=Math.hypot(gx,gy)||1,nx=gx/len,ny=gy/len;
+   const reach=H-L+sqrt(.0018*bulge+.001*L);
+   for(let n=random();n<4*unit*reach*density;n++){
+    const t=unit*(2*random()-1);
+    fiber(x-nx*d+ny*t,y-ny*d-nx*t,(2*random()-1)*reach,nx,ny,0);
+   }
+  }
+ }
+ return roots.subarray(0,count*12);
+}
+
+// 眼睛的距离函数由表皮和绒毛共用，眨眼或移动视线时同步让出面部空间。
+function eyeGap(x,y,z,eyes,cx,cy,spacing){
+ if(z<0)return 4;
+ const eye=eyes[x>cx?1:0],axis=eye.axis;
+ const ex=abs(x-cx)-spacing-axis[2],ey=y-cy-axis[3];
+ const along=abs(ex*axis[0]+ey*axis[1]),across=ey*axis[0]-ex*axis[1];
+ if(abs(eye.bend)>.0001){
+  const bend=abs(eye.bend),v=across*Math.sign(eye.bend);
+  const radius=(eye.h**2+bend**2)/(2*bend),height=v+radius-bend*.5;
+  return (along*(radius-bend)<height*eye.h?abs(Math.hypot(along,height)-radius):Math.hypot(along-eye.h,v+bend*.5))-eye.r;
+ }
+ return sqrt(max(0,along-eye.h)**2+across*across)-eye.r;
+}
+
+// 无 WebGL2 时，复用同一批根部与梳理方向，用深度缓冲裁掉背面的绒毛。
+let cpuFur;
+function drawPileCPU(p,depth,profile,N,unit,pose,eyes,faceX,faceY,spacing,len,r,g,b){
+ const key=profile.join(',');
+ if(cpuFur?.key!==key||cpuFur.owner!==shape)cpuFur={key,owner:shape,roots:seedPile(shape,profile)};
+ const roots=cpuFur.roots,A=cos(pose.a),B=sin(pose.a),C=cos(pose.b),D=sin(pose.b),E=cos(pose.c),F=sin(pose.c);
+ const sy=1+pose.stretch,sxz=1/sqrt(sy),px=N/900,f=sqrt(24)/unit;
+ const matrix=[E*A,E*B*-D+F*C,E*B*C+F*D,-F*A,F*B*D+E*C,-F*B*C+E*D,-B,-A*D,A*C];
+ function project(k,x,y,z){return matrix[k]*x+matrix[k+1]*y+matrix[k+2]*z}
+ for(let i=0;i<roots.length;i+=12){
+  const x=roots[i],y=roots[i+1],z=roots[i+2],nx=roots[i+3],ny=roots[i+4],nz=roots[i+5];
+  const facing=project(6,nx,ny,nz);
+  if(facing<-.28)continue;
+  const gap=eyeGap(x,y,z,eyes,faceX,faceY,spacing);
+  if(gap<=0)continue;
+  const guard=min(1,gap/(.023+len*1.17)),size=len*roots[i+9]*guard;
+  const dx=(nx+roots[i+6]*.73)*size*sxz,dy=(ny+roots[i+7]*.73)*size*sy,dz=(nz+roots[i+8]*.73)*size*sxz;
+  const X=project(0,x*sxz,y*sy,z*sxz),Y=project(3,x*sxz,y*sy,z*sxz),Z=project(6,x*sxz,y*sy,z*sxz);
+  const z1=Z+project(6,dx,dy,dz),m=f/(5-Z),m1=f/(5-z1);
+  const u=(X+project(0,dx,dy,dz))*m1-X*m,v=Y*m-(Y+project(3,dx,dy,dz))*m1;
+  const x0=N/2+px*pose.shift+X*m,y0=N/2-px*pose.lift-Y*m;
+  const light=min(1,max(0,.41-.36*project(0,nx,ny,nz)+.46*project(3,nx,ny,nz)+.26*facing));
+  const shine=.03+.16*light*light+.14*(1-facing)**2;
+  const shade=.64+.31*light+.45*(roots[i+10]-.5)+.095*roots[i+11];
+  const steps=max(1,Math.ceil(max(abs(u),abs(v))));
+  for(let j=0;j<=steps;j++){
+   const t=j/steps,ix=Math.floor(x0+u*t),iy=Math.floor(y0+v*t);
+   if(ix<0||iy<0||ix>=N||iy>=N)continue;
+   const front=Z+(z1-Z)*t,strength=shade+.18*t;
+   const count=t<.68?3:1;
+   for(let s=0;s<count;s++){
+    const horizontal=abs(u)<=abs(v);
+    if(s&&horizontal&&(ix===0||ix===N-1))continue;
+    const k=iy*N+ix+(s===0?0:(s===1?-1:1)*(horizontal?1:N));
+    if(k<0||k>=depth.length||front<depth[k])continue;
+    const i4=k*4,alpha=s===0 ? .94-.42*t*t : .44,remain=(1-alpha)*p[i4+3]/255,total=alpha+remain;
+    const base=strength*(1-shine)*alpha,tip=strength*shine*alpha*245;
+    p[i4]=(p[i4]*remain+r*base+tip)/total;p[i4+1]=(p[i4+1]*remain+g*base+tip)/total;
+    p[i4+2]=(p[i4+2]*remain+b*base+tip)/total;p[i4+3]=total*255;
+    if(t>.95)depth[k]=front;
+   }
+  }
+ }
+}
+const faceGLSL=`
+ uniform mat3 inversePose;
+ uniform vec4 camera,body,face,axisL,axisR;
+ uniform vec3 ink,eyeL,eyeR;
+ uniform float pile;
+ float eyeDistance(vec3 q){
+  if(q.z<0.)return 4.;
+  bool right=q.x>face.x;
+  vec3 eye=right?eyeR:eyeL;
+  vec4 axis=right?axisR:axisL;
+  vec2 local=vec2(abs(q.x-face.x)-face.z-axis.z,q.y-face.y-axis.w);
+  float u=abs(dot(local,axis.xy)),v=dot(local,vec2(-axis.y,axis.x));
+  float dist=length(vec2(max(u-eye.y,0.),v));
+  if(abs(eye.z)>.0001){
+   v*=sign(eye.z);eye.z=abs(eye.z);
+   float radius=(eye.y*eye.y+eye.z*eye.z)/(2.*eye.z);
+   float h=v+radius-.5*eye.z;
+   dist=u*(radius-eye.z)<h*eye.y?abs(length(vec2(u,h))-radius):length(vec2(u-eye.y,v+.5*eye.z));
+  }
+  return dist-eye.x;
+ }
+ vec3 fiberColor(vec3 n,vec3 view,float root,float variance){
+  float light=smoothstep(-.74,1.,dot(n,vec3(-.56,.72,.41)));
+  float rim=pow(1.-clamp(dot(n,view),0.,1.),2.5);
+  vec3 base=ink*mix(vec3(.80,.50,.54),vec3(1.09,1.25,1.18),light);
+  float sheen=(.025+.16*light*light+.35*rim)*(.48+.52*root);
+  return mix(base,vec3(1.,.93,.83),sheen)*(.75+.32*root+variance);
+ }`;
+
+function pilePass(gl,link,uniforms){
+ const program=link(`precision highp float;
+  ${faceGLSL}
+  layout(location=0) in vec3 anchor;
+  layout(location=1) in vec3 normal;
+  layout(location=2) in vec3 groom;
+  layout(location=3) in vec3 variation;
+  uniform float viewport;
+  out vec3 tint;
+  out vec2 strand;
+  void main(){
+   mat3 model=inverse(inversePose);
+   vec3 base=model*anchor;
+   vec3 view=normalize(vec3(0.,0.,5.)-base);
+   vec3 n=normalize(transpose(inversePose)*normal);
+   float eye=eyeDistance(anchor);
+   if(dot(view,n)<-.38 || eye<-.002){gl_Position=vec4(-3.,0.,0.,1.);return;}
+   float t=float(gl_VertexID/2)/3.;
+   float side=gl_VertexID%2==0?-1.:1.;
+   float guard=smoothstep(.002,.023+pile*1.05,eye);
+   float len=pile*variation.x*guard;
+   vec3 tuft=normalize(normal+groom*.74);
+   vec3 curl=cross(normal,groom)*(.18*variation.z+.26*(variation.y-.5));
+   vec3 bend=groom*.42+curl;
+   vec3 q=base+model*(len*t*(tuft+bend*(t-.52)));
+   vec3 tangent=model*(tuft+bend*(2.*t-.52));
+   float depth=5.-q.z;
+   vec2 direction=tangent.xy+tangent.z*q.xy/depth;
+   vec2 across=vec2(-direction.y,direction.x)/max(.0001,length(direction));
+   float magnification=camera.w/(depth*camera.z);
+   float width=max(1.,magnification*.00385)*(.95+.32*variation.y)*(1.-.79*t);
+   vec2 screen=camera.xy+q.xy*magnification+side*width*across;
+   gl_Position=vec4(2.*screen/viewport-1.,-q.z/3.,1.);
+   strand=vec2(side,t);
+   vec3 fil=normalize(n+.22*model*groom);
+   tint=fiberColor(fil,view,t,(variation.y-.5)*.47+variation.z*.104)*(.87+.13*guard);
+  }`, `precision highp float;
+   in vec3 tint;
+   in vec2 strand;
+   out vec4 pixel;
+   void main(){
+    float opacity=(1.-smoothstep(.38,1.,abs(strand.x)))*(1.-smoothstep(.72,1.,strand.y));
+    if(opacity<.04)discard;
+    pixel=vec4(tint,opacity*.9);
+   }`);
+ const apply=uniforms(program),viewport=gl.getUniformLocation(program,'viewport');
+ const vao=gl.createVertexArray(),data=gl.createBuffer();
+ gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,data);
+ for(let i=0;i<4;i++){
+  gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,48,12*i);gl.vertexAttribDivisor(i,1);
+ }
+ gl.bindVertexArray(null);
+ let source,profile,count;
+ return (width,matrix,camera,body,face,color,eyes,length)=>{
+  const key=body.join(',');
+  if(source!==shape||profile!==key){
+   const roots=seedPile(shape,body);
+   gl.bindBuffer(gl.ARRAY_BUFFER,data);gl.bufferData(gl.ARRAY_BUFFER,roots,gl.STATIC_DRAW);
+   count=roots.length/12;source=shape;profile=key;
+  }
+  apply(matrix,camera,body,face,color,eyes,length);
+  gl.uniform1f(viewport,width);gl.bindVertexArray(vao);
+  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  // 先累积半透明底绒，再让外层毛尖互相遮挡。
+  gl.depthMask(false);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,6,count);
+  gl.depthMask(true);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,4,4,count);
+  gl.disable(gl.BLEND);gl.bindVertexArray(null);
+ };
+}
+// 静止和播放共用相同的超采样管线，距离场与鼓包只在更换 SVG 时上传。
+function createGPU(){
+ const buffer=document.createElement('canvas'),gl=buffer.getContext('webgl2',{antialias:false,depth:true});
+ if(!gl)return null;
+ function link(vert,frag){
+  const program=gl.createProgram();
+  for(const [type,body] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){
+   const s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\n'+body);gl.compileShader(s);
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+   gl.attachShader(program,s);gl.deleteShader(s);
+  }
+  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+  return program;
+ }
+ const program=link(`void main(){
+  vec2 corner=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+  gl_Position=vec4(corner*2.-1.,0.,1.);
+ }`,`precision highp float;
+ uniform highp sampler2D fields;
+ ${faceGLSL}
+ out vec4 pixel;
+ vec2 readField(vec2 p){return textureLod(fields,.5+p*vec2(${scale/M},-${scale/M}),0.).rg;}
+ void main(){
+  pixel=vec4(0.);
+  gl_FragDepth=1.;
+  float unit=camera.z;
+  vec3 origin=inversePose*vec3(0.,0.,5.);
+  vec3 dir=inversePose*vec3((gl_FragCoord.xy-camera.xy)*unit,-camera.w);
+  vec3 inv=1./mix(dir,vec3(1e-8),lessThan(abs(dir),vec3(1e-8)));
+  vec3 center=-origin*inv, extent=abs(inv)*vec3(1.,1.,body.w);
+  vec3 lo=center-extent,hi=center+extent;
+  float t=max(lo.x,max(lo.y,lo.z)),last=min(hi.x,min(hi.y,hi.z));
+  float dt=.86/length(dir),lateral=length(dir.xy);
+  for(int i=0;i<160;i++){
+   if(t>last)return;
+   vec3 q=origin+t*dir;
+   vec2 field=readField(q.xy);
+   if(field.r>.00065){t+=max(unit*.48,field.r)*dt;continue;}
+   float m=max(0.,field.r+body.y),n=max(0.,abs(q.z)-body.x+body.y);
+   float gap=m*m+n*n-body.y*body.y-body.z*field.g;
+   if(gap>.00045*(m+n+body.y+.001)){
+    float rate=2.*n*abs(dir.z)+(2.*m+2.6*body.z)*lateral;
+    t+=max(unit*.48*dt,gap/max(rate,.00001));continue;
+   }
+   float eye=eyeDistance(q),white=clamp(.5-eye/unit,0.,1.);
+   if(pile<=0.){pixel=vec4(mix(ink,vec3(1.),white),1.);return;}
+   gl_FragDepth=.5-(5.-t*camera.w)/6.;
+   vec2 du=vec2(.004,0.);
+   vec2 grad=vec2(max(m,.0001),-.5*body.z);
+   vec3 normal=vec3(dot(grad,readField(q.xy+du)-readField(q.xy-du)),
+     dot(grad,readField(q.xy+du.yx)-readField(q.xy-du.yx)),.008*sign(q.z)*max(n,.0001));
+   vec3 surfaceNormal=normalize(transpose(inversePose)*normal);
+   vec3 view=normalize(-inverse(inversePose)*dir);
+   vec3 under=fiberColor(surfaceNormal,view,.26,0.)*(.87+.13*smoothstep(0.,.045,eye));
+   vec3 felt=mix(vec3(.93,.84,.79),vec3(1.,.993,.965),smoothstep(0.,.014,-eye));
+   pixel=vec4(mix(under,felt,white),1.);return;
+  }
+ }`);
+ function uniforms(prog){
+  const loc=Object.fromEntries(['inversePose','camera','body','face','ink','eyeL','eyeR','axisL','axisR','pile'].map(n=>[n,gl.getUniformLocation(prog,n)]));
+  return (matrix,camera,body,face,color,eyes,length)=>{
+   gl.useProgram(prog);gl.uniform1f(loc.pile,length);
+   gl.uniformMatrix3fv(loc.inversePose,false,matrix);
+   gl.uniform4fv(loc.camera,camera);gl.uniform4fv(loc.body,body);gl.uniform4fv(loc.face,face);
+   gl.uniform3fv(loc.ink,color);
+   eyes.forEach(({r,h,bend,axis},i)=>{
+    gl.uniform3f(i?loc.eyeR:loc.eyeL,r,h,bend);
+    gl.uniform4fv(i?loc.axisR:loc.axisL,axis);
+   });
+  };
+ }
+ const apply=uniforms(program);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ for(const param of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,param,gl.LINEAR);
+ let cached,fur;
+ buffer.onwebglcontextlost=()=>{gpu=null;render(lastPose||rest())};
+ function paint(width,matrix,camera,body,face,color,eyes,length){
+  if(cached!==shape){
+   const data=new Float32Array(2*M*M);
+   for(let i=0;i<M*M;i++){data[2*i]=shape.field[i];data[2*i+1]=shape.pressure[i]}
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,M,M,0,gl.RG,gl.FLOAT,data);cached=shape;
+  }
+  if(buffer.width!==width)buffer.width=buffer.height=width;
+  gl.viewport(0,0,width,width);
+  if(length){gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clear(gl.DEPTH_BUFFER_BIT)}
+  else gl.disable(gl.DEPTH_TEST);
+  apply(matrix,camera,body,face,color,eyes,length);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  if(length){
+   fur??=pilePass(gl,link,uniforms);
+   fur(width,matrix,camera,body,face,color,eyes,length);
+  }
+  return buffer;
+ }
+ paint.dispose=()=>{buffer.onwebglcontextlost=null;gl.getExtension('WEBGL_lose_context')?.loseContext()};
+ return paint;
+}
+let gpu;
+try{gpu=createGPU()}catch(e){console.warn(e)}
+// 使用当前姿态重新渲染到独立画布，导出尺寸不受预览区域或设备像素比限制。
+async function exportPNG(size=1024){
+ if(!shape||!lastPose)throw Error('请等角色加载完成再导出');
+ if(!Number.isInteger(size)||size<1||size>2048)throw Error('PNG 边长应为 1–2048 的整数');
+ const image=document.createElement('canvas');
+ const target=image.getContext('2d');
+ if(!target)throw Error('无法创建导出画布');
+ render(lastPose,target,size);
+ return new Promise((resolve,reject)=>image.toBlob(blob=>{
+  if(blob)resolve(blob);else reject(Error('PNG 编码失败，请尝试较小尺寸'));
+ },'image/png'));
+}
+function render(pose,output=ctx,width=max(1,Math.round(canvas.getBoundingClientRect().width*devicePixelRatio))){
+ if(!shape)return;
+ const {a,b,c,blink,lift,stretch,lookX,lookY,wink,wide,smile,squint}=pose;
+ const dest=output.canvas;
+ if(dest.width!==width||dest.height!==width)dest.width=dest.height=width;
+ const N=width,px=width/900;
+ const {field,cx,cy,room,radius,pressure,peak,bounds}=shape;
+ const settings=appearance(),H=settings.depth/100,L=min(H,.35)*settings.bevel/100;
+ const puff=settings.puff/100,bulge=puff*(puff+2*L/max(.01,peak));
+ const halfZ=max(.00001,H+puff*peak);
+ const base=min(1.12,room*1.46),size=settings.eyeSize/100,face=base*size;
+ // 眼神先行，身体跟随。给小图形留足眼睛移动和放大的空间。
+ const halfSpacing=base*.302*(.45+.55*size),eyeR=.164*face*(1+.14*wide),eyeH=.19*face*(1+.22*wide);
+ const travel=min(.17*base,max(0,room-Math.hypot(halfSpacing,eyeH)-eyeR));
+ const faceX=cx+travel*lookX,faceY=cy+travel*lookY;
+ // 每只眼在自身坐标系中由一段带圆头的圆弧组成，弧高为零时退化成胶囊。
+ const eyelids=['L','R'].map((side,i)=>{
+   const closed=max(blink,i?wink:0,pose['close'+side]),tilt=pose['tilt'+side],joy=smile*pose['joy'+side];
+  const angle=(tilt+joy+squint)*PI/2;
+   const r=eyeR*pose['width'+side]*(1-.53*closed)*max(.18,1-.50*joy-.39*squint-.35*min(1,abs(tilt)));
+  const reach=halfSpacing*.92-r;
+  const h=min(eyeH*pose['length'+side]*(1-closed)*(1-.16*squint-.1*abs(tilt)),max(0,reach)/max(.01,abs(sin(angle))));
+   const bend=h*max(-.95,min(.95,.57*joy+.12*abs(tilt)+pose['bend'+side]));
+  return {r,h,bend,axis:[sin(angle),cos(angle),pose['out'+side]*base,pose['up'+side]*base]};
+ });
+ const color=parseInt(ink.slice(1),16),red=color>>16,green=color>>8&255,blue=color&255;
+ const A=cos(a),B=sin(a),C=cos(b),D=sin(b),E=cos(c),F=sin(c);
+ // 按实际截面算包围球，避免增加鼓包时预览被不必要地缩小。
+ let bound2=radius*radius+H*H;
+ for(let i=1;i<bounds.length;i++)if(bounds[i])bound2=max(bound2,bounds[i]+(H-L+sqrt(L*L+bulge*i/128))**2);
+ const pile=settings.material==='plush' ? .028+.00135*settings.furLength : 0;
+ const d=5,f=sqrt(d*d-1),view=max(1.33,1.04*f*sqrt(bound2/(d*d-bound2)))/pose.scale;
+ // 对局部射线施加逆缩放，让鼓包、侧壁和眼睛一起形变。三个轴缩放之积为 1。
+ const sy=1+stretch,sxz=sqrt(sy);
+ output.clearRect(0,0,width,width);
+ output.globalAlpha=opacity/100;
+ if(gpu){
+  const res=Math.ceil(1.5*width),k=res/900;
+  const matrix=[A*E*sxz,(C*F-D*B*E)/sy,(D*F+C*B*E)*sxz,
+    -A*F*sxz,(C*E+D*B*F)/sy,(D*E-C*B*F)*sxz,-B*sxz,-D*A/sy,C*A*sxz];
+  const target=gpu(res,matrix,[(450+pose.shift)*k,(450+lift)*k,2*view/(720*k),f],
+    [H,L,bulge,halfZ],[faceX,faceY,halfSpacing,eyeR],[red/255,green/255,blue/255],eyelids,pile);
+  output.drawImage(target,0,0,width,width);return;
+ }
+ if(layer.width!==N)layer.width=layer.height=N;
+ const frame=surface.createImageData(N,N),p=frame.data;
+ const depth=pile?new Float32Array(N*N).fill(-Infinity):null;
+ const unit=2*view/(720*px),ox=-B*d*sxz,oy=-D*A*d/sy,oz=C*A*d*sxz;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+   const u=(i+.5-N/2-pose.shift*px)*unit,v=(N/2+lift*px-j-.5)*unit;
+  const ax=u*E-v*F,ay=u*F+v*E,az=B*ax-A*f;
+  const dx=(A*ax+B*f)*sxz,dy=(C*ay-D*az)/sy,dz=(D*ay+C*az)*sxz;
+  const tx=-ox/dx,ty=-oy/dy,tz=-oz/dz,rx=abs(1/dx),ry=abs(1/dy),rz=abs(halfZ/dz);
+  let t=max(tx-rx,ty-ry,tz-rz);const end=min(tx+rx,ty+ry,tz+rz);
+  if(t>end)continue;
+  const dt=.86/sqrt(dx*dx+dy*dy+dz*dz),lateral=sqrt(dx*dx+dy*dy);
+  for(let step=0;step<160&&t<=end;step++){
+   const x=ox+t*dx,y=oy+t*dy,z=oz+t*dz;
+   const edge=sdf(field,x,y);
+   if(edge>.00065){t+=max(unit*.48,edge)*dt;continue}
+   const m=max(0,edge+L),n=max(0,abs(z)-H+L);
+   const residual=m*m+n*n-L*L-bulge*sdf(pressure,x,y);
+   // 这是隐式曲面方程而非距离。按射线方向的变化率限制步长。
+   if(residual>.00045*(m+n+L+.001)){
+    const rate=2*n*abs(dz)+(2*m+2.6*bulge)*lateral;
+    t+=max(unit*.48*dt,residual/max(rate,.00001));continue;
+   }
+    const white=max(0,min(1,.5-eyeGap(x,y,z,eyelids,faceX,faceY,halfSpacing)/unit));
+    if(depth)depth[j*N+i]=d-t*f;
+   const k=(j*N+i)*4;p[k]=red+(255-red)*white;p[k+1]=green+(255-green)*white;p[k+2]=blue+(255-blue)*white;p[k+3]=255;
+   break;
+  }
+ }
+ if(depth)drawPileCPU(p,depth,[H,L,bulge],N,unit,pose,eyelids,faceX,faceY,halfSpacing,pile,red,green,blue);
+ surface.putImageData(frame,0,0);output.drawImage(layer,0,0);
+}
+function ease(t,a,b){const u=min(1,max(0,(t-a)/(b-a)));return u*u*(3-2*u)}
+const pulse=(t,a,b,c)=>ease(t,a,b)-ease(t,b,c);
+const hold=(t,a,b,c,d)=>ease(t,a,b)-ease(t,c,d);
+const arc=(t,a,b)=>t>a&&t<b?4*(t-a)*(b-t)/(b-a)**2:0;
+const closeAt=(t,peak)=>pulse(t,peak-95,peak,peak+120);
+// Only a stationary preview inherits the user's rotation. Motion samples are absolute.
+function rest(still=false){return {a:still?yaw:0,b:still?pitch:0,c:still?roll:0,scale:1,bendL:0,bendR:0,closeL:0,closeR:0,blink:0,wink:0,wide:0,smile:0,squint:0,lookX:0,lookY:0,lift:0,shift:0,stretch:0,
+ tiltL:0,tiltR:0,widthL:1,widthR:1,lengthL:1,lengthR:1,upL:0,upR:0,outL:0,outR:0,joyL:1,joyR:1}}
+// 动作只描述姿态随时间（毫秒）的变化，同一份数据可以驱动所有 SVG。
+const library={
+ blink:[780,(p,t)=>{
+  p.blink=max(closeAt(t,150),closeAt(t,446));p.b-=p.blink*.065;p.c+=.12*pulse(t,0,420,780);
+ }],
+ wink:[1080,(p,t)=>{
+  const lean=hold(t,0,260,530,960);p.c-=.29*lean;p.a-=.16*lean;
+  p.wink=hold(t,170,277,468,625);p.lift=20*pulse(t,55,294,590);p.wide=.45*lean;
+ }],
+ look:[3130,(p,t)=>{
+  const l=hold(t,125,580,1240,1690),r=hold(t,1700,2120,2690,3130),mid=hold(t,1240,1690,1700,2120);
+  p.a+=-.36*l+.38*r;p.b+=.23*l+.08*r+.31*mid;
+  p.c+=.16*l-.21*r;
+  p.lookX=-.82*hold(t,0,171,1110,1450)+.66*hold(t,1560,1730,2630,2990);
+  p.lookY=.45*hold(t,60,270,1100,1330)-.28*r+.17*hold(t,2300,2420,2670,2830);
+  p.blink=closeAt(t,776);p.shift=-13*l+9*r;
+ }],
+ doubt:[2400,(p,t)=>{
+  const lock=hold(t,0,285,1810,2400),lower=hold(t,820,1220,1670,2130);
+  p.lookX=-.5*hold(t,0,145,1730,2170);p.lookY=.25*lock-.88*lower;
+  p.a-=.12*lock;p.b+=.27*lock-.29*lower;
+  p.c+=.19*lock-.34*hold(t,370,688,1460,2010);
+  // 两眼先形成夹角，再在保持眯眼时下移。
+  p.tiltL=.95*hold(t,366,535,1660,1950);p.tiltR=.78*hold(t,401,570,1710,2010);
+  p.upR=.055*hold(t,534,781,1480,1730);p.lengthR-=.23*lower;p.widthL-=.17*lower;
+  p.lift=-14*lower;p.blink=closeAt(t,1910);
+ }],
+ puzzle:[2580,(p,t)=>{
+  const first=hold(t,165,548,904,1270),second=hold(t,1050,1520,2000,2580);
+  p.a+=-.18*first+.21*second;p.c+=.36*first-.4*second;
+  p.lookX=-.58*hold(t,0,151,848,1040)+.52*hold(t,983,1130,1910,2270);
+  p.lookY=.28*first-.23*second;
+  const left=hold(t,210,389,908,1110),right=hold(t,1175,1420,1850,2260);
+  p.tiltL=.82*left;p.lengthL+=.16*right-.21*left;p.upL=.067*right-.032*left;
+  p.tiltR=.79*right;p.lengthR+=.2*left-.18*right;p.upR=.074*left-.038*right;
+  p.blink=closeAt(t,1030);p.shift=-19*first+26*second;p.lift=12*first-7*second;
+ }],
+ curious:[2120,(p,t)=>{
+  const glance=hold(t,0,210,1540,1950),lean=hold(t,140,660,1650,2120);
+  p.lookX=-.59*glance;p.lookY=.45*glance;p.a-=.29*lean;p.b+=.32*lean;
+  p.c+=.42*lean+.06*pulse(t,370,620,820);p.shift=-32*lean;p.wide=glance;p.blink=closeAt(t,1150);
+ }],
+ happy:[1870,(p,t)=>{
+  const joy=hold(t,235,315,1520,1600),hop=arc(t,356,875)+.39*arc(t,973,1260);
+  const dip=pulse(t,137,302,406)+.84*pulse(t,820,912,1010)+.4*pulse(t,1210,1300,1460);
+  p.wide=.8*pulse(t,0,130,235);p.smile=joy;
+  p.blink=max(hold(t,150,237,295,394),hold(t,1430,1530,1595,1740));
+  p.upR=.044*pulse(t,310,437,684);
+  p.upL=.036*joy;p.upR+=.036*joy;p.outL=p.outR=.016*joy;
+  p.b+=.10*hop-.16*dip;
+  p.c+=.27*pulse(t,182,602,1080)-.09*pulse(t,965,1260,1750);
+  p.lift=59*hop-19*dip;p.stretch=.048*hop-.091*dip;
+ }],
+ nod:[1230,(p,t)=>{
+  const dip=pulse(t,144,348,604)+.63*pulse(t,590,760,1100);
+  p.b+=.11*pulse(t,0,118,270)-.55*dip+.06*pulse(t,940,1080,1230);
+  p.lookY=-.48*dip;p.lift=-22*dip;p.blink=closeAt(t,345);p.stretch=-.044*dip;
+ }],
+ shake:[1320,(p,t)=>{
+  const wave=sin(4*PI*t/1320)*hold(t,0,140,890,1320);
+  p.a+=.55*wave;p.c-=.09*wave;p.shift=17*wave;
+  p.squint=.76*hold(t,0,165,845,1240);p.lookX=-.42*wave;
+ }],
+ jump:[1260,(p,t)=>{
+  const flight=arc(t,210,795)+.25*arc(t,893,1140),press=pulse(t,0,155,240)+pulse(t,743,843,958)+.34*pulse(t,1100,1160,1260);
+  p.lift=85*flight-28*press;p.stretch=.075*flight-.13*press;p.b+=.23*flight-.15*press;
+  p.c-=.19*pulse(t,210,450,820);p.blink=closeAt(t,840);p.lookY=.65*flight;
+ }],
+ spin:[1570,(p,t)=>{
+  const spin=ease(t,210,1280);p.a+=2*PI*spin-.25*pulse(t,0,215,440)+.14*pulse(t,1100,1270,1570);
+  p.c+=.17*sin(2*PI*spin);p.lift=36*arc(t,200,1300);p.blink=closeAt(t,1360);
+ }],
+ surprise:[1360,(p,t)=>{
+  const startled=hold(t,65,220,780,1240);p.wide=1.2*startled;p.lookY=.45*startled;
+  p.b+=.18*startled;p.c-=.13*startled;
+  p.lift=50*pulse(t,55,232,490)+9*pulse(t,500,625,770);p.stretch=.08*pulse(t,70,183,366)-.065*pulse(t,374,490,613);p.blink=closeAt(t,988);
+ }],
+ idle:[6400,(p,t)=>{
+  const breath=sin(4*PI*t/6400),glance=hold(t,1460,1890,2750,3280);
+  p.lift=9*breath;p.stretch=.018*breath;p.lookX=-.72*glance;p.lookY=.32*glance;
+  p.c+=.05*sin(2*PI*t/6400);p.a-=.14*hold(t,1620,2200,2800,3420);p.blink=max(closeAt(t,2350),closeAt(t,5580));
+ }],
+ listen:[3720,(p,t)=>{
+  const beat=pulse(t,1250,1470,1840)+.58*pulse(t,1950,2140,2430);
+  p.a=.09;p.c=.26+.05*sin(2*PI*t/3720);p.b=.16-.17*beat;p.lift=8-11*beat;p.lookX=.31;p.wide=.45;p.blink=closeAt(t,2900);
+ }],
+ think:[7460,(p,t)=>{
+  const seek=hold(t,551,1060,2160,2590),weigh=hold(t,2260,2740,4270,4960);
+  const check=hold(t,4540,5060,5480,5870),idea=hold(t,5730,5940,6470,7220);
+  p.a=-.32*seek+.23*weigh+.09*check;p.b=.06+.27*seek+.14*weigh-.24*check+.21*idea;
+  p.c=.18*seek-.19*weigh+.06*check-.06*idea;
+  p.lookX=-.67*hold(t,367,520,2040,2220)+.58*hold(t,2110,2270,4010,4300);
+  p.lookY=.5*hold(t,390,632,3230,3700)-.52*check+.42*idea;
+  p.blink=max(closeAt(t,1490),closeAt(t,5470),closeAt(t,6890));
+  p.tiltL=.9*hold(t,2940,3120,4840,5130);p.tiltR=.81*hold(t,2990,3210,4040,4320);
+  p.upR=.052*hold(t,4030,4280,4670,5100);p.lengthR+=.18*check;
+  p.wide=idea;p.lift=-9*check+19*idea+12*pulse(t,5710,5970,6190);
+  p.stretch=.05*pulse(t,5710,5920,6210);
+ }],
+ work:[3200,(p,t)=>{
+  const row=t%1600,scan=ease(row,0,1250)-ease(row,1250,1600);
+  p.lookX=1.56*scan-.78;p.lookY=-.32;p.a=.48*scan-.24;p.b=-.13-.09*sin(2*PI*t/3200);
+  p.c=.06-.12*scan;p.squint=.43;p.blink=closeAt(t,2960);
+ }],
+ talk:[2800,(p,t)=>{
+  const beat=pulse(t,0,162,356)+.48*pulse(t,350,500,650)+.82*pulse(t,645,853,1120)+pulse(t,1460,1680,1930)+.56*pulse(t,1940,2090,2300);
+  p.a=.08*sin(2*PI*t/2800);p.c=-.10*cos(2*PI*t/2800);p.b=.18+.1*beat;
+  p.stretch=.069*beat;p.wide=.6*beat;p.lift=17*beat;p.blink=closeAt(t,2500);
+ }]
+};
+// 眼形与视线可以各自交给动作控制，或由外部控制器固定。
+let expression='auto',gaze='auto';
+const expressions={
+ neutral:{}, bright:{wide:1}, focused:{squint:.82}, happy:{smile:1,upL:.036,upR:.036},
+ curious:{lengthL:1.18,upL:.06,lengthR:.84}, doubt:{tiltL:.95,tiltR:.78,upR:.055},
+ puzzled:{tiltL:.82,lengthL:.79,lengthR:1.2,upR:.074}, wink:{wink:1}, closed:{blink:1}
+};
+function withEyes(p){
+ if(expression!=='auto'){
+  const neutral=rest();
+  for(const key of ['wink','wide','smile','squint','tiltL','tiltR','bendL','bendR','closeL','closeR','widthL','widthR','lengthL','lengthR','upL','upR','outL','outR','joyL','joyR'])p[key]=neutral[key];
+  Object.assign(p,expressions[expression]);
+ }
+ if(gaze!=='auto'){p.lookX=gaze.x;p.lookY=gaze.y}
+ return p;
+}
+</script>
+<script>
+function showPose(p){
+ lastPose=p;render(p);
+ $('main').classList.toggle('long-motion',p.lift < -30);
+}
+function resizePreview(){if(!action)render(lastPose||withEyes(rest()))}
+new ResizeObserver(resizePreview).observe(canvas);
+window.addEventListener('resize',resizePreview);
+const strip=$('#moves');
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function selectMotion(name,align=true){
+ const buttons=[...strip.querySelectorAll('button')];
+ const chosen=buttons.find(el=>el.dataset.motion===name);
+ for(const el of buttons)el.setAttribute('aria-pressed',String(el===chosen));
+ if(align&&chosen)strip.scrollTo({left:chosen.offsetLeft-buttons[0].offsetLeft,behavior:reduceMotion.matches?'instant':'smooth'});
+}
+function stop(){cancelAnimationFrame(raf);action=null}
+function draw(now=performance.now()){
+ const p=rest(!action||action==='return');
+ if(action){
+  const elapsed=max(0,now-start)*playSpeed,[duration,sample]=library[action];
+  if(looping||elapsed<duration){
+   sample(p,elapsed%duration);
+   if(action==='return'&&fromPose){
+    const blend=ease(elapsed,0,duration);
+    for(const key in p){
+     let delta=fromPose[key]-p[key];
+     if(key==='a')delta=Math.atan2(sin(delta),cos(delta));
+     p[key]+=delta*(1-blend);
+    }
+   }
+  }else{stop();Object.assign(p,rest(true))}
+ }
+  showPose(withEyes(p));if(action)raf=requestAnimationFrame(draw);
+  canvas.dispatchEvent(new Event('posechange'));
+}
+library.return=[300,()=>{}];
+function play(name,loop,speed=1){
+ fromPose=name==='return'?lastPose:null;stop();action=name;looping=loop;playSpeed=speed;
+  start=performance.now();selectMotion(name);draw(start);
+}
+strip.onclick=e=>{
+ const el=e.target.closest('button[data-motion]');if(!el)return;
+ const name=el.dataset.motion,ending=action===name&&looping;
+ if(!ending&&el.hasAttribute('data-custom'))el.dispatchEvent(new Event('autoface',{bubbles:true}));
+  // 动作栏用于连续预览，保留时间轴和导出项目各自的循环设置。
+  if(ending)play('return',false);
+  else play(name,true);
+};
+strip.onkeydown=e=>{
+ const buttons=[...strip.querySelectorAll('button')],idx=buttons.indexOf(e.target);
+ const target={Home:0,End:buttons.length-1,ArrowLeft:idx-1,ArrowRight:idx+1}[e.key];
+ if(target===undefined)return;
+ e.preventDefault();const next=buttons[min(buttons.length-1,max(0,target))];
+ next.focus({preventScroll:true});if(next!==e.target)next.click();
+};
+let scrollEnd;
+strip.addEventListener('wheel',e=>{
+ if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+ e.preventDefault();strip.classList.add('scrolling');strip.scrollLeft+=e.deltaY*(e.deltaMode===1?18:1);
+ clearTimeout(scrollEnd);scrollEnd=setTimeout(()=>strip.classList.remove('scrolling'),180);
+},{passive:false});
+strip.onpointerdown=e=>{
+ if(e.pointerType!=='mouse'||e.button!==0)return;
+ const x=e.clientX,left=strip.scrollLeft;
+ strip.onpointermove=move=>{
+  if(!strip.hasPointerCapture(e.pointerId)&&Math.abs(move.clientX-x)<5)return;
+  strip.setPointerCapture(e.pointerId);strip.classList.add('scrolling');
+  strip.scrollLeft=left+x-move.clientX;
+ };
+ const finish=()=>{strip.onpointermove=null;strip.classList.remove('scrolling');window.removeEventListener('pointerup',finish);window.removeEventListener('pointercancel',finish)};
+ window.addEventListener('pointerup',finish);window.addEventListener('pointercancel',finish);
+};
+function setInk(color,alpha=opacity){
+ ink=color.toLowerCase();
+ opacity=alpha;
+ $('#shapes').style.setProperty('--ink',ink);
+ const preset=opacity===100&&colors.find(b=>b.style.getPropertyValue('--color')===ink);
+ for(const b of colors)b.setAttribute('aria-pressed',String(preset===b));
+ const custom=$('#customColor');custom.classList.toggle('selected',!preset);
+ custom.style.setProperty('--current',ink);
+ custom.dispatchEvent(new Event('inkchange'));
+}
+function changeColor(color,alpha=100){setInk(color,alpha);if(!action)resizePreview()}
+colors.forEach(el=>el.onclick=()=>changeColor(el.style.getPropertyValue('--color')));
+const menus=[...document.querySelectorAll('nav button')];
+function showPanel(active){
+ $('main').classList.toggle('panel-open',!!active);
+ for(const button of menus){
+  const open=active===button;
+  button.setAttribute('aria-expanded',String(open));
+  document.getElementById(button.getAttribute('aria-controls')).hidden=!open;
+ }
+}
+for(const button of menus)button.onclick=()=>{
+ const opening=button.getAttribute('aria-expanded')!=='true';showPanel(opening?button:null);
+  if(opening){
+   const panel=document.getElementById(button.getAttribute('aria-controls'));
+   panel.scrollTop=0;panel.dispatchEvent(new Event('panelopen'));(panel.querySelector('[aria-pressed=true]')||panel.querySelector('select,button'))?.focus({preventScroll:true});
+  }
+};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('nav,.panel,#shapes,#colors,#palette,#moves,canvas'))showPanel(null)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.defaultPrevented&&!$('#palette').matches(':popover-open')){
+  const open=menus.find(b=>b.getAttribute('aria-expanded')==='true');
+  if(open){showPanel(null);open.focus()}
+ }
+});
+for(const el of document.querySelectorAll('input[type=range]:not(#palette *)')){
+ el.previousElementSibling.value=el.value+'%';
+  el.oninput=()=>{el.previousElementSibling.value=el.value+'%';if(!action){cancelAnimationFrame(raf);raf=requestAnimationFrame(resizePreview)}};
+}
+function reset(){stop();selectMotion('idle');yaw=pitch=roll=0;draw()}
+canvas.ondblclick=reset;
+const wrap=a=>Math.atan2(sin(a),cos(a));
+canvas.onpointerdown=e=>{stop();canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+canvas.onpointermove=e=>{if(!drag)return;const k=PI*1.6/canvas.clientWidth; yaw=wrap(drag[2]+(e.clientX-drag[0])*k);pitch=max(-PI/2,min(PI/2,drag[3]+(drag[1]-e.clientY)*k));cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+canvas.onlostpointercapture=()=>{drag=null;cancelAnimationFrame(raf);draw()};
+canvas.onkeydown=e=>{if(e.key==='Home')return reset();if(!e.key.startsWith('Arrow'))return;e.preventDefault();stop();yaw+=({'ArrowRight':1,'ArrowLeft':-1}[e.key]||0)*PI/12;pitch=max(-PI/2,min(PI/2,pitch+({'ArrowUp':1,'ArrowDown':-1}[e.key]||0)*PI/12));draw()};
+const flowerSVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M100 25 C154 -14 214 46 175 100 C214 154 154 214 100 175 C46 214 -14 154 25 100 C-14 46 46 -14 100 25Z"/></svg>`;
+const silhouette=body=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${body}</svg>`;
+const shapeSources={
+ flower:flowerSVG,
+ drop:silhouette('<path d="M100 3 C115 3 180 75 180 117 A80 80 0 1 1 20 117 C20 75 85 3 100 3Z"/>'),
+ square:silhouette('<rect x="2" y="2" width="196" height="196" rx="59"/>'),
+ triangle:silhouette('<path d="M69 32 Q100 -20 131 32 L190 136 Q217 186 161 186 H39 Q-17 186 10 136 Z"/>'),
+ circle:silhouette('<circle cx="100" cy="100" r="98"/>'),
+ octagon:silhouette('<path d="M63.4 2 H136.6 Q140.6 2 143.43 4.83 L195.17 56.57 Q198 59.4 198 63.4 V136.6 Q198 140.6 195.17 143.43 L143.43 195.17 Q140.6 198 136.6 198 H63.4 Q59.4 198 56.57 195.17 L4.83 143.43 Q2 140.6 2 136.6 V63.4 Q2 59.4 4.83 56.57 L56.57 4.83 Q59.4 2 63.4 2Z"/>'),
+ diamond:silhouette('<path d="M80 12 Q100 -6 120 12 L188 80 Q206 100 188 120 L120 188 Q100 206 80 188 L12 120 Q-6 100 12 80Z"/>')
+};
+$('#shapes [data-shape=octagon]').style.setProperty('--mask',`url("data:image/svg+xml,${encodeURIComponent(shapeSources.octagon)}")`);
+for(const button of document.querySelectorAll('[data-shape]'))button.onclick=async()=>{
+ if(await load(shapeSources[button.dataset.shape],button.title,++token,{preserve:true})){
+  if(!action)resizePreview();
+ }
+};
+const canvasReady=load(shapeSources.drop,'水滴',++token);
+setupPngExport(exportPNG,()=>$('#name').textContent);
+</script><script src="persona-mcp/palette.js"></script></html>
