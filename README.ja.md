@@ -83,19 +83,162 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ### 書き出して使う
 
-試作にはループ動画を、アプリには **React** または **Web SDK** を使えます。どちらのパッケージにもオフラインプレビューと単独で動くプレーヤーが付属します。
+透過画像、ループするスタンプ、アプリに反応するキャラクター。下のファイル名からサンプルをダウンロードできます。
 
-<p align="center"><img src="docs/assets/guide/export.png" width="740" alt="書き出しパネルで透明な1024 × 1024のPNGを選択。"></p>
+| 透過画像 | ループ動画 | アプリ連携 |
+| :---: | :---: | :---: |
+| ![PNG](docs/examples/sprout.png) | ![Bounce](docs/examples/bounce.gif) | ![listen → think → talk → idle](docs/examples/player.webp) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) | [React ZIP](docs/examples/sprout-react.zip) · [Web SDK ZIP](docs/examples/sprout-web.zip) |
+
+展開後に `Avatar/index.html` を開くとオフラインで確認できます。React では `Avatar` フォルダごと `src` にコピーします。
 
 ## 活用例
 
-**音声アシスタントの状態を伝える。** 会話の状態とプレーヤーを連動させます。マイクがオンなら `listen`、話し終えたら `think`、応答の読み上げ中は `talk`、終了後は `idle` に戻します。
+### 音声メモ · 話すタイミングを伝える
 
-| 場面 | 使い方 |
-| --- | --- |
-| ウェブサイト | ヘルプを開くと顔を出し、質問を送信するとうなずきます。 |
-| 操作への反応 | アップロード中は **Working**、成功時は **Happy**、再試行の案内には **Confused**。 |
-| スタンプやSNS | ウインクをループ GIF にしたり、製品紹介に短い MP4 を添えたりできます。 |
+金曜の会議をメモする間は聞き役に。送信後は考え、音声が流れ始めてから話し出します。
+
+![音声メモ · 話すタイミングを伝える](docs/examples/voice.webp)
+
+`listen` → `think` → `talk` → `idle`
+
+> **プロンプト例** · 録音と再生のイベントに連動させて。テキスト受信後も考え続け、再生終了や中断で待機に戻して。
+
+<details>
+<summary>実装例 · React</summary>
+
+```jsx
+import Persona from './Avatar/Persona.jsx'
+
+export function VoiceNote({ recording, pending, playing }) {
+  const motion = recording ? 'listen' : playing ? 'talk' : pending ? 'think' : 'idle'
+  return <Persona size={160} motion={motion} />
+}
+```
+
+</details>
+
+### 作品集 · 選んだ作品に視線を向ける
+
+2枚のカードの間にキャラクターを配置します。カーソルやキーボードのフォーカスを目で追い、選択時にうなずきます。
+
+![作品集 · 選んだ作品に視線を向ける](docs/examples/portfolio.webp)
+
+`lookAt(-0.9, 0)` → `lookAt(0.9, 0)` → `nod` → `lookAt()`
+
+> **プロンプト例** · 目だけでカードを追って。タップにも反応し、離れたら視線を戻して。
+
+<details>
+<summary>実装例 · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function bindCard(bot, card, x) {
+  const follow = () => bot.lookAt(x, 0)
+  card.onpointerenter = card.onfocus = follow
+  card.onpointerleave = card.onblur = () => bot.lookAt()
+  card.onclick = () => { follow(); bot.play('nod') }
+}
+bindCard(bot, document.querySelector('#brand'), -0.9)
+bindCard(bot, document.querySelector('#motion'), 0.9)
+```
+
+</details>
+
+### アップロード · 再試行を案内する
+
+60%で接続が切れると、困った顔と一緒に原因と再試行ボタンを表示。成功したら笑顔になります。
+
+![アップロード · 再試行を案内する](docs/examples/upload.webp)
+
+`work` → `puzzle` → `work` → `happy`
+
+> **プロンプト例** · 送信中は Working。失敗時はファイルを保持して再試行を促し、サーバーが成功を返したら Happy を再生して。
+
+<details>
+<summary>実装例 · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+async function submit(file, upload, showRetry) {
+  bot.play('work')
+  try {
+    await upload(file)
+    bot.play('happy')
+  } catch (error) {
+    bot.play('puzzle')
+    showRetry(error, () => submit(file, upload, showRetry))
+  }
+}
+```
+
+</details>
+
+### 英語学習 · 正解の前にヒントを出す
+
+stone を選ぶと首をかしげてヒントを出します。sprout を選ぶと笑顔になり、例文が完成します。
+
+![英語学習 · 正解の前にヒントを出す](docs/examples/quiz.webp)
+
+`idle` → `curious` → `happy`
+
+> **プロンプト例** · 最初の間違いではヒントだけ、2回目は解説を表示して。正解したら笑顔にして。
+
+<details>
+<summary>実装例 · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function answer(word, attempt) {
+  if (word === 'sprout') {
+    bot.play('happy')
+    return 'A tiny green sprout grew from the seed.'
+  }
+  bot.play(attempt === 1 ? 'curious' : 'nod')
+  return attempt === 1 ? 'It just started to grow.' : 'A sprout is a young plant.'
+}
+```
+
+</details>
+
+### スタンプ · 仕事で使える4つの返事
+
+色と形をそろえて **Export → GIF** で各動作を選びます。スタンプをクリックして 320 × 320 の GIF を保存できます。
+
+| 了解 | 任せて | 完了 | どういうこと？ |
+| :---: | :---: | :---: | :---: |
+| [![了解](docs/examples/nod.gif)](docs/examples/nod.gif) | [![任せて](docs/examples/wink.gif)](docs/examples/wink.gif) | [![完了](docs/examples/happy.gif)](docs/examples/happy.gif) | [![どういうこと？](docs/examples/puzzle.gif)](docs/examples/puzzle.gif) |
+| Nod | Wink | Happy | Confused |
 
 ## はじめに
 

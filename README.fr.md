@@ -83,19 +83,162 @@ Pour reproduire la comparaison, donnez à l’agent les images clés de [Quick g
 
 ### Exportez votre création
 
-Exportez une boucle pour une maquette ou intégrez le personnage avec **React** ou le **Web SDK**. Les deux options incluent un aperçu hors ligne et un lecteur indépendant du studio.
+Enregistrez une image transparente, partagez un autocollant animé ou pilotez le personnage dans votre application. Téléchargez les exemples ci-dessous.
 
-<p align="center"><img src="docs/assets/guide/export.png" width="740" alt="Export d’un PNG transparent de 1024 × 1024 pixels."></p>
+| Image | Animation | Application |
+| :---: | :---: | :---: |
+| ![PNG](docs/examples/sprout.png) | ![Bounce](docs/examples/bounce.gif) | ![listen → think → talk → idle](docs/examples/player.webp) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) | [React ZIP](docs/examples/sprout-react.zip) · [Web SDK ZIP](docs/examples/sprout-web.zip) |
+
+Décompressez le fichier et ouvrez `Avatar/index.html` hors ligne. Pour React, copiez le dossier `Avatar` dans `src`.
 
 ## Cas pratiques
 
-**Montrez quand l’assistant vocal écoute.** Reliez le lecteur aux états de la conversation. Utilisez `listen` quand le micro est ouvert, `think` quand la personne finit de parler, `talk` pendant la réponse et `idle` à la fin.
+### Notes vocales · À qui la parole ?
 
-| Contexte | Exemple |
-| --- | --- |
-| Site interactif | La mascotte se montre à l’ouverture de l’aide et hoche la tête à l’envoi d’une question. |
-| Suivi des actions | Lancez **Working** pendant l’envoi, **Happy** en cas de succès et **Confused** pour inviter à réessayer. |
-| Réseaux sociaux | Exportez un clin d’œil en GIF animé ou ajoutez un court MP4 à une annonce. |
+La mascotte écoute la note sur la réunion de vendredi, réfléchit après l’envoi et parle dès que la lecture audio démarre.
+
+![Notes vocales · À qui la parole ?](docs/examples/voice.webp)
+
+`listen` → `think` → `talk` → `idle`
+
+> **Demande à essayer** · Relie les événements d’enregistrement et de lecture. Attends le son même si le texte arrive avant. Reviens au repos à la fin ou en cas d’interruption.
+
+<details>
+<summary>Exemple de code · React</summary>
+
+```jsx
+import Persona from './Avatar/Persona.jsx'
+
+export function VoiceNote({ recording, pending, playing }) {
+  const motion = recording ? 'listen' : playing ? 'talk' : pending ? 'think' : 'idle'
+  return <Persona size={160} motion={motion} />
+}
+```
+
+</details>
+
+### Portfolio · Suivre la sélection
+
+Entre deux projets, la mascotte regarde la carte survolée ou ciblée au clavier. Elle hoche la tête à la sélection.
+
+![Portfolio · Suivre la sélection](docs/examples/portfolio.webp)
+
+`lookAt(-0.9, 0)` → `lookAt(0.9, 0)` → `nod` → `lookAt()`
+
+> **Demande à essayer** · Déplace uniquement les yeux. Réagis aussi au toucher et relâche le regard à la sortie.
+
+<details>
+<summary>Exemple de code · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function bindCard(bot, card, x) {
+  const follow = () => bot.lookAt(x, 0)
+  card.onpointerenter = card.onfocus = follow
+  card.onpointerleave = card.onblur = () => bot.lookAt()
+  card.onclick = () => { follow(); bot.play('nod') }
+}
+bindCard(bot, document.querySelector('#brand'), -0.9)
+bindCard(bot, document.querySelector('#motion'), 0.9)
+```
+
+</details>
+
+### Envoi · Aider à réessayer
+
+À 60 %, la connexion se coupe. La mascotte paraît perplexe à côté du message et du bouton de reprise. Elle sourit une fois le fichier envoyé.
+
+![Envoi · Aider à réessayer](docs/examples/upload.webp)
+
+`work` → `puzzle` → `work` → `happy`
+
+> **Demande à essayer** · Joue Working en boucle. En cas d’échec, conserve le fichier et propose de réessayer. Lance Happy après confirmation du serveur.
+
+<details>
+<summary>Exemple de code · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+async function submit(file, upload, showRetry) {
+  bot.play('work')
+  try {
+    await upload(file)
+    bot.play('happy')
+  } catch (error) {
+    bot.play('puzzle')
+    showRetry(error, () => submit(file, upload, showRetry))
+  }
+}
+```
+
+</details>
+
+### Anglais · Donner un indice
+
+Avec « stone », le personnage penche la tête et donne un indice. Avec « sprout », il sourit et affiche la phrase complète.
+
+![Anglais · Donner un indice](docs/examples/quiz.webp)
+
+`idle` → `curious` → `happy`
+
+> **Demande à essayer** · Donne un indice à la première erreur et une explication à la seconde. Souris en cas de réussite.
+
+<details>
+<summary>Exemple de code · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function answer(word, attempt) {
+  if (word === 'sprout') {
+    bot.play('happy')
+    return 'A tiny green sprout grew from the seed.'
+  }
+  bot.play(attempt === 1 ? 'curious' : 'nod')
+  return attempt === 1 ? 'It just started to grow.' : 'A sprout is a young plant.'
+}
+```
+
+</details>
+
+### Autocollants · Quatre réactions pour votre équipe
+
+Gardez la forme et la couleur. Sélectionnez chaque geste dans **Export → GIF**. Cliquez pour enregistrer le GIF de 320 × 320.
+
+| Compris | Je gère | Terminé | Pas compris |
+| :---: | :---: | :---: | :---: |
+| [![Compris](docs/examples/nod.gif)](docs/examples/nod.gif) | [![Je gère](docs/examples/wink.gif)](docs/examples/wink.gif) | [![Terminé](docs/examples/happy.gif)](docs/examples/happy.gif) | [![Pas compris](docs/examples/puzzle.gif)](docs/examples/puzzle.gif) |
+| Nod | Wink | Happy | Confused |
 
 ## Premiers pas
 

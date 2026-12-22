@@ -83,19 +83,162 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ### Экспортируйте результат
 
-Экспортируйте зацикленную анимацию для прототипа или подключите **React** или **Web SDK**. Оба пакета содержат автономный проигрыватель и пример для просмотра без интернета.
+Сохраните картинку с прозрачностью, отправьте анимированный стикер или управляйте персонажем из приложения. Примеры можно скачать ниже.
 
-<p align="center"><img src="docs/assets/guide/export.png" width="740" alt="Выбран экспорт прозрачного PNG размером 1024 × 1024."></p>
+| Изображение | Анимация | Приложение |
+| :---: | :---: | :---: |
+| ![PNG](docs/examples/sprout.png) | ![Bounce](docs/examples/bounce.gif) | ![listen → think → talk → idle](docs/examples/player.webp) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) | [React ZIP](docs/examples/sprout-react.zip) · [Web SDK ZIP](docs/examples/sprout-web.zip) |
+
+Распакуйте архив и откройте `Avatar/index.html` без интернета. Для React скопируйте папку `Avatar` в `src`.
 
 ## Сценарии использования
 
-**Покажите, когда голосовой помощник слушает.** Свяжите проигрыватель с этапами диалога. При включённом микрофоне используйте `listen`, после вопроса — `think`, во время ответа — `talk`, а затем вернитесь к `idle`.
+### Голосовые заметки · Чья очередь говорить?
 
-| Сценарий | Пример |
-| --- | --- |
-| Интерактивный сайт | Персонаж выглядывает при открытии справки и кивает после отправки вопроса. |
-| Состояние операции | При загрузке файла включите **Working**, при успехе — **Happy**, при предложении повторить попытку — **Confused**. |
-| Соцсети | Экспортируйте подмигивание в GIF или добавьте короткий MP4 к анонсу продукта. |
+Персонаж слушает заметку о встрече в пятницу, думает после отправки и говорит с началом воспроизведения звука.
+
+![Голосовые заметки · Чья очередь говорить?](docs/examples/voice.webp)
+
+`listen` → `think` → `talk` → `idle`
+
+> **Пример запроса** · Привяжи движения к записи и воспроизведению. Дождись звука даже после получения текста. При остановке вернись в режим ожидания.
+
+<details>
+<summary>Пример кода · React</summary>
+
+```jsx
+import Persona from './Avatar/Persona.jsx'
+
+export function VoiceNote({ recording, pending, playing }) {
+  const motion = recording ? 'listen' : playing ? 'talk' : pending ? 'think' : 'idle'
+  return <Persona size={160} motion={motion} />
+}
+```
+
+</details>
+
+### Портфолио · Следить за выбором
+
+Персонаж между проектами смотрит на карточку под курсором или в фокусе клавиатуры. При выборе он кивает.
+
+![Портфолио · Следить за выбором](docs/examples/portfolio.webp)
+
+`lookAt(-0.9, 0)` → `lookAt(0.9, 0)` → `nod` → `lookAt()`
+
+> **Пример запроса** · Перемещай только взгляд. Реагируй и на касание. При уходе с карточки освободи взгляд.
+
+<details>
+<summary>Пример кода · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function bindCard(bot, card, x) {
+  const follow = () => bot.lookAt(x, 0)
+  card.onpointerenter = card.onfocus = follow
+  card.onpointerleave = card.onblur = () => bot.lookAt()
+  card.onclick = () => { follow(); bot.play('nod') }
+}
+bindCard(bot, document.querySelector('#brand'), -0.9)
+bindCard(bot, document.querySelector('#motion'), 0.9)
+```
+
+</details>
+
+### Загрузка · Помочь повторить попытку
+
+На 60 % связь прерывается. Рядом с озадаченным персонажем появляются причина и кнопка повтора. При успехе он улыбается.
+
+![Загрузка · Помочь повторить попытку](docs/examples/upload.webp)
+
+`work` → `puzzle` → `work` → `happy`
+
+> **Пример запроса** · Повторяй Working во время загрузки. При ошибке сохрани файл для повтора. Запусти Happy после подтверждения сервера.
+
+<details>
+<summary>Пример кода · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+async function submit(file, upload, showRetry) {
+  bot.play('work')
+  try {
+    await upload(file)
+    bot.play('happy')
+  } catch (error) {
+    bot.play('puzzle')
+    showRetry(error, () => submit(file, upload, showRetry))
+  }
+}
+```
+
+</details>
+
+### Английский · Сначала подсказка
+
+При выборе «stone» персонаж наклоняет голову и даёт подсказку. При выборе «sprout» он улыбается и показывает полное предложение.
+
+![Английский · Сначала подсказка](docs/examples/quiz.webp)
+
+`idle` → `curious` → `happy`
+
+> **Пример запроса** · При первой ошибке дай подсказку, при второй объясни ответ. Улыбнись при верном выборе.
+
+<details>
+<summary>Пример кода · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function answer(word, attempt) {
+  if (word === 'sprout') {
+    bot.play('happy')
+    return 'A tiny green sprout grew from the seed.'
+  }
+  bot.play(attempt === 1 ? 'curious' : 'nod')
+  return attempt === 1 ? 'It just started to grow.' : 'A sprout is a young plant.'
+}
+```
+
+</details>
+
+### Стикеры · Четыре реакции для команды
+
+Сохраните форму и цвет. Выберите каждое движение в **Export → GIF**. Нажмите на стикер, чтобы сохранить GIF 320 × 320.
+
+| Понял | Беру на себя | Готово | Не понял |
+| :---: | :---: | :---: | :---: |
+| [![Понял](docs/examples/nod.gif)](docs/examples/nod.gif) | [![Беру на себя](docs/examples/wink.gif)](docs/examples/wink.gif) | [![Готово](docs/examples/happy.gif)](docs/examples/happy.gif) | [![Не понял](docs/examples/puzzle.gif)](docs/examples/puzzle.gif) |
+| Nod | Wink | Happy | Confused |
 
 ## Быстрый старт
 

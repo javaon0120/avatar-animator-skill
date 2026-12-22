@@ -83,19 +83,162 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ### 내보내기
 
-프로토타입에 쓸 반복 영상을 내보내거나 **React** 또는 **Web SDK** 로 앱에 연결하세요. 두 패키지 모두 오프라인 미리 보기와 독립 실행형 플레이어를 제공합니다.
+투명 이미지, 반복 스티커, 앱 상태에 반응하는 캐릭터를 만들 수 있습니다. 아래 파일명을 눌러 예제를 받으세요.
 
-<p align="center"><img src="docs/assets/guide/export.png" width="740" alt="내보내기 패널에서 투명한 1024 × 1024 PNG를 선택한 모습입니다."></p>
+| 투명 이미지 | 반복 애니메이션 | 앱 연동 |
+| :---: | :---: | :---: |
+| ![PNG](docs/examples/sprout.png) | ![Bounce](docs/examples/bounce.gif) | ![listen → think → talk → idle](docs/examples/player.webp) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) | [React ZIP](docs/examples/sprout-react.zip) · [Web SDK ZIP](docs/examples/sprout-web.zip) |
+
+압축을 풀고 `Avatar/index.html` 을 열면 오프라인으로 볼 수 있습니다. React에서는 `Avatar` 폴더를 `src` 에 복사하세요.
 
 ## 활용 사례
 
-**음성 도우미가 언제 듣고 있는지 보여 주세요.** 앱의 대화 상태를 플레이어에 연결하세요. 마이크가 켜지면 `listen`, 사용자가 말을 마치면 `think`, 답변을 읽을 때는 `talk`, 재생이 끝나면 `idle` 로 전환합니다.
+### 음성 메모 · 말할 차례 알려 주기
 
-| 상황 | 활용 방법 |
-| --- | --- |
-| 웹사이트 | 도움말을 열면 얼굴을 내밀고 질문을 보내면 끄덕입니다. |
-| 작업 상태 | 업로드 중에는 **Working**, 성공하면 **Happy**, 재시도 안내에는 **Confused** 를 사용하세요. |
-| 스티커와 SNS | 윙크를 반복 GIF로 만들거나 제품 소식에 짧은 MP4를 넣으세요. |
+금요일 회의를 기록하는 동안 귀를 기울이고 전송 후 생각합니다. 음성 재생이 시작돼야 말합니다.
+
+![음성 메모 · 말할 차례 알려 주기](docs/examples/voice.webp)
+
+`listen` → `think` → `talk` → `idle`
+
+> **프롬프트 예시** · 녹음 및 재생 이벤트에 연결해 줘. 텍스트만 받으면 계속 생각하고 재생이 끝나거나 중단되면 대기해 줘.
+
+<details>
+<summary>연동 예제 · React</summary>
+
+```jsx
+import Persona from './Avatar/Persona.jsx'
+
+export function VoiceNote({ recording, pending, playing }) {
+  const motion = recording ? 'listen' : playing ? 'talk' : pending ? 'think' : 'idle'
+  return <Persona size={160} motion={motion} />
+}
+```
+
+</details>
+
+### 포트폴리오 · 작품을 따라가는 시선
+
+두 작품 사이에 캐릭터를 두세요. 마우스나 키보드 포커스를 따라 시선을 옮기고 선택하면 끄덕입니다.
+
+![포트폴리오 · 작품을 따라가는 시선](docs/examples/portfolio.webp)
+
+`lookAt(-0.9, 0)` → `lookAt(0.9, 0)` → `nod` → `lookAt()`
+
+> **프롬프트 예시** · 눈으로만 카드를 따라가고 터치에도 반응해 줘. 벗어나면 시선을 되돌려 줘.
+
+<details>
+<summary>연동 예제 · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function bindCard(bot, card, x) {
+  const follow = () => bot.lookAt(x, 0)
+  card.onpointerenter = card.onfocus = follow
+  card.onpointerleave = card.onblur = () => bot.lookAt()
+  card.onclick = () => { follow(); bot.play('nod') }
+}
+bindCard(bot, document.querySelector('#brand'), -0.9)
+bindCard(bot, document.querySelector('#motion'), 0.9)
+```
+
+</details>
+
+### 파일 전송 · 다시 시도하기
+
+60%에서 연결이 끊기면 당황한 표정과 오류 이유, 재시도 버튼을 보여 줍니다. 성공하면 웃습니다.
+
+![파일 전송 · 다시 시도하기](docs/examples/upload.webp)
+
+`work` → `puzzle` → `work` → `happy`
+
+> **프롬프트 예시** · 전송 중에는 Working을 반복하고 실패하면 파일을 유지해 줘. 재시도 후 서버가 성공을 확인하면 Happy를 재생해 줘.
+
+<details>
+<summary>연동 예제 · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+async function submit(file, upload, showRetry) {
+  bot.play('work')
+  try {
+    await upload(file)
+    bot.play('happy')
+  } catch (error) {
+    bot.play('puzzle')
+    showRetry(error, () => submit(file, upload, showRetry))
+  }
+}
+```
+
+</details>
+
+### 영어 연습 · 답보다 힌트 먼저
+
+stone을 선택하면 고개를 기울이며 힌트를 줍니다. sprout을 고르면 웃으며 완성된 문장을 보여 줍니다.
+
+![영어 연습 · 답보다 힌트 먼저](docs/examples/quiz.webp)
+
+`idle` → `curious` → `happy`
+
+> **프롬프트 예시** · 처음 틀리면 힌트만 주고 두 번째는 해설을 보여 줘. 정답이면 웃어 줘.
+
+<details>
+<summary>연동 예제 · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function answer(word, attempt) {
+  if (word === 'sprout') {
+    bot.play('happy')
+    return 'A tiny green sprout grew from the seed.'
+  }
+  bot.play(attempt === 1 ? 'curious' : 'nod')
+  return attempt === 1 ? 'It just started to grow.' : 'A sprout is a young plant.'
+}
+```
+
+</details>
+
+### 스티커 · 자주 쓰는 네 가지 반응
+
+모양과 색상을 유지하고 **Export → GIF** 에서 동작을 선택하세요. 스티커를 클릭해 320 × 320 GIF를 저장하세요.
+
+| 알겠어요 | 맡겨 줘요 | 완료 | 무슨 뜻이죠? |
+| :---: | :---: | :---: | :---: |
+| [![알겠어요](docs/examples/nod.gif)](docs/examples/nod.gif) | [![맡겨 줘요](docs/examples/wink.gif)](docs/examples/wink.gif) | [![완료](docs/examples/happy.gif)](docs/examples/happy.gif) | [![무슨 뜻이죠?](docs/examples/puzzle.gif)](docs/examples/puzzle.gif) |
+| Nod | Wink | Happy | Confused |
 
 ## 시작하기
 

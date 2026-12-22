@@ -83,19 +83,162 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ### 匯出與整合
 
-可以匯出循環動畫用於原型，也可以透過 **React** 或 **Web SDK** 整合至應用程式。兩種下載套件都包含離線預覽和可獨立執行的播放器。
+同一個角色，三種用法。儲存透明圖片、製作循環貼圖，或讓角色隨應用程式狀態切換動作。點選檔名下載範例。
 
-<p align="center"><img src="docs/assets/guide/export.png" width="740" alt="匯出面板選中了 1024 × 1024 的透明 PNG。"></p>
+| 透明圖片 | 循環動畫 | 應用程式角色 |
+| :---: | :---: | :---: |
+| ![PNG](docs/examples/sprout.png) | ![Bounce](docs/examples/bounce.gif) | ![listen → think → talk → idle](docs/examples/player.webp) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) | [React ZIP](docs/examples/sprout-react.zip) · [Web SDK ZIP](docs/examples/sprout-web.zip) |
+
+解壓縮後開啟 `Avatar/index.html` 即可離線預覽。React 專案可將整個 `Avatar` 資料夾複製到 `src`。
 
 ## 應用情境
 
-**讓人看出語音助理正在聽。** 將應用程式的對話狀態連結至播放器。麥克風開啟時播放 `listen`，使用者說完後切換到 `think`，播報回覆時播放 `talk`，結束後回到 `idle`。
+### 語音筆記 · 讓使用者知道何時可以開口
 
-| 場景 | 試試這樣做 |
-| --- | --- |
-| 互動網站 | 開啟幫助面板時讓角色探頭，提交問題後點頭。 |
-| 操作回饋 | 上傳時播放 **Working**，成功後播放 **Happy**，需要重試時配上 **Confused**。 |
-| 貼圖和社群媒體 | 將眨眼匯出為循環 GIF，或在產品公告裡加入一段 MP4。 |
+使用者說「記下週五下午三點的會議」時，角色側耳傾聽。送出錄音後開始思考，等音訊播放才回答。
+
+![語音筆記 · 讓使用者知道何時可以開口](docs/examples/voice.webp)
+
+`listen` → `think` → `talk` → `idle`
+
+> **試著對 AI 說** · 連結錄音和播放事件。收到文字時繼續思考，播報結束或中斷時回到待機。
+
+<details>
+<summary>查看整合範例 · React</summary>
+
+```jsx
+import Persona from './Avatar/Persona.jsx'
+
+export function VoiceNote({ recording, pending, playing }) {
+  const motion = recording ? 'listen' : playing ? 'talk' : pending ? 'think' : 'idle'
+  return <Persona size={160} motion={motion} />
+}
+```
+
+</details>
+
+### 作品集 · 讓吉祥物看向選取的作品
+
+把角色放在兩張作品卡片中間。滑鼠移入或鍵盤聚焦時看向卡片，點選時點頭。
+
+![作品集 · 讓吉祥物看向選取的作品](docs/examples/portfolio.webp)
+
+`lookAt(-0.9, 0)` → `lookAt(0.9, 0)` → `nod` → `lookAt()`
+
+> **試著對 AI 說** · 讓眼睛跟隨焦點，觸控點選也要回應。離開卡片後恢復自然視線。
+
+<details>
+<summary>查看整合範例 · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function bindCard(bot, card, x) {
+  const follow = () => bot.lookAt(x, 0)
+  card.onpointerenter = card.onfocus = follow
+  card.onpointerleave = card.onblur = () => bot.lookAt()
+  card.onclick = () => { follow(); bot.play('nod') }
+}
+bindCard(bot, document.querySelector('#brand'), -0.9)
+bindCard(bot, document.querySelector('#motion'), 0.9)
+```
+
+</details>
+
+### 檔案上傳 · 失敗後輕鬆重試
+
+上傳到 60% 時網路中斷，角色露出困惑的表情。畫面顯示錯誤原因和重試按鈕，成功後角色才笑起來。
+
+![檔案上傳 · 失敗後輕鬆重試](docs/examples/upload.webp)
+
+`work` → `puzzle` → `work` → `happy`
+
+> **試著對 AI 說** · 上傳時循環播放 Working，失敗時保留檔案並提供重試，伺服器確認成功才播放 Happy。
+
+<details>
+<summary>查看整合範例 · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+async function submit(file, upload, showRetry) {
+  bot.play('work')
+  try {
+    await upload(file)
+    bot.play('happy')
+  } catch (error) {
+    bot.play('puzzle')
+    showRetry(error, () => submit(file, upload, showRetry))
+  }
+}
+```
+
+</details>
+
+### 英文練習 · 先給提示，再給答案
+
+選了 stone，角色歪頭給線索。改選 sprout，它就微笑並顯示完整例句。
+
+![英文練習 · 先給提示，再給答案](docs/examples/quiz.webp)
+
+`idle` → `curious` → `happy`
+
+> **試著對 AI 說** · 第一次答錯時先提示，第二次答錯再顯示解析。答對時讓角色微笑。
+
+<details>
+<summary>查看整合範例 · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function answer(word, attempt) {
+  if (word === 'sprout') {
+    bot.play('happy')
+    return 'A tiny green sprout grew from the seed.'
+  }
+  bot.play(attempt === 1 ? 'curious' : 'nod')
+  return attempt === 1 ? 'It just started to grow.' : 'A sprout is a young plant.'
+}
+```
+
+</details>
+
+### 品牌貼圖 · 團隊常用的四句話
+
+保留造型與配色，在 **Export → GIF** 依序選擇動作。點選貼圖可開啟並儲存 320 × 320 的循環 GIF。
+
+| 收到 | 交給我 | 搞定 | 看不懂 |
+| :---: | :---: | :---: | :---: |
+| [![收到](docs/examples/nod.gif)](docs/examples/nod.gif) | [![交給我](docs/examples/wink.gif)](docs/examples/wink.gif) | [![搞定](docs/examples/happy.gif)](docs/examples/happy.gif) | [![看不懂](docs/examples/puzzle.gif)](docs/examples/puzzle.gif) |
+| Nod | Wink | Happy | Confused |
 
 ## 快速開始
 

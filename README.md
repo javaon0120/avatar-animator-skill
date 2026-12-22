@@ -83,19 +83,162 @@ To reproduce the comparison, give your agent the [Quick glance](docs/assets/guid
 
 ### Export anywhere
 
-Export a loop for a prototype or bring the character into your app with **React** or the **Web SDK**. Both packages include an offline preview and a player that runs independently of the studio.
+One character, three ways to use it. Save a transparent still, share a looping sticker, or let your app control the motion. Download the sample files below.
 
-<p align="center"><img src="docs/assets/guide/export.png" width="740" alt="The sprout in the local studio with Export open and a transparent 1024 × 1024 PNG selected."></p>
+| Still image | Looping sticker | In your app |
+| :---: | :---: | :---: |
+| ![PNG](docs/examples/sprout.png) | ![Bounce](docs/examples/bounce.gif) | ![listen → think → talk → idle](docs/examples/player.webp) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) | [React ZIP](docs/examples/sprout-react.zip) · [Web SDK ZIP](docs/examples/sprout-web.zip) |
+
+Unzip either package and open `Avatar/index.html` offline. For React, copy the entire `Avatar` folder into `src`.
 
 ## Use cases
 
-**Show when a voice assistant is listening.** Connect your app’s conversation states to the exported player. While the microphone is open, play `listen`. Switch to `think` when the user finishes, then play `talk` while the reply is audible. Return to `idle` when playback ends.
+### Voice notes · Show whose turn it is
 
-| Where | Try this |
-| --- | --- |
-| Interactive website | Have the mascot peek out when a visitor opens the help panel and nod when they submit a question. |
-| Product feedback | Play **Working** while a file uploads, **Happy** on success, or **Confused** alongside a retry message. |
-| Stickers and social posts | Export a wink as a looping GIF or add a short MP4 reaction to a product announcement. |
+The assistant listens to “Design review on Friday at three,” thinks while the request runs, and speaks only when audio playback begins.
+
+![Voice notes · Show whose turn it is](docs/examples/voice.webp)
+
+`listen` → `think` → `talk` → `idle`
+
+> **Try this prompt** · Connect the character to recording and audio events. Keep thinking when text arrives. Return to idle on interruption or playback end.
+
+<details>
+<summary>Integration example · React</summary>
+
+```jsx
+import Persona from './Avatar/Persona.jsx'
+
+export function VoiceNote({ recording, pending, playing }) {
+  const motion = recording ? 'listen' : playing ? 'talk' : pending ? 'think' : 'idle'
+  return <Persona size={160} motion={motion} />
+}
+```
+
+</details>
+
+### Portfolio · Follow the visitor’s focus
+
+Place the mascot between two projects. It looks at the card under the pointer or keyboard focus and nods when the visitor selects it.
+
+![Portfolio · Follow the visitor’s focus](docs/examples/portfolio.webp)
+
+`lookAt(-0.9, 0)` → `lookAt(0.9, 0)` → `nod` → `lookAt()`
+
+> **Try this prompt** · Move just the eyes on hover or focus. Respond to taps too, and release the gaze on exit.
+
+<details>
+<summary>Integration example · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function bindCard(bot, card, x) {
+  const follow = () => bot.lookAt(x, 0)
+  card.onpointerenter = card.onfocus = follow
+  card.onpointerleave = card.onblur = () => bot.lookAt()
+  card.onclick = () => { follow(); bot.play('nod') }
+}
+bindCard(bot, document.querySelector('#brand'), -0.9)
+bindCard(bot, document.querySelector('#motion'), 0.9)
+```
+
+</details>
+
+### Uploads · Help people recover from a failed transfer
+
+The connection drops at 60%. The mascot looks puzzled while the page shows the error and a Retry button. It smiles after the upload succeeds.
+
+![Uploads · Help people recover from a failed transfer](docs/examples/upload.webp)
+
+`work` → `puzzle` → `work` → `happy`
+
+> **Try this prompt** · Loop Working during upload. Keep the file on failure and offer a retry. Play Happy only after server confirmation.
+
+<details>
+<summary>Integration example · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+async function submit(file, upload, showRetry) {
+  bot.play('work')
+  try {
+    await upload(file)
+    bot.play('happy')
+  } catch (error) {
+    bot.play('puzzle')
+    showRetry(error, () => submit(file, upload, showRetry))
+  }
+}
+```
+
+</details>
+
+### Language practice · Give a hint before the answer
+
+Choose “stone” and the tutor tilts its head and offers a clue. Choose “sprout” and it smiles as the completed sentence appears.
+
+![Language practice · Give a hint before the answer](docs/examples/quiz.webp)
+
+`idle` → `curious` → `happy`
+
+> **Try this prompt** · Give a hint on the first mistake. Explain the answer on the second. Celebrate a correct answer with a smile.
+
+<details>
+<summary>Integration example · Web SDK</summary>
+
+```html
+<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
+```
+
+```js
+import { mountPersona } from './Avatar/persona-player.mjs'
+
+const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
+const bot = mountPersona(document.querySelector('#mascot'), project)
+await bot.ready
+document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
+
+function answer(word, attempt) {
+  if (word === 'sprout') {
+    bot.play('happy')
+    return 'A tiny green sprout grew from the seed.'
+  }
+  bot.play(attempt === 1 ? 'curious' : 'nod')
+  return attempt === 1 ? 'It just started to grow.' : 'A sprout is a young plant.'
+}
+```
+
+</details>
+
+### Team stickers · Four reactions for everyday chat
+
+Keep the same shape and color. Select each motion in **Export → GIF**. Click a sticker to open and save the 320 × 320 loop.
+
+| Got it | On it | Done | Not sure |
+| :---: | :---: | :---: | :---: |
+| [![Got it](docs/examples/nod.gif)](docs/examples/nod.gif) | [![On it](docs/examples/wink.gif)](docs/examples/wink.gif) | [![Done](docs/examples/happy.gif)](docs/examples/happy.gif) | [![Not sure](docs/examples/puzzle.gif)](docs/examples/puzzle.gif) |
+| Nod | Wink | Happy | Confused |
 
 ## Getting started
 
