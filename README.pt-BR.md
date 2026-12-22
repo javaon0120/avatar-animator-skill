@@ -37,11 +37,21 @@ Salve [sprout.svg](docs/assets/guide/sprout.svg) e abra o arquivo pelo botão **
 
 ![O contorno do broto ganha olhos e um sorriso.](docs/assets/guide/import.png)
 
-### Dê personalidade à mascote
+### 17 opções de movimentos e expressões a um clique
 
-Experimente **Listening**, **Thinking** e **Speaking**. O olhar e os movimentos da cabeça indicam de quem é a vez de falar. Há **17 movimentos prontos** abaixo da tela de edição e três exemplos editáveis — **Peek**, **Acknowledge** e **Doze**.
+Uma leve inclinação da cabeça para ouvir, uma piscadinha ou um pulo de alegria. Cada animação combina olhar, expressão e movimento corporal para dar vida ao seu personagem SVG.
 
-![O mesmo broto pula, gira e sorri.](docs/assets/guide/motions.webp)
+![Listening, Thinking, Speaking](docs/assets/guide/presets-listen-think-talk.webp)
+
+![Idle, Working, Look Around](docs/assets/guide/presets-idle-work-look.webp)
+
+![Blink, Wink, Nod](docs/assets/guide/presets-blink-wink-nod.webp)
+
+![Curious, Skeptical, Confused](docs/assets/guide/presets-curious-doubt-puzzle.webp)
+
+![Bounce, Spin, Happy](docs/assets/guide/presets-jump-spin-happy.webp)
+
+![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
 ### Crie movimentos com IA
 

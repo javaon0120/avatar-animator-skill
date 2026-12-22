@@ -37,11 +37,21 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ![芽苗從 SVG 輪廓變成有眼睛的角色，最後笑彎了眼。](docs/assets/guide/import.png)
 
-### 賦予角色個性
+### 17 種動作與表情預設，一鍵賦予角色個性
 
-在同一個角色上依次試試 **Listening**、**Thinking** 和 **Speaking**。看眼神與頭部動作如何提示對話輪到誰了。畫布下方有 **17 個內建動作**，還有 **Peek**、**Acknowledge** 和 **Doze** 三個可編輯的範例。
+歪頭聆聽、俏皮地眨眼，或是開心地跳起來。每個預設都搭配好眼神、表情與肢體動作，選一個就能讓你的 SVG 角色演起來。
 
-![同一株芽苗並排演示彈跳、旋轉和微笑。](docs/assets/guide/motions.webp)
+![Listening, Thinking, Speaking](docs/assets/guide/presets-listen-think-talk.webp)
+
+![Idle, Working, Look Around](docs/assets/guide/presets-idle-work-look.webp)
+
+![Blink, Wink, Nod](docs/assets/guide/presets-blink-wink-nod.webp)
+
+![Curious, Skeptical, Confused](docs/assets/guide/presets-curious-doubt-puzzle.webp)
+
+![Bounce, Spin, Happy](docs/assets/guide/presets-jump-spin-happy.webp)
+
+![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
 ### 用 AI 創作動作
 

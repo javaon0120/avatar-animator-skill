@@ -37,13 +37,21 @@ To try the sprout, save [sprout.svg](docs/assets/guide/sprout.svg), click **+**,
 
 ![The original sprout silhouette, the imported character with eyes, and its smiling Happy pose.](docs/assets/guide/import.png)
 
-### Give it personality
+### 17 motion and expression presets, ready to play
 
-Try **Listening**, **Thinking**, and **Speaking** on the same character. Watch how the eyes and head move together to signal whose turn it is to speak.
+A curious tilt, a playful wink, a little jump for joy. Each preset pairs eye movement and expression with body language, so your SVG character can react in a single click.
 
-Choose from **17 built-in motions** below the canvas. For a more expressive starting point, open one of three editable examples — **Peek**, **Acknowledge**, or **Doze**.
+![Listening, Thinking, Speaking](docs/assets/guide/presets-listen-think-talk.webp)
 
-![The same sprout bounces, spins, and smiles side by side.](docs/assets/guide/motions.webp)
+![Idle, Working, Look Around](docs/assets/guide/presets-idle-work-look.webp)
+
+![Blink, Wink, Nod](docs/assets/guide/presets-blink-wink-nod.webp)
+
+![Curious, Skeptical, Confused](docs/assets/guide/presets-curious-doubt-puzzle.webp)
+
+![Bounce, Spin, Happy](docs/assets/guide/presets-jump-spin-happy.webp)
+
+![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
 ### Animate with AI
 

@@ -37,11 +37,21 @@ Speichere [sprout.svg](docs/assets/guide/sprout.svg) und öffne die Datei über 
 
 ![Der Umriss des Sprösslings bekommt Augen und lächelt.](docs/assets/guide/import.png)
 
-### Gib ihr Persönlichkeit
+### 17 Vorlagen für Bewegung und Mimik
 
-Probiere **Listening**, **Thinking** und **Speaking** aus. Blick und Kopfbewegung zeigen, wer gerade am Zug ist. Unter der Zeichenfläche findest du **17 vorgefertigte Bewegungen**. Du kannst auch die Beispiele **Peek**, **Acknowledge** und **Doze** bearbeiten.
+Aufmerksam den Kopf neigen, verschmitzt zwinkern oder vor Freude hüpfen. Jede Vorlage stimmt Blick, Mimik und Körperbewegung aufeinander ab. Ein Klick genügt, und deine SVG-Figur reagiert.
 
-![Derselbe Sprössling hüpft, dreht sich und lächelt.](docs/assets/guide/motions.webp)
+![Listening, Thinking, Speaking](docs/assets/guide/presets-listen-think-talk.webp)
+
+![Idle, Working, Look Around](docs/assets/guide/presets-idle-work-look.webp)
+
+![Blink, Wink, Nod](docs/assets/guide/presets-blink-wink-nod.webp)
+
+![Curious, Skeptical, Confused](docs/assets/guide/presets-curious-doubt-puzzle.webp)
+
+![Bounce, Spin, Happy](docs/assets/guide/presets-jump-spin-happy.webp)
+
+![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
 ### Entwirf Bewegungen mit KI
 

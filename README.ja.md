@@ -37,11 +37,21 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ![芽の輪郭に目が付き、笑顔になるまで。](docs/assets/guide/import.png)
 
-### しぐさで個性を出す
+### ワンクリックで個性が伝わる、17種類の動きと表情
 
-同じキャラクターで **Listening**、**Thinking**、**Speaking** を試すと、視線と首の動きだけで話す順番が伝わります。キャンバスの下には **17種類の標準モーション** があり、**Peek**、**Acknowledge**、**Doze** の3つの作例も編集できます。
+首をかしげて耳を傾けたり、いたずらっぽくウインクしたり、喜んで跳ねたり。視線と表情、体の動きを組み合わせたプリセットを選ぶだけで、SVG キャラクターが動き出します。
 
-![同じ芽が跳ねる、回る、笑う様子を並べて比較。](docs/assets/guide/motions.webp)
+![Listening, Thinking, Speaking](docs/assets/guide/presets-listen-think-talk.webp)
+
+![Idle, Working, Look Around](docs/assets/guide/presets-idle-work-look.webp)
+
+![Blink, Wink, Nod](docs/assets/guide/presets-blink-wink-nod.webp)
+
+![Curious, Skeptical, Confused](docs/assets/guide/presets-curious-doubt-puzzle.webp)
+
+![Bounce, Spin, Happy](docs/assets/guide/presets-jump-spin-happy.webp)
+
+![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
 ### AI と動きを作る
 

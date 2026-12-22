@@ -37,11 +37,21 @@ Guarda [sprout.svg](docs/assets/guide/sprout.svg) y ábrelo con **+**. Elige el 
 
 ![La silueta del brote cobra ojos y sonríe.](docs/assets/guide/import.png)
 
-### Dale personalidad
+### 17 combinaciones de movimiento y expresión a un clic
 
-Prueba **Listening**, **Thinking** y **Speaking**. La mirada y los movimientos de cabeza indican de quién es el turno. Bajo el lienzo hay **17 movimientos predefinidos**. También puedes editar **Peek**, **Acknowledge** y **Doze**.
+Una inclinación de cabeza para escuchar, un guiño cómplice o un salto de alegría. Cada ajuste predefinido combina mirada, expresión y postura para dar vida a tu personaje SVG.
 
-![El mismo brote salta, gira y sonríe.](docs/assets/guide/motions.webp)
+![Listening, Thinking, Speaking](docs/assets/guide/presets-listen-think-talk.webp)
+
+![Idle, Working, Look Around](docs/assets/guide/presets-idle-work-look.webp)
+
+![Blink, Wink, Nod](docs/assets/guide/presets-blink-wink-nod.webp)
+
+![Curious, Skeptical, Confused](docs/assets/guide/presets-curious-doubt-puzzle.webp)
+
+![Bounce, Spin, Happy](docs/assets/guide/presets-jump-spin-happy.webp)
+
+![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
 ### Crea movimientos con IA
 

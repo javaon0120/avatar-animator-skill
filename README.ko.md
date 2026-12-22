@@ -37,11 +37,21 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ![새싹 윤곽에 눈이 생기고 웃는 모습으로 변합니다.](docs/assets/guide/import.png)
 
-### 개성 표현하기
+### 클릭 한 번으로 개성을 살리는 동작과 표정 프리셋 17가지
 
-같은 캐릭터로 **Listening**, **Thinking**, **Speaking** 을 재생해 보세요. 시선과 고개 움직임이 누구의 차례인지 알려 줍니다. 캔버스 아래에 **기본 동작 17개** 가 있으며 **Peek**, **Acknowledge**, **Doze** 예제도 편집할 수 있습니다.
+고개를 기울여 귀를 기울이고, 장난스럽게 윙크하고, 기뻐서 폴짝 뛰어오릅니다. 시선과 표정, 몸짓을 조합한 프리셋을 선택하면 SVG 캐릭터가 바로 움직입니다.
 
-![뛰고 회전하고 웃는 새싹을 나란히 비교합니다.](docs/assets/guide/motions.webp)
+![Listening, Thinking, Speaking](docs/assets/guide/presets-listen-think-talk.webp)
+
+![Idle, Working, Look Around](docs/assets/guide/presets-idle-work-look.webp)
+
+![Blink, Wink, Nod](docs/assets/guide/presets-blink-wink-nod.webp)
+
+![Curious, Skeptical, Confused](docs/assets/guide/presets-curious-doubt-puzzle.webp)
+
+![Bounce, Spin, Happy](docs/assets/guide/presets-jump-spin-happy.webp)
+
+![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
 ### AI로 동작 만들기
 

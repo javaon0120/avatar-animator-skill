@@ -37,11 +37,21 @@ Enregistrez [sprout.svg](docs/assets/guide/sprout.svg) et ouvrez le fichier avec
 
 ![La silhouette de la pousse prend vie avec des yeux puis un sourire.](docs/assets/guide/import.png)
 
-### Donnez-lui du caractère
+### 17 animations expressives en un clic
 
-Essayez **Listening**, **Thinking** et **Speaking**. Le regard et les mouvements de tête indiquent à qui revient la parole. Sous la zone de dessin, vous trouverez **17 mouvements prédéfinis**. Vous pouvez aussi modifier **Peek**, **Acknowledge** et **Doze**.
+Une tête qui penche pour mieux écouter, un clin d’œil complice ou un bond de joie. Chaque animation prédéfinie associe regard, expression et mouvement du corps pour donner vie à votre personnage SVG.
 
-![La même pousse saute, tourne et sourit.](docs/assets/guide/motions.webp)
+![Listening, Thinking, Speaking](docs/assets/guide/presets-listen-think-talk.webp)
+
+![Idle, Working, Look Around](docs/assets/guide/presets-idle-work-look.webp)
+
+![Blink, Wink, Nod](docs/assets/guide/presets-blink-wink-nod.webp)
+
+![Curious, Skeptical, Confused](docs/assets/guide/presets-curious-doubt-puzzle.webp)
+
+![Bounce, Spin, Happy](docs/assets/guide/presets-jump-spin-happy.webp)
+
+![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
 ### Créez un geste avec l’IA
 

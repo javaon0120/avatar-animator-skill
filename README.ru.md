@@ -37,11 +37,21 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ![У силуэта ростка появляются глаза, затем он улыбается.](docs/assets/guide/import.png)
 
-### Придайте персонажу характер
+### 17 готовых сочетаний движений и мимики
 
-Попробуйте **Listening**, **Thinking** и **Speaking**. По взгляду и движению головы понятно, чья очередь говорить. Под холстом доступны **17 готовых движений**. Можно также отредактировать примеры **Peek**, **Acknowledge** и **Doze**.
+Наклонить голову, чтобы прислушаться, озорно подмигнуть или подпрыгнуть от радости. В каждом варианте взгляд, мимика и движения уже согласованы. Один щелчок — и ваш SVG-персонаж оживает.
 
-![Один и тот же росток прыгает, кружится и улыбается.](docs/assets/guide/motions.webp)
+![Listening, Thinking, Speaking](docs/assets/guide/presets-listen-think-talk.webp)
+
+![Idle, Working, Look Around](docs/assets/guide/presets-idle-work-look.webp)
+
+![Blink, Wink, Nod](docs/assets/guide/presets-blink-wink-nod.webp)
+
+![Curious, Skeptical, Confused](docs/assets/guide/presets-curious-doubt-puzzle.webp)
+
+![Bounce, Spin, Happy](docs/assets/guide/presets-jump-spin-happy.webp)
+
+![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
 ### Создайте движение с ИИ
 
