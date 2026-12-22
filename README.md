@@ -3,33 +3,27 @@
 <h1 align="center">Avatar Animator</h1>
 
 <p align="center">
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a><br>
-  <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.ru.md">Русский</a>
+  <strong>Bring your SVG characters to life with AI.</strong>
 </p>
 
-<p align="center">
-  <strong>Bring your SVG characters to life with AI.</strong><br>
-  An agent skill for designers and developers. Describe how your mascot should move,<br>
-  preview it in your browser, and bring it into your app with React or the Web SDK.
-</p>
+<p align="center"><sub><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
 
 <p align="center">
   <a href="#getting-started">Install the skill</a> ·
-  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">Watch the demo</a> ·
   <a href="#features">Features</a> ·
   <a href="#use-cases">Use cases</a> ·
   <a href="#documentation">Docs</a>
 </p>
 
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+
+## Overview
+
+Avatar Animator is a skill for AI agents that turns a simple SVG into an animated character. Designers can try out expressions and gestures in a local browser, then fine-tune the gaze, timing, and pauses by describing what should change.
+
+Export a clip for a prototype, or use React or the Web SDK to make the character respond to events in your app, such as a voice assistant switching from listening to speaking.
+
 ![A purple square winks, a green sprout bounces, and an orange drop tilts its head.](docs/assets/guide/hello.webp)
-
-## Showcase
-
-[**Watch the full demo · 43 seconds**](https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4) — Follow a mascot from its first shape to a custom gesture in a chat interface.
-
-One sprout, three reactions. It bounces when a message arrives, spins during a refresh, and smiles when the task is done.
-
-![The same sprout bounces, spins, and smiles side by side.](docs/assets/guide/motions.webp)
 
 ## Features
 
@@ -48,6 +42,8 @@ To try the sprout, save [sprout.svg](docs/assets/guide/sprout.svg), click **+**,
 Try **Listening**, **Thinking**, and **Speaking** on the same character. Watch how the eyes and head move together to signal whose turn it is to speak.
 
 Choose from **17 built-in motions** below the canvas. For a more expressive starting point, open one of three editable examples — **Peek**, **Acknowledge**, or **Doze**.
+
+![The same sprout bounces, spins, and smiles side by side.](docs/assets/guide/motions.webp)
 
 ### Animate with AI
 

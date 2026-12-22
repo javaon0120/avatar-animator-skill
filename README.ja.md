@@ -3,32 +3,27 @@
 <h1 align="center">Avatar Animator</h1>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <strong>日本語</strong> · <a href="README.ko.md">한국어</a><br>
-  <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.ru.md">Русский</a>
+  <strong>AI で SVG キャラクターに命を吹き込もう。</strong>
 </p>
 
-<p align="center">
-  <strong>AI で SVG キャラクターに命を吹き込もう。</strong><br>
-  デザイナーと開発者のためのエージェントスキルです。動きを言葉で伝え、ブラウザで確認し、React や Web SDK でアプリに組み込めます。
-</p>
+<p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <strong>日本語</strong> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
 
 <p align="center">
   <a href="#はじめに">はじめに</a> ·
-  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">デモを見る</a> ·
   <a href="#主な機能">主な機能</a> ·
   <a href="#活用例">活用例</a> ·
   <a href="#ドキュメント">ドキュメント</a>
 </p>
 
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+
+## プロジェクト概要
+
+Avatar Animator は、デザイナーや開発者が SVG から動くキャラクターを作れる AI エージェント用のスキルです。自分の SVG や標準の図形を使い、視線の向きやうなずくタイミング、間の長さを言葉で伝え、ブラウザで確認しながら調整できます。
+
+画像や動画として書き出すほか、React や Web SDK でアプリに組み込めます。例えば、音声アシスタントが聞くとき、考えるとき、話すときで表情を切り替えられます。
+
 ![紫の四角がウインクし、緑の芽が跳ね、オレンジのしずくが首をかしげる。](docs/assets/guide/hello.webp)
-
-## 作例
-
-[**デモを見る · 0:43**](https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4) — 形を選び、オリジナルのしぐさを作り、チャット画面に登場させるまでをご覧ください。
-
-ひとつの芽に、3つの反応。メッセージが届くと跳ね、更新中はくるりと回り、作業が終わると笑います。
-
-![同じ芽が跳ねる、回る、笑う様子を並べて比較。](docs/assets/guide/motions.webp)
 
 ## 主な機能
 
@@ -45,6 +40,8 @@
 ### しぐさで個性を出す
 
 同じキャラクターで **Listening**、**Thinking**、**Speaking** を試すと、視線と首の動きだけで話す順番が伝わります。キャンバスの下には **17種類の標準モーション** があり、**Peek**、**Acknowledge**、**Doze** の3つの作例も編集できます。
+
+![同じ芽が跳ねる、回る、笑う様子を並べて比較。](docs/assets/guide/motions.webp)
 
 ### AI と動きを作る
 

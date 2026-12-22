@@ -3,32 +3,27 @@
 <h1 align="center">Avatar Animator</h1>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a><br>
-  <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (BR)</a> · <strong>Русский</strong>
+  <strong>Оживите SVG-персонажей с помощью ИИ.</strong>
 </p>
 
-<p align="center">
-  <strong>Оживите SVG-персонажей с помощью ИИ.</strong><br>
-  Навык для ИИ-агентов, созданный для дизайнеров и разработчиков. Опишите движение, оцените результат в браузере и добавьте персонажа в приложение с помощью React или Web SDK.
-</p>
+<p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <strong>Русский</strong></sub></p>
 
 <p align="center">
   <a href="#быстрый-старт">Быстрый старт</a> ·
-  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">Смотреть демо</a> ·
   <a href="#возможности">Возможности</a> ·
   <a href="#сценарии-использования">Сценарии использования</a> ·
   <a href="#документация">Документация</a>
 </p>
 
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+
+## О проекте
+
+Avatar Animator — навык для ИИ-агентов, с помощью которого дизайнеры и разработчики могут оживить персонажа из SVG или готовой фигуры. Опишите, куда направить взгляд, когда кивнуть и сколько должна длиться пауза. Проверяйте результат в браузере и уточняйте детали в диалоге.
+
+Экспортируйте изображение или видео либо добавьте персонажа в приложение через React или Web SDK. Например, голосовой помощник может менять выражение лица, когда слушает, думает и отвечает.
+
 ![Фиолетовый квадрат подмигивает, зелёный росток прыгает, оранжевая капля наклоняет голову.](docs/assets/guide/hello.webp)
-
-## Примеры
-
-[**Смотреть демо · 0:43**](https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4) — Посмотрите, как выбрать форму, придумать жест и добавить персонажа в чат.
-
-Один росток, три реакции. Он подпрыгивает при получении сообщения, кружится при обновлении и улыбается, когда задача выполнена.
-
-![Один и тот же росток прыгает, кружится и улыбается.](docs/assets/guide/motions.webp)
 
 ## Возможности
 
@@ -45,6 +40,8 @@
 ### Придайте персонажу характер
 
 Попробуйте **Listening**, **Thinking** и **Speaking**. По взгляду и движению головы понятно, чья очередь говорить. Под холстом доступны **17 готовых движений**. Можно также отредактировать примеры **Peek**, **Acknowledge** и **Doze**.
+
+![Один и тот же росток прыгает, кружится и улыбается.](docs/assets/guide/motions.webp)
 
 ### Создайте движение с ИИ
 

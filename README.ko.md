@@ -3,32 +3,27 @@
 <h1 align="center">Avatar Animator</h1>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong><br>
-  <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.ru.md">Русский</a>
+  <strong>AI로 SVG 캐릭터에 생기를 불어넣으세요.</strong>
 </p>
 
-<p align="center">
-  <strong>AI로 SVG 캐릭터에 생기를 불어넣으세요.</strong><br>
-  디자이너와 개발자를 위한 에이전트 스킬입니다. 원하는 동작을 말로 설명하고 브라우저에서 확인한 뒤 React나 Web SDK로 앱에 적용하세요.
-</p>
+<p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
 
 <p align="center">
   <a href="#시작하기">시작하기</a> ·
-  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">데모 보기</a> ·
   <a href="#주요-기능">주요 기능</a> ·
   <a href="#활용-사례">활용 사례</a> ·
   <a href="#문서">문서</a>
 </p>
 
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+
+## 프로젝트 소개
+
+Avatar Animator는 디자이너와 개발자가 SVG로 움직이는 캐릭터를 만들 수 있는 AI 에이전트 스킬입니다. SVG를 불러오거나 기본 도형을 고른 뒤 시선의 방향, 끄덕이는 시점, 멈추는 시간을 말로 설명하고 브라우저에서 확인하며 조정하세요.
+
+이미지나 영상으로 내보내거나 React 또는 Web SDK로 앱에 연결할 수 있습니다. 예를 들어 음성 도우미가 듣고 생각하고 답할 때마다 다른 표정을 보여 줄 수 있습니다.
+
 ![보라색 사각형이 윙크하고 초록 새싹이 뛰고 주황 물방울이 고개를 기울입니다.](docs/assets/guide/hello.webp)
-
-## 작품 예시
-
-[**데모 보기 · 0:43**](https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4) — 모양을 고르고 나만의 동작을 만들어 채팅 화면에 넣는 과정을 살펴보세요.
-
-새싹 하나가 세 가지 반응을 보여 줍니다. 메시지가 오면 뛰고, 새로 고칠 때는 회전하고, 작업이 끝나면 웃습니다.
-
-![뛰고 회전하고 웃는 새싹을 나란히 비교합니다.](docs/assets/guide/motions.webp)
 
 ## 주요 기능
 
@@ -45,6 +40,8 @@
 ### 개성 표현하기
 
 같은 캐릭터로 **Listening**, **Thinking**, **Speaking** 을 재생해 보세요. 시선과 고개 움직임이 누구의 차례인지 알려 줍니다. 캔버스 아래에 **기본 동작 17개** 가 있으며 **Peek**, **Acknowledge**, **Doze** 예제도 편집할 수 있습니다.
+
+![뛰고 회전하고 웃는 새싹을 나란히 비교합니다.](docs/assets/guide/motions.webp)
 
 ### AI로 동작 만들기
 

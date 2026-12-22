@@ -3,32 +3,27 @@
 <h1 align="center">Avatar Animator</h1>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a><br>
-  <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <strong>Deutsch</strong> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.ru.md">Русский</a>
+  <strong>Erwecke deine SVG-Figuren mit KI zum Leben.</strong>
 </p>
 
-<p align="center">
-  <strong>Erwecke deine SVG-Figuren mit KI zum Leben.</strong><br>
-  Ein Agenten-Skill für Design und Entwicklung. Beschreibe die Bewegung, prüfe sie im Browser und binde die Figur mit React oder dem Web SDK in deine App ein.
-</p>
+<p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <strong>Deutsch</strong> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
 
 <p align="center">
   <a href="#erste-schritte">Erste Schritte</a> ·
-  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">Demo ansehen</a> ·
   <a href="#funktionen">Funktionen</a> ·
   <a href="#einsatzbeispiele">Einsatzbeispiele</a> ·
   <a href="#dokumentation">Dokumentation</a>
 </p>
 
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+
+## Über das Projekt
+
+Avatar Animator ist ein Skill für KI-Agenten, mit dem Design- und Entwicklungsteams SVG-Figuren animieren können. Importiere ein SVG oder wähle eine Grundform. Beschreibe die Blickrichtung, den Zeitpunkt eines Nickens und die Länge der Pausen und prüfe das Ergebnis im Browser.
+
+Exportiere ein Bild oder Video oder integriere die Figur mit React oder dem Web SDK in deine App. Ein Sprachassistent kann so beim Zuhören, Nachdenken und Antworten unterschiedliche Gesichtsausdrücke zeigen.
+
 ![Ein lila Quadrat zwinkert, ein grüner Sprössling hüpft und ein orangefarbener Tropfen neigt den Kopf.](docs/assets/guide/hello.webp)
-
-## Galerie
-
-[**Demo ansehen · 0:43**](https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4) — Sieh dir an, wie aus einer einfachen Form ein Maskottchen mit eigener Geste im Chat wird.
-
-Ein Sprössling, drei Reaktionen. Er hüpft bei einer neuen Nachricht, dreht sich beim Aktualisieren und lächelt, wenn die Aufgabe erledigt ist.
-
-![Derselbe Sprössling hüpft, dreht sich und lächelt.](docs/assets/guide/motions.webp)
 
 ## Funktionen
 
@@ -45,6 +40,8 @@ Speichere [sprout.svg](docs/assets/guide/sprout.svg) und öffne die Datei über 
 ### Gib ihr Persönlichkeit
 
 Probiere **Listening**, **Thinking** und **Speaking** aus. Blick und Kopfbewegung zeigen, wer gerade am Zug ist. Unter der Zeichenfläche findest du **17 vorgefertigte Bewegungen**. Du kannst auch die Beispiele **Peek**, **Acknowledge** und **Doze** bearbeiten.
+
+![Derselbe Sprössling hüpft, dreht sich und lächelt.](docs/assets/guide/motions.webp)
 
 ### Entwirf Bewegungen mit KI
 

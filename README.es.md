@@ -3,32 +3,27 @@
 <h1 align="center">Avatar Animator</h1>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a><br>
-  <strong>Español</strong> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.ru.md">Русский</a>
+  <strong>Da vida a tus personajes SVG con IA.</strong>
 </p>
 
-<p align="center">
-  <strong>Da vida a tus personajes SVG con IA.</strong><br>
-  Una habilidad para agentes de IA pensada para diseño y desarrollo. Describe el movimiento, compruébalo en el navegador e integra la mascota en tu aplicación con React o el SDK web.
-</p>
+<p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <strong>Español</strong> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
 
 <p align="center">
   <a href="#primeros-pasos">Primeros pasos</a> ·
-  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">Ver la demo</a> ·
   <a href="#funciones">Funciones</a> ·
   <a href="#casos-de-uso">Casos de uso</a> ·
   <a href="#documentación">Documentación</a>
 </p>
 
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+
+## Descripción del proyecto
+
+Avatar Animator es una habilidad para agentes de IA que permite a diseñadores y desarrolladores animar personajes a partir de un SVG o de una forma predefinida. Describe hacia dónde debe mirar el personaje, cuándo debe asentir y cuánto debe durar cada pausa. Ajusta el resultado en el navegador.
+
+Exporta una imagen o un vídeo, o integra el personaje en tu aplicación con React o el SDK web. Por ejemplo, un asistente de voz puede cambiar de expresión al escuchar, pensar y responder.
+
 ![Un cuadrado morado guiña un ojo, un brote verde salta y una gota naranja inclina la cabeza.](docs/assets/guide/hello.webp)
-
-## Galería
-
-[**Ver la demo · 0:43**](https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4) — Sigue el proceso desde la elección de la forma hasta el primer gesto personalizado en un chat.
-
-Un brote, tres reacciones. Salta al recibir un mensaje, gira al actualizar la página y sonríe al terminar la tarea.
-
-![El mismo brote salta, gira y sonríe.](docs/assets/guide/motions.webp)
 
 ## Funciones
 
@@ -45,6 +40,8 @@ Guarda [sprout.svg](docs/assets/guide/sprout.svg) y ábrelo con **+**. Elige el 
 ### Dale personalidad
 
 Prueba **Listening**, **Thinking** y **Speaking**. La mirada y los movimientos de cabeza indican de quién es el turno. Bajo el lienzo hay **17 movimientos predefinidos**. También puedes editar **Peek**, **Acknowledge** y **Doze**.
+
+![El mismo brote salta, gira y sonríe.](docs/assets/guide/motions.webp)
 
 ### Crea movimientos con IA
 

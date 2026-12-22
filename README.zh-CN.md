@@ -3,32 +3,27 @@
 <h1 align="center">Avatar Animator</h1>
 
 <p align="center">
-  <a href="README.md">English</a> · <strong>简体中文</strong> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a><br>
-  <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português (BR)</a> · <a href="README.ru.md">Русский</a>
+  <strong>用 AI 让你的 SVG 角色动起来。</strong>
 </p>
 
-<p align="center">
-  <strong>用 AI 让你的 SVG 角色动起来。</strong><br>
-  为设计师和开发者打造的 AI 技能。用几句话描述动作，在浏览器里预览，再通过 React 或 Web SDK 把角色接入你的应用。
-</p>
+<p align="center"><sub><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
 
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
-  <a href="https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4">观看演示</a> ·
   <a href="#核心功能">核心功能</a> ·
   <a href="#应用场景">应用场景</a> ·
   <a href="#文档">文档</a>
 </p>
 
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+
+## 项目介绍
+
+Avatar Animator 是一款面向设计师和开发者的 AI 动画创作技能。导入一个 SVG，或从内置造型开始，就能在浏览器里为角色设计表情和动作。你可以直接告诉 AI 角色该看向哪里、何时点头、停顿多久，边预览边调整。
+
+做好的动画可以导出为图片或视频，也可以通过 React 或 Web SDK 接入产品。例如，让语音助手在倾听、思考和回答时展现不同的神态。
+
 ![紫色方块眨眼，绿色芽苗跳起，橙色水滴歪头。](docs/assets/guide/hello.webp)
-
-## 效果展示
-
-[**观看演示 · 0:43**](https://cdn.jsdelivr.net/gh/javaon0120/avatar-animator-skill@643a5f366acdf8422a11bea714b095e6e94e6bf6/docs/assets/avatar-animator-demo.mp4) — 从选择造型到设计专属动作，看看一个角色如何出现在聊天界面里。
-
-同一株芽苗，三种反应。收到消息时跳一下，刷新时转一圈，任务完成时笑起来。
-
-![同一株芽苗并排演示弹跳、旋转和微笑。](docs/assets/guide/motions.webp)
 
 ## 核心功能
 
@@ -45,6 +40,8 @@
 ### 赋予角色个性
 
 在同一个角色上依次试试 **Listening**、**Thinking** 和 **Speaking**。看眼神与头部动作如何提示对话轮到谁了。画布下方有 **17 个内置动作**，还有 **Peek**、**Acknowledge** 和 **Doze** 三个可编辑的示例。
+
+![同一株芽苗并排演示弹跳、旋转和微笑。](docs/assets/guide/motions.webp)
 
 ### 用 AI 创作动作
 
