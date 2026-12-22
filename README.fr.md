@@ -15,7 +15,7 @@
   <a href="#documentation">Documentation</a>
 </p>
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![Un carré violet fait un clin d’œil, une pousse verte bondit et une goutte orange penche la tête.](docs/assets/guide/hello.webp)
 
 ## Présentation
 
@@ -23,7 +23,7 @@ Avatar Animator est une compétence pour agents IA qui permet aux designers et a
 
 Exportez une image ou une vidéo, ou intégrez le personnage avec React ou le SDK web. Un assistant vocal peut ainsi changer d’expression selon qu’il écoute, réfléchit ou répond.
 
-![Un carré violet fait un clin d’œil, une pousse verte bondit et une goutte orange penche la tête.](docs/assets/guide/hello.webp)
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ## Fonctionnalités
 

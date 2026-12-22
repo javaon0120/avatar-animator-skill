@@ -15,7 +15,7 @@
   <a href="#文件">文件</a>
 </p>
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![紫色方塊眨眼，綠色芽苗跳起，橙色水滴歪頭。](docs/assets/guide/hello.webp)
 
 ## 專案介紹
 
@@ -23,7 +23,7 @@ Avatar Animator 是為設計師和開發者打造的 AI 動畫創作技能。匯
 
 完成後可以匯出圖片或影片，也能透過 React 或 Web SDK 整合到產品中。例如，讓語音助理在聆聽、思考與回答時展現不同的神情。
 
-![紫色方塊眨眼，綠色芽苗跳起，橙色水滴歪頭。](docs/assets/guide/hello.webp)
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ## 核心功能
 

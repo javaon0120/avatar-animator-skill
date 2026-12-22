@@ -15,7 +15,7 @@
   <a href="#documentation">Docs</a>
 </p>
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![A purple square winks, a green sprout bounces, and an orange drop tilts its head.](docs/assets/guide/hello.webp)
 
 ## Overview
 
@@ -23,7 +23,7 @@ Avatar Animator is a skill for AI agents that turns a simple SVG into an animate
 
 Export a clip for a prototype, or use React or the Web SDK to make the character respond to events in your app, such as a voice assistant switching from listening to speaking.
 
-![A purple square winks, a green sprout bounces, and an orange drop tilts its head.](docs/assets/guide/hello.webp)
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ## Features
 

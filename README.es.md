@@ -15,7 +15,7 @@
   <a href="#documentación">Documentación</a>
 </p>
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![Un cuadrado morado guiña un ojo, un brote verde salta y una gota naranja inclina la cabeza.](docs/assets/guide/hello.webp)
 
 ## Descripción del proyecto
 
@@ -23,7 +23,7 @@ Avatar Animator es una habilidad para agentes de IA que permite a diseñadores y
 
 Exporta una imagen o un vídeo, o integra el personaje en tu aplicación con React o el SDK web. Por ejemplo, un asistente de voz puede cambiar de expresión al escuchar, pensar y responder.
 
-![Un cuadrado morado guiña un ojo, un brote verde salta y una gota naranja inclina la cabeza.](docs/assets/guide/hello.webp)
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ## Funciones
 

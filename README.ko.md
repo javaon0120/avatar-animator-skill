@@ -15,7 +15,7 @@
   <a href="#문서">문서</a>
 </p>
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![보라색 사각형이 윙크하고 초록 새싹이 뛰고 주황 물방울이 고개를 기울입니다.](docs/assets/guide/hello.webp)
 
 ## 프로젝트 소개
 
@@ -23,7 +23,7 @@ Avatar Animator는 디자이너와 개발자가 SVG로 움직이는 캐릭터를
 
 이미지나 영상으로 내보내거나 React 또는 Web SDK로 앱에 연결할 수 있습니다. 예를 들어 음성 도우미가 듣고 생각하고 답할 때마다 다른 표정을 보여 줄 수 있습니다.
 
-![보라색 사각형이 윙크하고 초록 새싹이 뛰고 주황 물방울이 고개를 기울입니다.](docs/assets/guide/hello.webp)
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ## 주요 기능
 

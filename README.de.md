@@ -15,7 +15,7 @@
   <a href="#dokumentation">Dokumentation</a>
 </p>
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![Ein lila Quadrat zwinkert, ein grüner Sprössling hüpft und ein orangefarbener Tropfen neigt den Kopf.](docs/assets/guide/hello.webp)
 
 ## Über das Projekt
 
@@ -23,7 +23,7 @@ Avatar Animator ist ein Skill für KI-Agenten, mit dem Design- und Entwicklungst
 
 Exportiere ein Bild oder Video oder integriere die Figur mit React oder dem Web SDK in deine App. Ein Sprachassistent kann so beim Zuhören, Nachdenken und Antworten unterschiedliche Gesichtsausdrücke zeigen.
 
-![Ein lila Quadrat zwinkert, ein grüner Sprössling hüpft und ein orangefarbener Tropfen neigt den Kopf.](docs/assets/guide/hello.webp)
+https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ## Funktionen
 
