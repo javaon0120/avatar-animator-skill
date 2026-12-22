@@ -53,25 +53,33 @@ A curious tilt, a playful wink, a little jump for joy. Each preset pairs eye mov
 
 ![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
-### Animate with AI
+### Can’t find the right motion? Create it with AI.
 
-Imagine a chat assistant that notices a new message on the left, reads it, then nods to acknowledge it. Tell your agent where the character should look and which movement comes first.
+Describe a gesture in the chat on the left and watch it play on the canvas. Want a more deliberate glance? Ask the agent to hold the turn for half a second longer.
+
+![Illustrated OpenCode chat and canvas — Look left, eyes first. Turn back and give a gentle nod. Hold the turn for 0.5s longer.](docs/assets/guide/agent-en.webp)
+
+<p align="center"><sub>Illustrated OpenCode chat and canvas</sub></p>
+
+<details>
+<summary>Copy both prompts and try it yourself</summary>
+
+**01 · Quick glance**
 
 > Create a two-second loop called Quick glance. Look left with the eyes first, then turn the head. Come back to center and nod once. Play it on the current character.
 
-The eyes lead the turn, so the viewer can follow the character’s attention. The nod gives the gesture a clear ending.
-
-### Refine through conversation
-
-If the character looks away too quickly to read the message, ask for a second take. Keep the original so you can compare the two.
+**02 · Long glance**
 
 > Save a second version called Long glance. Hold the turn for half a second longer. Keep the nod at the same speed and shorten the rest at the end.
 
-![Two synchronized loops. The left sprout nods while the right sprout is still looking left, then the right one follows half a second later.](docs/assets/guide/timing.webp)
-
-Watch the first nod. The character on the right is still reading when the one on the left responds. Both loops finish together.
-
 To reproduce the comparison, give your agent the [Quick glance](docs/assets/guide/quick-glance.json) and [Long glance](docs/assets/guide/long-glance.json) keyframes and ask it to save each with `save_motion`.
+
+</details>
+
+#### Compatible AI agents
+
+- **[OpenCode](https://opencode.ai/docs/skills/)** — Tested on desktop. The separate plugin adds `/avatar` to open the canvas.
+- **[Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Cursor](https://cursor.com/docs/context/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/)** — Install the skill and allow local Node.js commands.
 
 ### Export anywhere
 

@@ -53,23 +53,33 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
-### 用 AI 创作动作
+### 没有你想要的动作？用 AI 自己创作。
 
-想让聊天助手注意到左侧的新消息，读完后点头回应？告诉 AI 先动眼睛，再转头，观众就能顺着视线看出角色在关注什么。
+在左侧对话里描述动作，右侧画布就能预览效果。想让角色多看一眼？接着说一句「转头后多停半秒」，看看它的反应有什么不同。
+
+![OpenCode 对话与画布示意 — 先向左看，再转头。回到正面，轻轻点一下头。 转头后多停半秒，再点头。](docs/assets/guide/agent-zh-CN.webp)
+
+<p align="center"><sub>OpenCode 对话与画布示意</sub></p>
+
+<details>
+<summary>复制两轮提示词，试试同一个动作</summary>
+
+**01 · Quick glance**
 
 > 创建一个名为 Quick glance 的两秒循环动作。先向左看，再把头转过去。回到正面，点一下头。在当前角色上播放。
 
-### 通过对话微调
-
-如果角色还没读完就转回来了，可以请 AI 另存一个版本，方便对比。
+**02 · Long glance**
 
 > 把第二版保存为 Long glance。转头后多停半秒，保持点头速度不变，缩短结尾的停顿。
 
-![左边的芽苗先点头，右边的多看了半秒才点头。](docs/assets/guide/timing.webp)
-
-左边的芽苗点头时，右边的还在读消息。两个循环同时结束。
-
 要复现图中的动作，把 [Quick glance](docs/assets/guide/quick-glance.json) 和 [Long glance](docs/assets/guide/long-glance.json) 的关键帧交给 AI，让它分别调用 `save_motion` 保存。
+
+</details>
+
+#### 支持哪些 AI Agent？
+
+- **[OpenCode](https://opencode.ai/docs/skills/)** — 桌面版已实测，安装插件后可用 `/avatar` 打开画布。
+- **[Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Cursor](https://cursor.com/docs/context/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/)** — 可通过 Skill 接入，需要允许执行本地 Node.js 命令。
 
 ### 导出与接入
 

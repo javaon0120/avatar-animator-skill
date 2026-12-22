@@ -53,23 +53,33 @@ Aufmerksam den Kopf neigen, verschmitzt zwinkern oder vor Freude hüpfen. Jede V
 
 ![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
-### Entwirf Bewegungen mit KI
+### Die passende Bewegung fehlt? Erstelle sie mit KI.
 
-Ein Chatassistent soll links eine Nachricht lesen und dann nicken. Wenn sich zuerst die Augen bewegen, erkennt man sofort, was seine Aufmerksamkeit geweckt hat.
+Beschreibe die Geste links im Chat und sieh dir das Ergebnis rechts auf der Zeichenfläche an. Lass die Figur eine halbe Sekunde länger nach links schauen. Wie wirkt die Geste jetzt?
+
+![Beispiel für Chat und Zeichenfläche in OpenCode — Schau zuerst mit den Augen nach links. Dreh dich zurück und nicke. Schau 0,5 s länger nach links.](docs/assets/guide/agent-de.webp)
+
+<p align="center"><sub>Beispiel für Chat und Zeichenfläche in OpenCode</sub></p>
+
+<details>
+<summary>Beide Prompts zum Ausprobieren</summary>
+
+**01 · Quick glance**
 
 > Erstelle eine zwei Sekunden lange Schleife namens Quick glance. Schau zuerst mit den Augen nach links und drehe dann den Kopf. Schau wieder nach vorn und nicke einmal. Spiele die Bewegung mit der aktuellen Figur ab.
 
-### Verfeinere den Ablauf im Gespräch
-
-Bleibt zu wenig Zeit zum Lesen, bitte um eine zweite Fassung und behalte das Original zum Vergleich.
+**02 · Long glance**
 
 > Speichere eine zweite Version als Long glance. Lass den Kopf eine halbe Sekunde länger nach links gedreht. Behalte das Tempo beim Nicken bei und kürze die Pause am Ende.
 
-![Der rechte Sprössling nickt eine halbe Sekunde nach dem linken.](docs/assets/guide/timing.webp)
-
-Wenn der linke Sprössling nickt, liest der rechte noch. Beide Schleifen enden gleichzeitig.
-
 Für genau diese Bewegungen gib dem Agenten die Keyframes von [Quick glance](docs/assets/guide/quick-glance.json) und [Long glance](docs/assets/guide/long-glance.json) und lass ihn beide mit `save_motion` speichern.
+
+</details>
+
+#### Kompatible KI-Agenten
+
+- **[OpenCode](https://opencode.ai/docs/skills/)** — Auf dem Desktop getestet. Mit dem Plugin öffnet `/avatar` die Zeichenfläche.
+- **[Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Cursor](https://cursor.com/docs/context/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/)** — Installiere den Skill und erlaube lokale Node.js-Befehle.
 
 ### Exportiere deine Animation
 

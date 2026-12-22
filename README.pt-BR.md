@@ -53,23 +53,33 @@ Uma leve inclinação da cabeça para ouvir, uma piscadinha ou um pulo de alegri
 
 ![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
-### Crie movimentos com IA
+### Não encontrou o movimento ideal? Crie com IA.
 
-Imagine um assistente que lê uma mensagem à esquerda e confirma com a cabeça. Mover os olhos primeiro ajuda a mostrar o que chamou a atenção dele.
+Descreva o gesto no chat à esquerda e confira o resultado na tela à direita. Peça para manter o olhar por mais meio segundo e veja a diferença.
+
+![Exemplo de chat e tela no OpenCode — Olhe para a esquerda, olhos primeiro. Volte ao centro e faça que sim. Espere mais meio segundo.](docs/assets/guide/agent-pt-BR.webp)
+
+<p align="center"><sub>Exemplo de chat e tela no OpenCode</sub></p>
+
+<details>
+<summary>Copie os dois prompts e experimente</summary>
+
+**01 · Quick glance**
 
 > Crie um ciclo de dois segundos chamado Quick glance. Olhe para a esquerda primeiro com os olhos e depois vire a cabeça. Volte ao centro e faça um gesto de sim com a cabeça uma vez. Reproduza no personagem atual.
 
-### Ajuste o ritmo na conversa
-
-Se faltar tempo para ler a mensagem, peça outra versão e mantenha a primeira para comparar.
+**02 · Long glance**
 
 > Salve a segunda versão como Long glance. Mantenha a cabeça virada por mais meio segundo. Preserve a velocidade do gesto de confirmação e encurte a pausa final.
 
-![O broto da direita acena com a cabeça meio segundo depois do outro.](docs/assets/guide/timing.webp)
-
-Quando o broto da esquerda confirma, o outro ainda está lendo. Os dois ciclos terminam juntos.
-
 Para reproduzir o exemplo, envie ao agente os quadros-chave de [Quick glance](docs/assets/guide/quick-glance.json) e [Long glance](docs/assets/guide/long-glance.json) e peça que salve cada movimento com `save_motion`.
+
+</details>
+
+#### Agentes de IA compatíveis
+
+- **[OpenCode](https://opencode.ai/docs/skills/)** — Testado no desktop. O plugin permite abrir a tela com `/avatar`.
+- **[Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Cursor](https://cursor.com/docs/context/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/)** — Instale a skill e permita a execução de comandos locais do Node.js.
 
 ### Exporte para outros projetos
 

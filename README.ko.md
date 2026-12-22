@@ -53,23 +53,33 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
-### AI로 동작 만들기
+### 원하는 동작이 없나요? AI로 직접 만들어 보세요.
 
-왼쪽에 새 메시지가 도착하면 읽고 고개를 끄덕이는 채팅 도우미를 만들어 보세요. 눈이 먼저 움직이면 어디에 관심을 두는지 쉽게 알 수 있습니다.
+왼쪽 채팅에서 동작을 설명하고 오른쪽 캔버스에서 확인하세요. 왼쪽을 0.5초 더 보게 해 달라고 요청하면 느낌이 어떻게 달라질까요?
+
+![OpenCode 채팅 및 캔버스 예시 — 눈부터 왼쪽을 보고 고개를 돌려 줘. 정면을 보고 살짝 끄덕여 줘. 왼쪽을 0.5초 더 바라봐 줘.](docs/assets/guide/agent-ko.webp)
+
+<p align="center"><sub>OpenCode 채팅 및 캔버스 예시</sub></p>
+
+<details>
+<summary>프롬프트 두 개 복사해서 따라 하기</summary>
+
+**01 · Quick glance**
 
 > Quick glance라는 이름으로 2초짜리 반복 동작을 만들어 줘. 눈으로 먼저 왼쪽을 보고 고개를 돌린 다음 정면으로 돌아와 한 번 끄덕여 줘. 지금 캐릭터에 적용해서 재생해 줘.
 
-### 대화로 다듬기
-
-메시지를 읽을 시간이 부족하면 원본과 비교할 수 있도록 새 버전을 요청하세요.
+**02 · Long glance**
 
 > 두 번째 버전은 Long glance로 저장해 줘. 왼쪽을 보는 시간을 0.5초 늘려 줘. 끄덕이는 속도는 유지하고 마지막에 쉬는 시간을 줄여 줘.
 
-![왼쪽 새싹이 먼저 끄덕이고 오른쪽은 0.5초 뒤에 따라 합니다.](docs/assets/guide/timing.webp)
-
-왼쪽 새싹이 끄덕일 때 오른쪽은 아직 읽고 있습니다. 두 동작은 동시에 끝납니다.
-
 예시를 그대로 재현하려면 [Quick glance](docs/assets/guide/quick-glance.json) 와 [Long glance](docs/assets/guide/long-glance.json) 의 키프레임을 에이전트에 전달하고 각각 `save_motion` 으로 저장해 달라고 하세요.
+
+</details>
+
+#### 지원하는 AI 에이전트
+
+- **[OpenCode](https://opencode.ai/docs/skills/)** — 데스크톱 버전에서 검증했습니다. 별도 플러그인을 설치하면 `/avatar` 로 캔버스를 열 수 있습니다.
+- **[Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Cursor](https://cursor.com/docs/context/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/)** — 스킬을 설치하고 로컬 Node.js 명령 실행을 허용하세요.
 
 ### 내보내기
 

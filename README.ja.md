@@ -53,23 +53,33 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 ![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
-### AI と動きを作る
+### 欲しい動きがない？ AI で作ってみよう。
 
-チャットの左側に届いたメッセージを読んでうなずく動きを作ります。先に視線を動かすと、何に気づいたのかが自然に伝わります。
+左のチャットに動きを書くと、右のキャンバスで確認できます。「左を向く時間を0.5秒延ばして」と続けて、しぐさの違いを見てみましょう。
+
+![OpenCode のチャットとキャンバスのイメージ — 視線を左に移してから顔を向けて。正面に戻って軽くうなずいて。 左を向く時間を0.5秒延ばして。](docs/assets/guide/agent-ja.webp)
+
+<p align="center"><sub>OpenCode のチャットとキャンバスのイメージ</sub></p>
+
+<details>
+<summary>2つのプロンプトをコピーして試す</summary>
+
+**01 · Quick glance**
 
 > Quick glance という名前で2秒のループを作って。まず目だけ左に向け、次に顔を左に向けて。正面に戻って一度うなずいて。今のキャラクターで再生して。
 
-### 対話で調整する
-
-読む時間が短すぎたら、元の動きと比べられるよう別名で保存しましょう。
+**02 · Long glance**
 
 > 2つ目は Long glance として保存して。左を向いたまま0.5秒長く待って。うなずく速さは変えず、最後の間を短くして。
 
-![左の芽がうなずき、右の芽はさらに0.5秒待ってうなずく。](docs/assets/guide/timing.webp)
-
-左の芽がうなずくとき、右の芽はまだ読んでいます。どちらのループも同時に終わります。
-
 同じ動きを再現するには、[Quick glance](docs/assets/guide/quick-glance.json) と [Long glance](docs/assets/guide/long-glance.json) のキーフレームをエージェントに渡し、それぞれ `save_motion` で保存するよう頼みます。
+
+</details>
+
+#### 対応する AI エージェント
+
+- **[OpenCode](https://opencode.ai/docs/skills/)** — デスクトップ版で動作確認済み。専用プラグインの `/avatar` でキャンバスを開けます。
+- **[Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Cursor](https://cursor.com/docs/context/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/)** — スキルをインストールし、ローカルでの Node.js コマンド実行を許可してください。
 
 ### 書き出して使う
 

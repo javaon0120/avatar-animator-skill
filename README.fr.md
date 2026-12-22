@@ -53,23 +53,33 @@ Une tête qui penche pour mieux écouter, un clin d’œil complice ou un bond d
 
 ![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
-### Créez un geste avec l’IA
+### Le geste idéal vous manque ? Créez-le avec l’IA.
 
-Imaginez un assistant qui lit un message à gauche puis hoche la tête. En dirigeant d’abord son regard, vous montrez ce qui a attiré son attention.
+Décrivez le geste dans la conversation à gauche et observez le résultat à droite. Demandez ensuite au personnage de garder la tête tournée une demi-seconde de plus pour voir la différence.
+
+![Illustration du chat et du canevas dans OpenCode — Regarde à gauche, les yeux d’abord. Reviens de face et hoche la tête. Garde la pose 0,5 s de plus.](docs/assets/guide/agent-fr.webp)
+
+<p align="center"><sub>Illustration du chat et du canevas dans OpenCode</sub></p>
+
+<details>
+<summary>Copier les deux demandes pour essayer</summary>
+
+**01 · Quick glance**
 
 > Crée une boucle de deux secondes appelée Quick glance. Déplace d’abord les yeux vers la gauche, puis tourne la tête. Reviens de face et hoche la tête une fois. Joue cette animation sur le personnage actuel.
 
-### Affinez le mouvement en dialoguant
-
-Si le personnage se détourne trop vite pour lire le message, demandez une variante et conservez l’original pour les comparer.
+**02 · Long glance**
 
 > Enregistre une deuxième version sous le nom Long glance. Garde la tête tournée une demi-seconde de plus. Conserve la vitesse du hochement de tête et raccourcis la pause finale.
 
-![La pousse de droite hoche la tête une demi-seconde après celle de gauche.](docs/assets/guide/timing.webp)
-
-La pousse de droite lit encore quand celle de gauche hoche la tête. Les deux boucles se terminent en même temps.
-
 Pour reproduire la comparaison, donnez à l’agent les images clés de [Quick glance](docs/assets/guide/quick-glance.json) et [Long glance](docs/assets/guide/long-glance.json) et demandez-lui d’enregistrer chaque mouvement avec `save_motion`.
+
+</details>
+
+#### Agents IA compatibles
+
+- **[OpenCode](https://opencode.ai/docs/skills/)** — Testé sur ordinateur. L’extension ouvre la zone de dessin avec `/avatar`.
+- **[Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Cursor](https://cursor.com/docs/context/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/)** — Installez la compétence et autorisez les commandes Node.js locales.
 
 ### Exportez votre création
 

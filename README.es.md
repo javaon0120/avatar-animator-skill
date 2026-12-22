@@ -53,23 +53,33 @@ Una inclinación de cabeza para escuchar, un guiño cómplice o un salto de aleg
 
 ![Shake Head, Surprised](docs/assets/guide/presets-shake-surprise.webp)
 
-### Crea movimientos con IA
+### ¿No encuentras el gesto ideal? Créalo con IA.
 
-Imagina un asistente que lee un mensaje a la izquierda y asiente. Si mueve primero los ojos, se entiende qué ha captado su atención.
+Describe el gesto en el chat de la izquierda y mira el resultado en el lienzo de la derecha. Pide que mantenga la mirada medio segundo más y observa la diferencia.
+
+![Ejemplo de chat y lienzo en OpenCode — Mira a la izquierda, primero con los ojos. Vuelve al centro y asiente. Espera medio segundo más.](docs/assets/guide/agent-es.webp)
+
+<p align="center"><sub>Ejemplo de chat y lienzo en OpenCode</sub></p>
+
+<details>
+<summary>Copia los dos mensajes y pruébalos</summary>
+
+**01 · Quick glance**
 
 > Crea un bucle de dos segundos llamado Quick glance. Mira a la izquierda primero con los ojos y luego gira la cabeza. Vuelve al centro y asiente una vez. Reprodúcelo con el personaje actual.
 
-### Ajusta el ritmo en la conversación
-
-Si apenas le da tiempo a leer, pide una segunda versión y conserva la primera para compararlas.
+**02 · Long glance**
 
 > Guarda otra versión como Long glance. Mantén la mirada a la izquierda medio segundo más. Conserva la velocidad al asentir y acorta la pausa final.
 
-![El brote de la derecha asiente medio segundo después que el de la izquierda.](docs/assets/guide/timing.webp)
-
-Cuando el brote de la izquierda asiente, el otro sigue leyendo. Ambos bucles terminan a la vez.
-
 Para reproducir la comparación, entrega al agente los fotogramas clave de [Quick glance](docs/assets/guide/quick-glance.json) y [Long glance](docs/assets/guide/long-glance.json) y pídele que guarde cada movimiento con `save_motion`.
+
+</details>
+
+#### Agentes de IA compatibles
+
+- **[OpenCode](https://opencode.ai/docs/skills/)** — Probado en escritorio. El complemento permite abrir el lienzo con `/avatar`.
+- **[Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Cursor](https://cursor.com/docs/context/skills) · [Gemini CLI](https://geminicli.com/docs/cli/skills/)** — Instala la habilidad y permite ejecutar comandos locales de Node.js.
 
 ### Exporta tu creación
 
