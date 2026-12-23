@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/assets/logo.svg" width="64" height="64" alt=""></p>
+<p align="center"><img src="docs/assets/logo.png" width="64" height="64" alt=""></p>
 
-<h1 align="center">bot avatar lab</h1>
+<h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
   <strong>Bring your SVG characters to life with AI.</strong>
@@ -19,7 +19,7 @@
 
 ## Overview
 
-bot avatar lab is a skill for AI agents that turns a simple SVG into an animated character. Designers can try out expressions and gestures in a local browser, then fine-tune the gaze, timing, and pauses by describing what should change.
+Bot Avatar Lab is a skill for AI agents that turns a simple SVG into an animated character. Designers can try out expressions and gestures in a local browser, then fine-tune the gaze, timing, and pauses by describing what should change.
 
 Export a clip for a prototype, or use React or the Web SDK to make the character respond to events in your app, such as a voice assistant switching from listening to speaking.
 
@@ -246,7 +246,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 **2. Open the canvas** in a new agent session in that project.
 
-> Open bot avatar lab and show me the canvas.
+> Open Bot Avatar Lab and show me the canvas.
 
 If the browser doesn’t open automatically, follow the local URL your agent returns.
 

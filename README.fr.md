@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/assets/logo.svg" width="64" height="64" alt=""></p>
+<p align="center"><img src="docs/assets/logo.png" width="64" height="64" alt=""></p>
 
-<h1 align="center">bot avatar lab</h1>
+<h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
   <strong>Donnez vie à vos personnages SVG avec l’IA.</strong>
@@ -19,7 +19,7 @@
 
 ## Présentation
 
-bot avatar lab est une compétence pour agents IA qui permet aux designers et aux développeurs d’animer un personnage à partir d’un SVG ou d’une forme prédéfinie. Décrivez la direction du regard, le moment où le personnage doit hocher la tête et la durée des pauses. Ajustez le résultat dans le navigateur.
+Bot Avatar Lab est une compétence pour agents IA qui permet aux designers et aux développeurs d’animer un personnage à partir d’un SVG ou d’une forme prédéfinie. Décrivez la direction du regard, le moment où le personnage doit hocher la tête et la durée des pauses. Ajustez le résultat dans le navigateur.
 
 Exportez une image ou une vidéo, ou intégrez le personnage avec React ou le SDK web. Un assistant vocal peut ainsi changer d’expression selon qu’il écoute, réfléchit ou répond.
 
@@ -246,7 +246,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 **2. Ouvrez la zone de dessin dans une nouvelle session du même projet**
 
-> Ouvre bot avatar lab et montre-moi la zone de dessin.
+> Ouvre Bot Avatar Lab et montre-moi la zone de dessin.
 
 Si le navigateur ne s’ouvre pas, suivez l’URL locale fournie par l’agent.
 

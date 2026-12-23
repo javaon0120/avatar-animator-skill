@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/assets/logo.svg" width="64" height="64" alt=""></p>
+<p align="center"><img src="docs/assets/logo.png" width="64" height="64" alt=""></p>
 
-<h1 align="center">bot avatar lab</h1>
+<h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
   <strong>Erwecke deine SVG-Figuren mit KI zum Leben.</strong>
@@ -19,7 +19,7 @@
 
 ## Über das Projekt
 
-bot avatar lab ist ein Skill für KI-Agenten, mit dem Design- und Entwicklungsteams SVG-Figuren animieren können. Importiere ein SVG oder wähle eine Grundform. Beschreibe die Blickrichtung, den Zeitpunkt eines Nickens und die Länge der Pausen und prüfe das Ergebnis im Browser.
+Bot Avatar Lab ist ein Skill für KI-Agenten, mit dem Design- und Entwicklungsteams SVG-Figuren animieren können. Importiere ein SVG oder wähle eine Grundform. Beschreibe die Blickrichtung, den Zeitpunkt eines Nickens und die Länge der Pausen und prüfe das Ergebnis im Browser.
 
 Exportiere ein Bild oder Video oder integriere die Figur mit React oder dem Web SDK in deine App. Ein Sprachassistent kann so beim Zuhören, Nachdenken und Antworten unterschiedliche Gesichtsausdrücke zeigen.
 
@@ -246,7 +246,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 **2. Öffne die Zeichenfläche in einer neuen Sitzung im selben Projekt**
 
-> Öffne bot avatar lab und zeige mir die Zeichenfläche.
+> Öffne Bot Avatar Lab und zeige mir die Zeichenfläche.
 
 Falls sich der Browser nicht öffnet, rufe die lokale URL auf, die der Agent zurückgibt.
 

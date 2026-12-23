@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/assets/logo.svg" width="64" height="64" alt=""></p>
+<p align="center"><img src="docs/assets/logo.png" width="64" height="64" alt=""></p>
 
-<h1 align="center">bot avatar lab</h1>
+<h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
   <strong>用 AI 让你的 SVG 角色动起来。</strong>
@@ -19,7 +19,7 @@
 
 ## 项目介绍
 
-bot avatar lab 是一款面向设计师和开发者的 AI 动画创作技能。导入一个 SVG，或从内置造型开始，就能在浏览器里为角色设计表情和动作。你可以直接告诉 AI 角色该看向哪里、何时点头、停顿多久，边预览边调整。
+Bot Avatar Lab 是一款面向设计师和开发者的 AI 动画创作技能。导入一个 SVG，或从内置造型开始，就能在浏览器里为角色设计表情和动作。你可以直接告诉 AI 角色该看向哪里、何时点头、停顿多久，边预览边调整。
 
 做好的动画可以导出为图片或视频，也可以通过 React 或 Web SDK 接入产品。例如，让语音助手在倾听、思考和回答时展现不同的神态。
 
@@ -246,7 +246,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 **2. 在该项目中新建对话，打开画布**
 
-> 打开 bot avatar lab，让我看到画布。
+> 打开 Bot Avatar Lab，让我看到画布。
 
 如果浏览器没有自动打开，请访问 AI 返回的本地网址。
 
