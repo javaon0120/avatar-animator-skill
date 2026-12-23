@@ -1,4 +1,4 @@
-# Avatar Animator v1.8.1
+# bot avatar lab v1.8.1
 
 用透明底 SVG 制作动画角色，直接导出图片、视频或可嵌入网页的代码。需要 [Node.js 22 或更高版本](https://nodejs.org/)。运行依赖已经打包，无需执行 `npm install`。
 
@@ -29,7 +29,7 @@
 
 - Image 可下载透明 PNG 当前帧，或原始 SVG 轮廓。
 - Animation 可选动作、尺寸和帧率。导出原速一轮动作，GIF 循环播放。GIF 和 MP4 为白底，WebM 保留透明背景。视频导出依赖浏览器支持对应的 WebCodecs 编码器。
-- Developer 可下载项目 JSON 或 Web SDK、React 压缩包。两个压缩包都附带当前项目、播放器、类型声明和可离线打开的 `index.html`，React 包额外包含 `Persona.jsx` 和 `Persona.d.ts`。接入说明在导出包的 `README.md`。播放无需运行 Avatar Animator，网站的对话和业务逻辑由接入方提供。
+- Developer 可下载项目 JSON 或 Web SDK、React 压缩包。两个压缩包都附带当前项目、播放器、类型声明和可离线打开的 `index.html`，React 包额外包含 `Persona.jsx` 和 `Persona.d.ts`。接入说明在导出包的 `README.md`。播放无需运行 bot avatar lab，网站的对话和业务逻辑由接入方提供。
 
 点击第四个预设色旁的彩色圆环打开色板。可拖动调色，或输入 Hex、RGB、HSL 和 HSB 数值并回车。Last Colors 在本机保留最近的 16 次不同选色，空位用基础色补齐。透明度应用于整个角色和导出的 PNG。吸管图标来自 [Streamline Core Line](https://www.streamlinehq.com/)。
 

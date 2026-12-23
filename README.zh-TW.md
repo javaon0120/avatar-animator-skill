@@ -1,6 +1,6 @@
-<p align="center"><img src="skills/avatar-animator/persona-mcp/assets/drop.svg" width="64" height="64" alt=""></p>
+<p align="center"><img src="docs/assets/logo.svg" width="64" height="64" alt=""></p>
 
-<h1 align="center">Avatar Animator</h1>
+<h1 align="center">bot avatar lab</h1>
 
 <p align="center">
   <strong>用 AI 讓你的 SVG 角色動起來。</strong>
@@ -19,7 +19,7 @@
 
 ## 專案介紹
 
-Avatar Animator 是為設計師和開發者打造的 AI 動畫創作技能。匯入 SVG 或選擇內建造型，就能在瀏覽器中設計角色的表情與動作。直接告訴 AI 角色要看向哪裡、何時點頭、停頓多久，邊預覽邊調整。
+bot avatar lab 是為設計師和開發者打造的 AI 動畫創作技能。匯入 SVG 或選擇內建造型，就能在瀏覽器中設計角色的表情與動作。直接告訴 AI 角色要看向哪裡、何時點頭、停頓多久，邊預覽邊調整。
 
 完成後可以匯出圖片或影片，也能透過 React 或 Web SDK 整合到產品中。例如，讓語音助理在聆聽、思考與回答時展現不同的神情。
 
@@ -246,7 +246,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 **2. 在該專案中建立對話，開啟畫布**
 
-> 開啟 Avatar Animator，讓我看到畫布。
+> 開啟 bot avatar lab，讓我看到畫布。
 
 如果瀏覽器沒有自動開啟，請開啟 AI 提供的本機網址。
 

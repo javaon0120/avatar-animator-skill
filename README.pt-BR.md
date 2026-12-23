@@ -1,6 +1,6 @@
-<p align="center"><img src="skills/avatar-animator/persona-mcp/assets/drop.svg" width="64" height="64" alt=""></p>
+<p align="center"><img src="docs/assets/logo.svg" width="64" height="64" alt=""></p>
 
-<h1 align="center">Avatar Animator</h1>
+<h1 align="center">bot avatar lab</h1>
 
 <p align="center">
   <strong>Dê vida aos seus personagens SVG com IA.</strong>
@@ -19,7 +19,7 @@
 
 ## Visão geral
 
-Avatar Animator é uma skill para agentes de IA que permite a designers e desenvolvedores animar personagens a partir de um SVG ou de uma forma pronta. Descreva para onde o personagem deve olhar, quando deve confirmar com a cabeça e quanto tempo deve durar cada pausa. Confira os ajustes no navegador.
+bot avatar lab é uma skill para agentes de IA que permite a designers e desenvolvedores animar personagens a partir de um SVG ou de uma forma pronta. Descreva para onde o personagem deve olhar, quando deve confirmar com a cabeça e quanto tempo deve durar cada pausa. Confira os ajustes no navegador.
 
 Exporte uma imagem ou um vídeo ou integre o personagem ao app com React ou o SDK para web. Um assistente de voz pode mudar de expressão ao ouvir, pensar e responder.
 
@@ -246,7 +246,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 **2. Abra a tela de edição em uma nova sessão do agente nesse projeto**
 
-> Abra o Avatar Animator e mostre a tela de edição.
+> Abra o bot avatar lab e mostre a tela de edição.
 
 Se o navegador não abrir, acesse a URL local fornecida pelo agente.
 

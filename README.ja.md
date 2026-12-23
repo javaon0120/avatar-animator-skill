@@ -1,6 +1,6 @@
-<p align="center"><img src="skills/avatar-animator/persona-mcp/assets/drop.svg" width="64" height="64" alt=""></p>
+<p align="center"><img src="docs/assets/logo.svg" width="64" height="64" alt=""></p>
 
-<h1 align="center">Avatar Animator</h1>
+<h1 align="center">bot avatar lab</h1>
 
 <p align="center">
   <strong>AI で SVG キャラクターに命を吹き込もう。</strong>
@@ -19,7 +19,7 @@
 
 ## プロジェクト概要
 
-Avatar Animator は、デザイナーや開発者が SVG から動くキャラクターを作れる AI エージェント用のスキルです。自分の SVG や標準の図形を使い、視線の向きやうなずくタイミング、間の長さを言葉で伝え、ブラウザで確認しながら調整できます。
+bot avatar lab は、デザイナーや開発者が SVG から動くキャラクターを作れる AI エージェント用のスキルです。自分の SVG や標準の図形を使い、視線の向きやうなずくタイミング、間の長さを言葉で伝え、ブラウザで確認しながら調整できます。
 
 画像や動画として書き出すほか、React や Web SDK でアプリに組み込めます。例えば、音声アシスタントが聞くとき、考えるとき、話すときで表情を切り替えられます。
 
@@ -246,7 +246,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 **2. 同じプロジェクトで新しい会話を始め、キャンバスを開く**
 
-> Avatar Animator を開いてキャンバスを見せて。
+> bot avatar lab を開いてキャンバスを見せて。
 
 ブラウザが自動で開かない場合は、エージェントが返したローカル URL を開いてください。
 

@@ -1,6 +1,6 @@
-<p align="center"><img src="skills/avatar-animator/persona-mcp/assets/drop.svg" width="64" height="64" alt=""></p>
+<p align="center"><img src="docs/assets/logo.svg" width="64" height="64" alt=""></p>
 
-<h1 align="center">Avatar Animator</h1>
+<h1 align="center">bot avatar lab</h1>
 
 <p align="center">
   <strong>AI로 SVG 캐릭터에 생기를 불어넣으세요.</strong>
@@ -19,7 +19,7 @@
 
 ## 프로젝트 소개
 
-Avatar Animator는 디자이너와 개발자가 SVG로 움직이는 캐릭터를 만들 수 있는 AI 에이전트 스킬입니다. SVG를 불러오거나 기본 도형을 고른 뒤 시선의 방향, 끄덕이는 시점, 멈추는 시간을 말로 설명하고 브라우저에서 확인하며 조정하세요.
+bot avatar lab은 디자이너와 개발자가 SVG로 움직이는 캐릭터를 만들 수 있는 AI 에이전트 스킬입니다. SVG를 불러오거나 기본 도형을 고른 뒤 시선의 방향, 끄덕이는 시점, 멈추는 시간을 말로 설명하고 브라우저에서 확인하며 조정하세요.
 
 이미지나 영상으로 내보내거나 React 또는 Web SDK로 앱에 연결할 수 있습니다. 예를 들어 음성 도우미가 듣고 생각하고 답할 때마다 다른 표정을 보여 줄 수 있습니다.
 
@@ -246,7 +246,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 **2. 같은 프로젝트에서 새 대화를 열고 캔버스 실행하기**
 
-> Avatar Animator를 열고 캔버스를 보여 줘.
+> bot avatar lab을 열고 캔버스를 보여 줘.
 
 브라우저가 자동으로 열리지 않으면 에이전트가 알려 준 로컬 URL을 여세요.
 
