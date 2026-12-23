@@ -85,10 +85,41 @@ https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
 
 透過画像、ループするスタンプ、アプリに反応するキャラクター。下のファイル名からサンプルをダウンロードできます。
 
-| 透過画像 | ループ動画 | アプリ連携 |
-| :---: | :---: | :---: |
-| ![PNG](docs/examples/sprout.png) | ![Bounce](docs/examples/bounce.gif) | ![listen → think → talk → idle](docs/examples/player.webp) |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) | [React ZIP](docs/examples/sprout-react.zip) · [Web SDK ZIP](docs/examples/sprout-web.zip) |
+| 透過画像 | ループ動画 |
+| :---: | :---: |
+| <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+
+#### 書き出したコード
+
+**React** · `Avatar/Persona.jsx` · [React ZIP](docs/examples/sprout-react.zip)
+
+```jsx
+  useEffect(() => {
+    const bot = mountPersona(canvas.current, project)
+    player.current = bot
+    bot.ready.catch(console.error)
+    return () => { bot.destroy(); player.current = null }
+  }, [project])
+```
+
+**Web SDK** · `Avatar/persona-player.d.mts` · [Web SDK ZIP](docs/examples/sprout-web.zip)
+
+```ts
+export interface PersonaPlayer {
+  readonly ready: Promise<void>
+  readonly motions: string[]
+  exportPNG(size?: number): Promise<Blob>
+  play(name?: string, options?: {loop?: boolean, speed?: number}): void
+  stop(): void
+  seek(name: string, ms: number): void
+  lookAt(x: number, y: number): void
+  lookAt(): void
+  setExpression(name?: string): void
+  setMaterial(material: 'flat' | 'plush', furLength?: number): void
+  destroy(): void
+}
+```
 
 展開後に `Avatar/index.html` を開くとオフラインで確認できます。React では `Avatar` フォルダごと `src` にコピーします。
 
@@ -114,43 +145,6 @@ export function VoiceNote({ recording, pending, playing }) {
   const motion = recording ? 'listen' : playing ? 'talk' : pending ? 'think' : 'idle'
   return <Persona size={160} motion={motion} />
 }
-```
-
-</details>
-
-### 作品集 · 選んだ作品に視線を向ける
-
-2枚のカードの間にキャラクターを配置します。カーソルやキーボードのフォーカスを目で追い、選択時にうなずきます。
-
-![作品集 · 選んだ作品に視線を向ける](docs/examples/portfolio.webp)
-
-`lookAt(-0.9, 0)` → `lookAt(0.9, 0)` → `nod` → `lookAt()`
-
-> **プロンプト例** · 目だけでカードを追って。タップにも反応し、離れたら視線を戻して。
-
-<details>
-<summary>実装例 · Web SDK</summary>
-
-```html
-<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
-```
-
-```js
-import { mountPersona } from './Avatar/persona-player.mjs'
-
-const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
-const bot = mountPersona(document.querySelector('#mascot'), project)
-await bot.ready
-document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
-
-function bindCard(bot, card, x) {
-  const follow = () => bot.lookAt(x, 0)
-  card.onpointerenter = card.onfocus = follow
-  card.onpointerleave = card.onblur = () => bot.lookAt()
-  card.onclick = () => { follow(); bot.play('nod') }
-}
-bindCard(bot, document.querySelector('#brand'), -0.9)
-bindCard(bot, document.querySelector('#motion'), 0.9)
 ```
 
 </details>

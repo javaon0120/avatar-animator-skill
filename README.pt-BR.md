@@ -85,10 +85,41 @@ Para reproduzir o exemplo, envie ao agente os quadros-chave de [Quick glance](do
 
 Salve uma imagem transparente, compartilhe uma figurinha animada ou controle o personagem pelo app. Baixe os exemplos abaixo.
 
-| Imagem | Animação | Aplicativo |
-| :---: | :---: | :---: |
-| ![PNG](docs/examples/sprout.png) | ![Bounce](docs/examples/bounce.gif) | ![listen → think → talk → idle](docs/examples/player.webp) |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) | [React ZIP](docs/examples/sprout-react.zip) · [Web SDK ZIP](docs/examples/sprout-web.zip) |
+| Imagem | Animação |
+| :---: | :---: |
+| <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+
+#### Código exportado
+
+**React** · `Avatar/Persona.jsx` · [React ZIP](docs/examples/sprout-react.zip)
+
+```jsx
+  useEffect(() => {
+    const bot = mountPersona(canvas.current, project)
+    player.current = bot
+    bot.ready.catch(console.error)
+    return () => { bot.destroy(); player.current = null }
+  }, [project])
+```
+
+**Web SDK** · `Avatar/persona-player.d.mts` · [Web SDK ZIP](docs/examples/sprout-web.zip)
+
+```ts
+export interface PersonaPlayer {
+  readonly ready: Promise<void>
+  readonly motions: string[]
+  exportPNG(size?: number): Promise<Blob>
+  play(name?: string, options?: {loop?: boolean, speed?: number}): void
+  stop(): void
+  seek(name: string, ms: number): void
+  lookAt(x: number, y: number): void
+  lookAt(): void
+  setExpression(name?: string): void
+  setMaterial(material: 'flat' | 'plush', furLength?: number): void
+  destroy(): void
+}
+```
 
 Descompacte o pacote e abra `Avatar/index.html` offline. Para React, copie a pasta `Avatar` para `src`.
 
@@ -114,43 +145,6 @@ export function VoiceNote({ recording, pending, playing }) {
   const motion = recording ? 'listen' : playing ? 'talk' : pending ? 'think' : 'idle'
   return <Persona size={160} motion={motion} />
 }
-```
-
-</details>
-
-### Portfólio · Acompanhe o foco
-
-Entre dois projetos, a mascote olha para o cartão indicado pelo mouse ou teclado e confirma a seleção com a cabeça.
-
-![Portfólio · Acompanhe o foco](docs/examples/portfolio.webp)
-
-`lookAt(-0.9, 0)` → `lookAt(0.9, 0)` → `nod` → `lookAt()`
-
-> **Experimente este prompt** · Mova apenas os olhos com o foco. Responda ao toque e libere o olhar ao sair.
-
-<details>
-<summary>Exemplo de código · Web SDK</summary>
-
-```html
-<canvas id="mascot" width="180" height="180" style="width:180px;height:180px"></canvas>
-```
-
-```js
-import { mountPersona } from './Avatar/persona-player.mjs'
-
-const project = await fetch('./Avatar/bot.persona.json').then(r => r.json())
-const bot = mountPersona(document.querySelector('#mascot'), project)
-await bot.ready
-document.querySelector('#mascot').addEventListener('personaend', () => bot.play('idle'))
-
-function bindCard(bot, card, x) {
-  const follow = () => bot.lookAt(x, 0)
-  card.onpointerenter = card.onfocus = follow
-  card.onpointerleave = card.onblur = () => bot.lookAt()
-  card.onclick = () => { follow(); bot.play('nod') }
-}
-bindCard(bot, document.querySelector('#brand'), -0.9)
-bindCard(bot, document.querySelector('#motion'), 0.9)
 ```
 
 </details>
