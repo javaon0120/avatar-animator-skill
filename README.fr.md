@@ -23,7 +23,7 @@ Bot Avatar Lab est une compétence pour agents IA qui permet aux designers et au
 
 Exportez une image ou une vidéo, ou intégrez le personnage avec React ou le SDK web. Un assistant vocal peut ainsi changer d’expression selon qu’il écoute, réfléchit ou répond.
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![Bot Avatar Lab en action](docs/examples/bot-avatar-lab.webp)
 
 ## Fonctionnalités
 

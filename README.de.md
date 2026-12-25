@@ -23,7 +23,7 @@ Bot Avatar Lab ist ein Skill für KI-Agenten, mit dem Design- und Entwicklungste
 
 Exportiere ein Bild oder Video oder integriere die Figur mit React oder dem Web SDK in deine App. Ein Sprachassistent kann so beim Zuhören, Nachdenken und Antworten unterschiedliche Gesichtsausdrücke zeigen.
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![Bot Avatar Lab in Aktion](docs/examples/bot-avatar-lab.webp)
 
 ## Funktionen
 

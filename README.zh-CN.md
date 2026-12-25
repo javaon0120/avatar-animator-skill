@@ -23,7 +23,7 @@ Bot Avatar Lab 是一款面向设计师和开发者的 AI 动画创作技能。�
 
 做好的动画可以导出为图片或视频，也可以通过 React 或 Web SDK 接入产品。例如，让语音助手在倾听、思考和回答时展现不同的神态。
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![Bot Avatar Lab 功能演示](docs/examples/bot-avatar-lab.webp)
 
 ## 核心功能
 

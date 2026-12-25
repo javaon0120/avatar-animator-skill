@@ -23,7 +23,7 @@ Bot Avatar Lab は、デザイナーや開発者が SVG から動くキャラク
 
 画像や動画として書き出すほか、React や Web SDK でアプリに組み込めます。例えば、音声アシスタントが聞くとき、考えるとき、話すときで表情を切り替えられます。
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![Bot Avatar Lab のデモ](docs/examples/bot-avatar-lab.webp)
 
 ## 主な機能
 

@@ -23,7 +23,7 @@ Bot Avatar Lab is a skill for AI agents that turns a simple SVG into an animated
 
 Export a clip for a prototype, or use React or the Web SDK to make the character respond to events in your app, such as a voice assistant switching from listening to speaking.
 
-https://github.com/user-attachments/assets/efe16f76-83d3-45d9-9676-c7d6b15fa777
+![Bot Avatar Lab in action](docs/examples/bot-avatar-lab.webp)
 
 ## Features
 
