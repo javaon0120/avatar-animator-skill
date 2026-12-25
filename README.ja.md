@@ -3,7 +3,7 @@
 <h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
-  <strong>AI で SVG キャラクターに命を吹き込もう。</strong>
+  <strong>自分だけのボットアバターを作ろう。</strong>
 </p>
 
 <p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <strong>日本語</strong> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
@@ -29,9 +29,9 @@ Bot Avatar Lab は、デザイナーや開発者が SVG から動くキャラク
 
 ### 好きな形と色を選ぶ
 
-ツールバーの5種類の形から選ぶか、自分の SVG を読み込みます。色を選んだら、キャラクターをドラッグして角度を変えてみましょう。
+ツールバーの4種類の形から選ぶか、自分の SVG を読み込みます。色を選んだら、キャラクターをドラッグして角度を変えてみましょう。
 
-![オレンジのしずく、紫の四角、黄色の三角、青い丸、ピンクの八角形。](docs/assets/guide/shapes.png)
+![オレンジのしずく、紫の四角、黄色の三角、青い丸。](docs/assets/guide/shapes.png)
 
 芽を試すには [sprout.svg](docs/assets/guide/sprout.svg) を保存し、**+** から開きます。色を `#25BD88` に設定し、**Happy** を再生してください。
 
@@ -88,7 +88,7 @@ Bot Avatar Lab は、デザイナーや開発者が SVG から動くキャラク
 | 透過画像 | ループ動画 |
 | :---: | :---: |
 | <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/examples/sprout.svg) | [GIF](docs/examples/bounce.gif) |
 
 #### 書き出したコード
 
@@ -244,6 +244,8 @@ function answer(word, attempt) {
 npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
+[ダウンロード v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+
 **2. 同じプロジェクトで新しい会話を始め、キャンバスを開く**
 
 > Bot Avatar Lab を開いてキャンバスを見せて。
@@ -261,7 +263,7 @@ npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 <details>
 <summary>対応クライアントとローカル設定</summary>
 
-ブラウザと同じ端末でスキルを読み込み、Node.js コマンドを実行できるエージェントを使います。`persona` MCP サーバーに接続すればツールを直接呼び出せます。OpenCode の専用プラグインでは `/avatar` も使えます。下書きはブラウザに保存され、エージェントが取得した設定やプレビューは会話に含まれる場合があります。
+ブラウザと同じ端末でスキルを読み込み、Node.js コマンドを実行できるエージェントを使います。`persona` MCP サーバーに接続すればツールを直接呼び出せます。OpenCode の専用プラグインでは `/avatar` も使えます。左上のメニューでプロジェクトを作成・切り替えできます。変更は端末に自動保存されます。エージェントが取得した設定やプレビューは会話に含まれる場合があります。
 
 </details>
 
@@ -270,7 +272,7 @@ npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 
 | 用途 | Export での選択 |
 | --- | --- |
-| 静止画 | 透過した現在のフレームは **PNG**、元の輪郭は **SVG**。 |
+| 静止画 | 透過した現在のフレームは **PNG**、現在のポーズの編集可能なパスは **SVG**。 |
 | 動画 | ループ用の **GIF** と動画用の **MP4** は白背景。**WebM** は透過に対応。 |
 | アプリ連携 | **Web SDK** または **React** の `index.html` でオフライン確認後、状態を `idle`、`think`、`nod` などに割り当てます。 |
 | バックアップ | **JSON** に設定と独自モーションを保存します。 |

@@ -3,7 +3,7 @@
 <h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
-  <strong>用 AI 让你的 SVG 角色动起来。</strong>
+  <strong>创建你自己的机器人头像。</strong>
 </p>
 
 <p align="center"><sub><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
@@ -29,9 +29,9 @@ Bot Avatar Lab 是一款面向设计师和开发者的 AI 动画创作技能。�
 
 ### 设计角色造型
 
-从工具栏的五种造型中选一个，或导入自己的 SVG。选好颜色，拖动角色就能从不同角度观察它。
+从工具栏的四种造型中选一个，或导入自己的 SVG。选好颜色，拖动角色就能从不同角度观察它。
 
-![橙色水滴、紫色方块、黄色三角形、蓝色圆形和粉色八边形。](docs/assets/guide/shapes.png)
+![橙色水滴、紫色方块、黄色三角形和蓝色圆形。](docs/assets/guide/shapes.png)
 
 想试试这株芽苗？保存 [sprout.svg](docs/assets/guide/sprout.svg)，点击 **+** 打开文件，将颜色设为 `#25BD88`，再播放 **Happy**。
 
@@ -88,7 +88,7 @@ Bot Avatar Lab 是一款面向设计师和开发者的 AI 动画创作技能。�
 | 透明图片 | 循环动画 |
 | :---: | :---: |
 | <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/examples/sprout.svg) | [GIF](docs/examples/bounce.gif) |
 
 #### 导出的代码
 
@@ -244,6 +244,8 @@ function answer(word, attempt) {
 npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
+[下载 v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+
 **2. 在该项目中新建对话，打开画布**
 
 > 打开 Bot Avatar Lab，让我看到画布。
@@ -261,7 +263,7 @@ npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 <details>
 <summary>兼容的客户端与本地设置</summary>
 
-智能体需要能加载技能，并在浏览器所在的电脑上运行 Node.js 命令。连接 `persona` MCP 服务后可直接调用工具。OpenCode 的独立插件还提供 `/avatar` 命令。草稿保存在浏览器里，AI 请求的画布设置和预览可能会进入当前对话。
+智能体需要能加载技能，并在浏览器所在的电脑上运行 Node.js 命令。连接 `persona` MCP 服务后可直接调用工具。OpenCode 的独立插件还提供 `/avatar` 命令。在左上角新建或切换项目，修改会自动保存到本机。AI 请求的画布设置和预览可能会进入当前对话。
 
 </details>
 
@@ -270,7 +272,7 @@ npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 
 | 用途 | 在 Export 中选择 |
 | --- | --- |
-| 静态图 | **PNG** 保存透明背景的当前帧，**SVG** 保留原始轮廓。 |
+| 静态图 | **PNG** 保存透明背景的当前帧，**SVG** 将当前姿态导出为可编辑路径。 |
 | 动画 | **GIF** 循环播放，**MP4** 导出视频，两者均为白底。**WebM** 保留透明背景。 |
 | 互动角色 | 选择 **Web SDK** 或 **React**，打开 `index.html` 离线预览，再将应用状态关联到 `idle`、`think`、`nod` 等动作。 |
 | 项目备份 | **JSON** 保存角色设置和自定义动作。 |

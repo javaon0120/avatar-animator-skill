@@ -3,7 +3,7 @@
 <h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
-  <strong>Оживите SVG-персонажей с помощью ИИ.</strong>
+  <strong>Создайте свой аватар для бота.</strong>
 </p>
 
 <p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <strong>Русский</strong></sub></p>
@@ -29,9 +29,9 @@ Bot Avatar Lab — навык для ИИ-агентов, с помощью ко
 
 ### Выберите облик
 
-Выберите одну из пяти форм на панели инструментов или импортируйте свой SVG. Задайте цвет и перетащите персонажа мышью, чтобы рассмотреть его с разных сторон.
+Выберите одну из четырёх форм на панели инструментов или импортируйте свой SVG. Задайте цвет и перетащите персонажа мышью, чтобы рассмотреть его с разных сторон.
 
-![Оранжевая капля, фиолетовый квадрат, жёлтый треугольник, синий круг и розовый восьмиугольник.](docs/assets/guide/shapes.png)
+![Оранжевая капля, фиолетовый квадрат, жёлтый треугольник и синий круг.](docs/assets/guide/shapes.png)
 
 Сохраните [sprout.svg](docs/assets/guide/sprout.svg) и откройте файл кнопкой **+**. Задайте цвет `#25BD88` и запустите **Happy**.
 
@@ -88,7 +88,7 @@ Bot Avatar Lab — навык для ИИ-агентов, с помощью ко
 | Изображение | Анимация |
 | :---: | :---: |
 | <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/examples/sprout.svg) | [GIF](docs/examples/bounce.gif) |
 
 #### Экспортированный код
 
@@ -244,6 +244,8 @@ function answer(word, attempt) {
 npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
+[Скачать v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+
 **2. Начните новый диалог с агентом в том же проекте и откройте холст**
 
 > Открой Bot Avatar Lab и покажи мне холст.
@@ -261,7 +263,7 @@ npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 <details>
 <summary>Совместимые клиенты и настройка</summary>
 
-Агент должен уметь загружать навык и запускать Node.js на компьютере с браузером. Подключение к MCP-серверу `persona` позволяет вызывать инструменты напрямую. Отдельный плагин OpenCode добавляет команду `/avatar`. Черновики хранятся в браузере. Запрошенные агентом настройки и изображения могут попасть в диалог.
+Агент должен уметь загружать навык и запускать Node.js на компьютере с браузером. Подключение к MCP-серверу `persona` позволяет вызывать инструменты напрямую. Отдельный плагин OpenCode добавляет команду `/avatar`. В меню слева вверху можно создавать и переключать проекты. Изменения автоматически сохраняются на компьютере. Запрошенные агентом настройки и изображения могут попасть в диалог.
 
 </details>
 
@@ -270,7 +272,7 @@ npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 
 | Задача | Выбор в Export |
 | --- | --- |
-| Изображение | **PNG** для текущего кадра с прозрачностью или **SVG** для исходного контура. |
+| Изображение | **PNG** для текущего кадра с прозрачностью или **SVG** для редактируемых контуров текущей позы. |
 | Анимация | Зацикленный **GIF** и **MP4** имеют белый фон. **WebM** сохраняет прозрачность. |
 | Приложение | В пакете **Web SDK** или **React** откройте `index.html` локально и свяжите состояния с `idle`, `think` и `nod`. |
 | Резервная копия | **JSON** сохраняет настройки и пользовательские движения. |

@@ -3,7 +3,7 @@
 <h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
-  <strong>Erwecke deine SVG-Figuren mit KI zum Leben.</strong>
+  <strong>Gestalte deinen eigenen Bot-Avatar.</strong>
 </p>
 
 <p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <strong>Deutsch</strong> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
@@ -29,9 +29,9 @@ Exportiere ein Bild oder Video oder integriere die Figur mit React oder dem Web 
 
 ### Gestalte deine Figur
 
-Wähle eine der fünf Formen in der Werkzeugleiste oder importiere ein eigenes SVG. Lege die Farbe fest und ziehe die Figur mit der Maus, um sie aus verschiedenen Winkeln zu betrachten.
+Wähle eine der vier Formen in der Werkzeugleiste oder importiere ein eigenes SVG. Lege die Farbe fest und ziehe die Figur mit der Maus, um sie aus verschiedenen Winkeln zu betrachten.
 
-![Oranger Tropfen, lila Quadrat, gelbes Dreieck, blauer Kreis und rosa Achteck.](docs/assets/guide/shapes.png)
+![Oranger Tropfen, lila Quadrat, gelbes Dreieck und blauer Kreis.](docs/assets/guide/shapes.png)
 
 Speichere [sprout.svg](docs/assets/guide/sprout.svg) und öffne die Datei über **+**. Stelle `#25BD88` als Farbe ein und starte **Happy**.
 
@@ -88,7 +88,7 @@ Speichere ein transparentes Bild, teile einen animierten Sticker oder steuere di
 | Bild | Animation |
 | :---: | :---: |
 | <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/examples/sprout.svg) | [GIF](docs/examples/bounce.gif) |
 
 #### Exportierter Code
 
@@ -244,6 +244,8 @@ Du brauchst [Node.js 22+](https://nodejs.org/), einen aktuellen Browser und eine
 npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
+[Download v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+
 **2. Öffne die Zeichenfläche in einer neuen Sitzung im selben Projekt**
 
 > Öffne Bot Avatar Lab und zeige mir die Zeichenfläche.
@@ -261,7 +263,7 @@ Falls sich der Browser nicht öffnet, rufe die lokale URL auf, die der Agent zur
 <details>
 <summary>Kompatible Clients und lokale Einrichtung</summary>
 
-Der Agent muss den Skill laden und Node.js auf dem Rechner ausführen können, auf dem der Browser läuft. Über den MCP-Server `persona` kann er die Werkzeuge direkt aufrufen. Das separate OpenCode-Plugin bietet auch `/avatar`. Entwürfe bleiben im Browser. Angeforderte Einstellungen und Vorschaubilder können Teil der Sitzung werden.
+Der Agent muss den Skill laden und Node.js auf dem Rechner ausführen können, auf dem der Browser läuft. Über den MCP-Server `persona` kann er die Werkzeuge direkt aufrufen. Das separate OpenCode-Plugin bietet auch `/avatar`. Über das Menü oben links kannst du Projekte erstellen und wechseln. Änderungen werden automatisch lokal gespeichert. Angeforderte Einstellungen und Vorschaubilder können Teil der Sitzung werden.
 
 </details>
 
@@ -270,7 +272,7 @@ Der Agent muss den Skill laden und Node.js auf dem Rechner ausführen können, a
 
 | Ziel | Auswahl unter Export |
 | --- | --- |
-| Standbild | **PNG** für das aktuelle Bild mit Transparenz oder **SVG** für den ursprünglichen Umriss. |
+| Standbild | **PNG** für das aktuelle Bild mit Transparenz oder **SVG** für bearbeitbare Pfade der aktuellen Pose. |
 | Animation | **GIF** als Schleife und **MP4** mit weißem Hintergrund. **WebM** erhält die Transparenz. |
 | App | Öffne bei **Web SDK** oder **React** die Datei `index.html` offline und ordne Zuständen Bewegungen wie `idle`, `think` und `nod` zu. |
 | Sicherung | **JSON** speichert Einstellungen und eigene Bewegungen. |

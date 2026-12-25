@@ -3,7 +3,7 @@
 <h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
-  <strong>Bring your SVG characters to life with AI.</strong>
+  <strong>Create your own bot avatar.</strong>
 </p>
 
 <p align="center"><sub><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
@@ -19,7 +19,7 @@
 
 ## Overview
 
-Bot Avatar Lab is a skill for AI agents that turns a simple SVG into an animated character. Designers can try out expressions and gestures in a local browser, then fine-tune the gaze, timing, and pauses by describing what should change.
+Bot Avatar Lab is an AI agent skill for creating and animating bot avatars. Designers can try out expressions and gestures in a local browser, then fine-tune the gaze, timing, and pauses by describing what should change.
 
 Export a clip for a prototype, or use React or the Web SDK to make the character respond to events in your app, such as a voice assistant switching from listening to speaking.
 
@@ -29,9 +29,9 @@ Export a clip for a prototype, or use React or the Web SDK to make the character
 
 ### Make it yours
 
-Start with one of five shapes in the toolbar or import your own SVG. Choose a color and drag the character to see how it looks from different angles.
+Start with one of four shapes in the toolbar or import your own SVG. Choose a color and drag the character to see how it looks from different angles.
 
-![The five shapes in the toolbar shown in different colors. Orange drop, purple square, yellow triangle, blue circle, and pink octagon.](docs/assets/guide/shapes.png)
+![The four shapes in the toolbar shown in different colors. Orange drop, purple square, yellow triangle, and blue circle.](docs/assets/guide/shapes.png)
 
 To try the sprout, save [sprout.svg](docs/assets/guide/sprout.svg), click **+**, and open the file. Set the color to `#25BD88` and play **Happy**.
 
@@ -88,7 +88,7 @@ One character, three ways to use it. Save a transparent still, share a looping s
 | Still image | Looping sticker |
 | :---: | :---: |
 | <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/examples/sprout.svg) | [GIF](docs/examples/bounce.gif) |
 
 #### Exported code
 
@@ -244,6 +244,8 @@ You’ll need [Node.js 22+](https://nodejs.org/), a modern browser, and an AI ag
 npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
+[Download v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+
 **2. Open the canvas** in a new agent session in that project.
 
 > Open Bot Avatar Lab and show me the canvas.
@@ -263,7 +265,7 @@ If the browser doesn’t open automatically, follow the local URL your agent ret
 
 Use an agent that can load the skill and run Node.js commands on the same machine as your browser. Clients with the `persona` MCP server connected can call its tools directly. In OpenCode, the separate plugin also provides the `/avatar` command.
 
-The studio saves drafts in your browser. When you work with an agent, canvas settings and previews it requests can enter that session.
+Use the top-left menu to create and switch projects. Edits are saved automatically on this computer. When you work with an agent, canvas settings and previews it requests can enter that session.
 
 </details>
 
@@ -272,7 +274,7 @@ The studio saves drafts in your browser. When you work with an agent, canvas set
 
 | What you need | Choose in Export |
 | --- | --- |
-| A still image | **PNG** for the current frame with transparency, **SVG** for the original outline |
+| A still image | **PNG** for the current frame with transparency, **SVG** for editable paths of the current pose |
 | A moving sticker or clip | **GIF** for a loop or **MP4** for video, both on white. **WebM** keeps transparency. |
 | A mascot that responds to your app | **Web SDK** or **React**. Open the included `index.html` to preview it offline, then map your app’s states to motions such as `idle`, `think`, and `nod`. |
 | A copy of the project | **JSON** for the character settings and custom motions |

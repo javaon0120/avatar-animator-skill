@@ -3,7 +3,7 @@
 <h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
-  <strong>用 AI 讓你的 SVG 角色動起來。</strong>
+  <strong>建立專屬的機器人頭像。</strong>
 </p>
 
 <p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
@@ -29,9 +29,9 @@ Bot Avatar Lab 是為設計師和開發者打造的 AI 動畫創作技能。匯�
 
 ### 設計角色造型
 
-從工具列的五種造型中選一個，或匯入自己的 SVG。選好顏色，拖曳角色就能從不同角度觀察它。
+從工具列的四種造型中選一個，或匯入自己的 SVG。選好顏色，拖曳角色就能從不同角度觀察它。
 
-![橙色水滴、紫色方塊、黃色三角形、藍色圓形和粉色八邊形。](docs/assets/guide/shapes.png)
+![橙色水滴、紫色方塊、黃色三角形和藍色圓形。](docs/assets/guide/shapes.png)
 
 想試試這株芽苗？儲存 [sprout.svg](docs/assets/guide/sprout.svg)，點選 **+** 開啟檔案，將顏色設為 `#25BD88`，再播放 **Happy**。
 
@@ -88,7 +88,7 @@ Bot Avatar Lab 是為設計師和開發者打造的 AI 動畫創作技能。匯�
 | 透明圖片 | 循環動畫 |
 | :---: | :---: |
 | <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/examples/sprout.svg) | [GIF](docs/examples/bounce.gif) |
 
 #### 匯出的程式碼
 
@@ -244,6 +244,8 @@ function answer(word, attempt) {
 npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
+[下載 v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+
 **2. 在該專案中建立對話，開啟畫布**
 
 > 開啟 Bot Avatar Lab，讓我看到畫布。
@@ -261,7 +263,7 @@ npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 <details>
 <summary>相容的用戶端與本機設定</summary>
 
-AI 助理需要能載入技能，並在瀏覽器所在的電腦上執行 Node.js 指令。連接 `persona` MCP 服務後可直接呼叫工具。OpenCode 的獨立外掛還提供 `/avatar` 指令。草稿儲存在瀏覽器裡，AI 請求的畫布設定和預覽可能會進入目前的對話。
+AI 助理需要能載入技能，並在瀏覽器所在的電腦上執行 Node.js 指令。連接 `persona` MCP 服務後可直接呼叫工具。OpenCode 的獨立外掛還提供 `/avatar` 指令。從左上角新增或切換專案，變更會自動儲存到本機。AI 請求的畫布設定和預覽可能會進入目前的對話。
 
 </details>
 
@@ -270,7 +272,7 @@ AI 助理需要能載入技能，並在瀏覽器所在的電腦上執行 Node.js
 
 | 用途 | 在 Export 中選擇 |
 | --- | --- |
-| 靜態圖 | **PNG** 儲存透明背景的目前的影格，**SVG** 保留原始輪廓。 |
+| 靜態圖 | **PNG** 儲存透明背景的目前的影格，**SVG** 將目前姿勢匯出為可編輯路徑。 |
 | 動畫 | **GIF** 循環播放，**MP4** 匯出影片，兩者均為白底。**WebM** 保留透明背景。 |
 | 互動角色 | 選擇 **Web SDK** 或 **React**，開啟 `index.html` 離線預覽，再將應用程式狀態連結至 `idle`、`think`、`nod` 等動作。 |
 | 專案備份 | **JSON** 儲存角色設定和自訂動作。 |

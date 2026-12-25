@@ -18,7 +18,8 @@
 #studio #report{color:#555968;margin:6px 0;font-size:12px;overflow-wrap:anywhere}
 #studio #report[data-error=true]{color:#a32920}
 #studio #report:empty{display:none}
-#exportPanel.toolcraft{padding:0;border:none;border-radius:12px}
-@media(max-width:670px){#exportPanel.toolcraft{max-height:min(72dvh,calc(100dvh - 62px));border-radius:12px 12px 0 0}}
+#exportPanel.toolcraft,#projects.toolcraft{padding:0;border:none;border-radius:16px;box-shadow:0 4px 6px #0000000a,0 12px 24px #00000014;top:calc(var(--top) + 52px);bottom:auto;max-height:calc(100dvh - var(--top) - 64px)}
+#exportPanel.toolcraft{width:min(320px,100% - 32px);right:var(--edge);left:auto}
 @media(min-width:671px) and (max-width:730px){nav{gap:8px}nav button{font-size:14px}}
 @media(max-width:730px){#studio{margin-top:12px}#studio #clock{font-size:11px}#studio button{padding:6px 8px}}
+#projects.toolcraft{width:min(280px,100% - 32px);left:var(--edge);right:auto}

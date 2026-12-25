@@ -3,7 +3,7 @@ name: avatar-animator
 description: Create and animate local SVG characters with Bot Avatar Lab. Use when the user wants to design or adjust a character's shape, material, colors, expressions, or motions, or export it as an image, video, Web SDK, or React component.
 compatibility: Requires Node.js 22+ and a modern browser on the same machine. Works with MCP-capable clients or local commands.
 metadata:
-  version: "1.8.1"
+  version: "1.9.0"
 ---
 
 # Bot Avatar Lab
@@ -63,7 +63,7 @@ Keep both eyes symmetrical in normal states. Use asymmetric eyes only when the u
 
 After creating or editing a motion, capture key poses with `capture_canvas({motion,atMs})`: the extremes, expression changes, jumps, and landings. Use `seek_motion` when the user wants to inspect a paused frame. Play the finished motion when done. Check for clipped eyes, movement direction, and seams; for subtle changes, compare two moments before and after the change.
 
-To compare A/B versions, save the original first with `project({action:"save",label:"Original"})` (use another label if it already exists). Save each variant separately. Use `project` with `list` and `load` to revisit versions in the same browser and address. The user can also export the project JSON from the canvas.
+To compare A/B versions, save the original first with `project({action:"save",label:"Original"})` (use another label if it already exists). Save each variant separately. Use `project` with `list` and `load` to revisit versions of the current project. Use the top-left project menu to create, rename, or switch projects. Projects autosave to local disk. Export JSON for a portable backup. SVG exports editable paths for the current pose, not the original input file.
 
 In the Export panel, choose PNG, SVG, GIF, MP4, WebM, Web SDK, React, or JSON, then click Export. Video formats depend on the browser's encoders. Web SDK and React packages include a double-click `index.html`, the player, the project data, and `README.md`. For React, keep the whole `Avatar` folder. Before playing, read `motions[].id` from the exported `bot.persona.json` or check `bot.motions`; don't assume a custom motion exists. `idle`, `think`, and `nod` are always available. The app maps its UI states to these motions.
 

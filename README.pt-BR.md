@@ -3,7 +3,7 @@
 <h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
-  <strong>Dê vida aos seus personagens SVG com IA.</strong>
+  <strong>Crie seu próprio avatar de bot.</strong>
 </p>
 
 <p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <strong>Português</strong> · <a href="README.ru.md">Русский</a></sub></p>
@@ -29,9 +29,9 @@ Exporte uma imagem ou um vídeo ou integre o personagem ao app com React ou o SD
 
 ### Personalize o visual
 
-Escolha uma das cinco formas na barra de ferramentas ou importe seu SVG. Selecione uma cor e arraste o personagem para vê-lo de outros ângulos.
+Escolha uma das quatro formas na barra de ferramentas ou importe seu SVG. Selecione uma cor e arraste o personagem para vê-lo de outros ângulos.
 
-![Gota laranja, quadrado roxo, triângulo amarelo, círculo azul e octógono rosa.](docs/assets/guide/shapes.png)
+![Gota laranja, quadrado roxo, triângulo amarelo e círculo azul.](docs/assets/guide/shapes.png)
 
 Salve [sprout.svg](docs/assets/guide/sprout.svg) e abra o arquivo pelo botão **+**. Defina a cor como `#25BD88` e reproduza **Happy**.
 
@@ -88,7 +88,7 @@ Salve uma imagem transparente, compartilhe uma figurinha animada ou controle o p
 | Imagem | Animação |
 | :---: | :---: |
 | <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/examples/sprout.svg) | [GIF](docs/examples/bounce.gif) |
 
 #### Código exportado
 
@@ -244,6 +244,8 @@ Você precisa de [Node.js 22+](https://nodejs.org/), um navegador moderno e um a
 npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
+[Baixar v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+
 **2. Abra a tela de edição em uma nova sessão do agente nesse projeto**
 
 > Abra o Bot Avatar Lab e mostre a tela de edição.
@@ -261,7 +263,7 @@ Se o navegador não abrir, acesse a URL local fornecida pelo agente.
 <details>
 <summary>Clientes compatíveis e configuração local</summary>
 
-O agente precisa carregar a skill e executar comandos Node.js no computador do navegador. Com o servidor MCP `persona`, ele pode chamar as ferramentas diretamente. O plugin do OpenCode também oferece `/avatar`. Os rascunhos ficam no navegador. As configurações e prévias solicitadas pelo agente podem entrar na conversa.
+O agente precisa carregar a skill e executar comandos Node.js no computador do navegador. Com o servidor MCP `persona`, ele pode chamar as ferramentas diretamente. O plugin do OpenCode também oferece `/avatar`. Crie ou alterne projetos no menu superior esquerdo. As alterações são salvas automaticamente no computador. As configurações e prévias solicitadas pelo agente podem entrar na conversa.
 
 </details>
 
@@ -270,7 +272,7 @@ O agente precisa carregar a skill e executar comandos Node.js no computador do n
 
 | Objetivo | Opção em Export |
 | --- | --- |
-| Imagem | **PNG** para o quadro atual transparente ou **SVG** para o contorno original. |
+| Imagem | **PNG** para o quadro atual transparente ou **SVG** para os caminhos editáveis da pose atual. |
 | Animação | **GIF** em loop e **MP4** têm fundo branco. **WebM** mantém a transparência. |
 | App | Com **Web SDK** ou **React**, abra `index.html` offline e associe estados a `idle`, `think` e `nod`. |
 | Backup | **JSON** salva configurações e movimentos personalizados. |

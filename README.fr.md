@@ -3,7 +3,7 @@
 <h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
-  <strong>Donnez vie à vos personnages SVG avec l’IA.</strong>
+  <strong>Créez votre propre avatar de bot.</strong>
 </p>
 
 <p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <strong>Français</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
@@ -29,9 +29,9 @@ Exportez une image ou une vidéo, ou intégrez le personnage avec React ou le SD
 
 ### Choisissez son apparence
 
-Choisissez une des cinq formes de la barre d’outils ou importez votre SVG. Sélectionnez une couleur et faites glisser le personnage pour le voir sous différents angles.
+Choisissez une des quatre formes de la barre d’outils ou importez votre SVG. Sélectionnez une couleur et faites glisser le personnage pour le voir sous différents angles.
 
-![Goutte orange, carré violet, triangle jaune, cercle bleu et octogone rose.](docs/assets/guide/shapes.png)
+![Goutte orange, carré violet, triangle jaune et cercle bleu.](docs/assets/guide/shapes.png)
 
 Enregistrez [sprout.svg](docs/assets/guide/sprout.svg) et ouvrez le fichier avec **+**. Réglez la couleur sur `#25BD88` et lancez **Happy**.
 
@@ -88,7 +88,7 @@ Enregistrez une image transparente, partagez un autocollant animé ou pilotez le
 | Image | Animation |
 | :---: | :---: |
 | <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/examples/sprout.svg) | [GIF](docs/examples/bounce.gif) |
 
 #### Code exporté
 
@@ -244,6 +244,8 @@ Il vous faut [Node.js 22+](https://nodejs.org/), un navigateur récent et un age
 npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
+[Télécharger v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+
 **2. Ouvrez la zone de dessin dans une nouvelle session du même projet**
 
 > Ouvre Bot Avatar Lab et montre-moi la zone de dessin.
@@ -261,7 +263,7 @@ Si le navigateur ne s’ouvre pas, suivez l’URL locale fournie par l’agent.
 <details>
 <summary>Clients compatibles et configuration locale</summary>
 
-L’agent doit charger la compétence et exécuter Node.js sur la même machine que le navigateur. Avec le serveur MCP `persona`, il peut appeler les outils directement. L’extension OpenCode ajoute `/avatar`. Le navigateur conserve les brouillons. Les réglages et aperçus demandés par l’agent peuvent figurer dans la conversation.
+L’agent doit charger la compétence et exécuter Node.js sur la même machine que le navigateur. Avec le serveur MCP `persona`, il peut appeler les outils directement. L’extension OpenCode ajoute `/avatar`. Créez un projet ou changez de projet en haut à gauche. Vos modifications sont automatiquement enregistrées sur cet ordinateur. Les réglages et aperçus demandés par l’agent peuvent figurer dans la conversation.
 
 </details>
 
@@ -270,7 +272,7 @@ L’agent doit charger la compétence et exécuter Node.js sur la même machine 
 
 | Besoin | Option dans Export |
 | --- | --- |
-| Image fixe | **PNG** pour l’image actuelle avec transparence ou **SVG** pour le contour d’origine. |
+| Image fixe | **PNG** pour l’image actuelle avec transparence ou **SVG** pour les tracés modifiables de la pose actuelle. |
 | Animation | **GIF** en boucle et **MP4** sur fond blanc. **WebM** conserve la transparence. |
 | Application | Avec **Web SDK** ou **React**, ouvrez `index.html` hors ligne puis associez les états à `idle`, `think` et `nod`. |
 | Sauvegarde | **JSON** conserve les réglages et les mouvements personnalisés. |

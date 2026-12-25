@@ -12,7 +12,7 @@ export default Plugin.define({
     const node = ctx.options?.node || 'node'
     const port = ctx.options?.port
     // Reconnect the managed server when a release adds new canvas resources.
-    const environment = { AVATAR_VERSION:'1.8.1', ...(port == null ? {} : { PERSONA_PORT: String(port) }) }
+    const environment = { AVATAR_VERSION:'1.9.0', ...(port == null ? {} : { PERSONA_PORT: String(port) }) }
     // The host owns the lifecycle of the local bridge and discovers its tools.
     await ctx.mcp.transform(editor => {
       const existing = editor.get('persona')

@@ -203,7 +203,7 @@ export function createEditor({readState,applyControls,select,release}) {
   function persist(){
     if(applying)return
     clearTimeout(timer)
-    timer=setTimeout(()=>{try{localStorage.setItem(draftKey,serialize())}catch{report('自动保存失败，请导出项目。',true)}},180)
+    timer=setTimeout(()=>projects.autosave(),300)
   }
   async function restore(raw){
     const data=JSON.parse(raw),c=data.controls
@@ -222,7 +222,7 @@ export function createEditor({readState,applyControls,select,release}) {
     applying=true;clearTimeout(timer)
     try{
       check(await load(data.svg,data.name,++token,{preserve:true}),'无法载入项目中的 SVG')
-      stop();history.length=0;install(data,data.selected,ready);applyControls(c);draw()
+      stop();history.length=0;install(data,data.selected,ready);applyControls(c);draw();selectMotion(list.value)
     }finally{applying=false}
     persist();report('项目已载入')
   }
@@ -232,19 +232,20 @@ export function createEditor({readState,applyControls,select,release}) {
   }
   async function project({action:op,label}){
     if(op==='save'){
-      localStorage.setItem(versionPrefix+label,serialize());report(`已保存版本「${label}」`)
+      await projects.snapshot(label);report(`已保存版本「${label}」`)
     }else if(op==='load'){
-      const raw=localStorage.getItem(versionPrefix+label);check(raw,'没有找到该版本');await restore(raw)
+      await projects.loadNamed(label)
     }
-    return {versions:listVersions(),...readState()}
+    return {versions:await projects.labels(),...readState()}
   }
   setupExports(serialize,readState)
   for(const event of ['input','change','click','pointerup','keyup','dblclick'])document.addEventListener(event,persist)
   new MutationObserver(persist).observe($('#name'),{childList:true})
-  window.addEventListener('pagehide',()=>{if(!applying)try{localStorage.setItem(draftKey,serialize())}catch{}})
   install(starter,'idle')
+  const projects=AvatarPanels.createProjects({serialize,restore,draftKey,versionPrefix,listVersions})
+  window.addEventListener('pagehide',()=>{if(!applying)projects.flush()})
   async function init(){
-    try{const raw=localStorage.getItem(draftKey);if(raw)await restore(raw)}catch(e){report(e.message,true)}
+    await projects.init()
   }
   return {init,saveExpression,saveMotion,editKeyframe,readDesign,seek,project,selection,getMotion,names,definitions,persist}
 }

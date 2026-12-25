@@ -3,13 +3,15 @@
 <title>Bot Avatar Lab</title>
 <link rel="stylesheet" href="persona-mcp/screen.css">
 <main>
-<header>
+<header id="topBar">
+ <div id="newProject">
+  <button id="projectsMenu" aria-controls="projects" aria-expanded="false"><span id="projectTitle">New Project</span><img src="persona-mcp/assets/chevron-down.svg" alt=""></button>
+ </div>
  <div id="shapes" role="group" aria-label="切换造型">
   <button data-shape="drop" aria-label="水滴" title="水滴" aria-pressed="true"></button>
   <button data-shape="square" aria-label="圆角正方形" title="圆角正方形" aria-pressed="false"></button>
   <button data-shape="triangle" aria-label="圆角三角形" title="圆角三角形" aria-pressed="false"></button>
   <button data-shape="circle" aria-label="圆形" title="圆形" aria-pressed="false"></button>
-  <button data-shape="octagon" aria-label="八边形" title="八边形" aria-pressed="false"></button>
   <button id="open" aria-label="上传 SVG" title="上传 SVG"><img src="persona-mcp/assets/add.svg" alt=""></button>
  </div>
  <nav aria-label="画布菜单"><button aria-controls="settings" aria-expanded="false" hidden>Setting</button><button aria-controls="exportPanel" aria-expanded="false">Export</button></nav>
@@ -25,6 +27,7 @@
  <button style="--color:#0088ff" aria-label="蓝色"><img src="persona-mcp/assets/blue.svg" alt=""></button>
  <button style="--color:#9d1dff" aria-label="紫色"><img src="persona-mcp/assets/purple.svg" alt=""></button>
  <button style="--color:#00d296" aria-label="绿色"><img src="persona-mcp/assets/green.svg" alt=""></button>
+ <button style="--color:#0088ff" aria-label="蓝色"><img src="persona-mcp/assets/blue.svg" alt=""></button>
  <button id="customColor" title="自定义颜色" aria-label="自定义颜色" popovertarget="palette" aria-haspopup="dialog"></button>
 </div>
 <section id="palette" popover role="dialog" aria-label="自定义颜色"></section>
@@ -33,6 +36,7 @@
  <button data-motion="jump">Bounce</button><button data-motion="spin">Spin</button><button data-motion="blink">Blink</button><button data-motion="wink">Wink</button><button data-motion="nod">Nod</button><button data-motion="shake">Shake Head</button><button data-motion="surprise">Surprised</button>
  <button data-motion="look">Look Around</button><button data-motion="curious">Curious</button><button data-motion="doubt">Skeptical</button><button data-motion="puzzle">Confused</button><button data-motion="happy">Happy</button>
 </div>
+<aside class="panel" id="projects" aria-label="项目管理" hidden></aside>
 <aside class="panel" id="settings" aria-label="角色设置" hidden>
 <h1>Setting</h1>
 <p id="name" aria-live="polite">水滴</p>
@@ -540,7 +544,8 @@ async function exportPNG(size=1024){
   if(blob)resolve(blob);else reject(Error('PNG 编码失败，请尝试较小尺寸'));
  },'image/png'));
 }
-function render(pose,output=ctx,width=max(1,Math.round(canvas.getBoundingClientRect().width*devicePixelRatio))){
+// 矢量导出沿用相同的投影，用黑色身体、白色双眼与全不透明轮廓分离两层路径。
+function render(pose,output=ctx,width=max(1,Math.round(canvas.getBoundingClientRect().width*devicePixelRatio)),svgMask=false){
  if(!shape)return;
  const {a,b,c,blink,lift,stretch,lookX,lookY,wink,wide,smile,squint}=pose;
  const dest=output.canvas;
@@ -565,17 +570,17 @@ function render(pose,output=ctx,width=max(1,Math.round(canvas.getBoundingClientR
    const bend=h*max(-.95,min(.95,.57*joy+.12*abs(tilt)+pose['bend'+side]));
   return {r,h,bend,axis:[sin(angle),cos(angle),pose['out'+side]*base,pose['up'+side]*base]};
  });
- const color=parseInt(ink.slice(1),16),red=color>>16,green=color>>8&255,blue=color&255;
+ const color=svgMask?0:parseInt(ink.slice(1),16),red=color>>16,green=color>>8&255,blue=color&255;
  const A=cos(a),B=sin(a),C=cos(b),D=sin(b),E=cos(c),F=sin(c);
  // 按实际截面算包围球，避免增加鼓包时预览被不必要地缩小。
  let bound2=radius*radius+H*H;
  for(let i=1;i<bounds.length;i++)if(bounds[i])bound2=max(bound2,bounds[i]+(H-L+sqrt(L*L+bulge*i/128))**2);
- const pile=settings.material==='plush' ? .028+.00135*settings.furLength : 0;
+ const pile=!svgMask&&settings.material==='plush' ? .028+.00135*settings.furLength : 0;
  const d=5,f=sqrt(d*d-1),view=max(1.33,1.04*f*sqrt(bound2/(d*d-bound2)))/pose.scale;
  // 对局部射线施加逆缩放，让鼓包、侧壁和眼睛一起形变。三个轴缩放之积为 1。
  const sy=1+stretch,sxz=sqrt(sy);
  output.clearRect(0,0,width,width);
- output.globalAlpha=opacity/100;
+ output.globalAlpha=svgMask?1:opacity/100;
  if(gpu){
   const res=Math.ceil(1.5*width),k=res/900;
   const matrix=[A*E*sxz,(C*F-D*B*E)/sy,(D*F+C*B*E)*sxz,
@@ -752,11 +757,25 @@ function withEyes(p){
 }
 </script>
 <script>
-function showPose(p){
- lastPose=p;render(p);
- $('main').classList.toggle('long-motion',p.lift < -30);
+function previewPose(p){
+ // In the 900-unit rig the stage bottom is 300 units below the origin.
+ // Ease downward travel into the space left by the squashed avatar.
+ if(p.lift>=0)return p;
+ const room=max(1,300-276*p.scale*(1+p.stretch));
+ return {...p,lift:room*Math.tanh(p.lift/room)};
 }
-function resizePreview(){if(!action)render(lastPose||withEyes(rest()))}
+function renderPreview(p){render(previewPose(p))}
+function svgFrame(size=1024){
+ if(!shape||!lastPose)throw Error('请等角色加载完成再导出');
+ const target=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+ if(!target)throw Error('无法创建导出画布');
+ render(previewPose(lastPose),target,size,true);
+ return target.getImageData(0,0,size,size);
+}
+function showPose(p){
+ lastPose=p;renderPreview(p);
+}
+function resizePreview(){if(!action)renderPreview(lastPose||withEyes(rest()))}
 new ResizeObserver(resizePreview).observe(canvas);
 window.addEventListener('resize',resizePreview);
 const strip=$('#moves');
@@ -824,21 +843,21 @@ strip.onpointerdown=e=>{
  const finish=()=>{strip.onpointermove=null;strip.classList.remove('scrolling');window.removeEventListener('pointerup',finish);window.removeEventListener('pointercancel',finish)};
  window.addEventListener('pointerup',finish);window.addEventListener('pointercancel',finish);
 };
-function setInk(color,alpha=opacity){
+function setInk(color,alpha=opacity,selected){
  ink=color.toLowerCase();
  opacity=alpha;
  $('#shapes').style.setProperty('--ink',ink);
- const preset=opacity===100&&colors.find(b=>b.style.getPropertyValue('--color')===ink);
+ const preset=opacity===100&&(selected??colors.find(b=>b.style.getPropertyValue('--color')===ink));
  for(const b of colors)b.setAttribute('aria-pressed',String(preset===b));
  const custom=$('#customColor');custom.classList.toggle('selected',!preset);
- custom.style.setProperty('--current',ink);
  custom.dispatchEvent(new Event('inkchange'));
 }
-function changeColor(color,alpha=100){setInk(color,alpha);if(!action)resizePreview()}
-colors.forEach(el=>el.onclick=()=>changeColor(el.style.getPropertyValue('--color')));
-const menus=[...document.querySelectorAll('nav button')];
+function changeColor(color,alpha=100,selected){setInk(color,alpha,selected);if(!action)resizePreview()}
+colors.forEach(el=>el.onclick=()=>changeColor(el.style.getPropertyValue('--color'),100,el));
+const menus=[...document.querySelectorAll('nav button'),$('#projectsMenu')];
 function showPanel(active){
- $('main').classList.toggle('panel-open',!!active);
+ // Only the settings sidebar reserves space. Export floats above the canvas.
+ $('main').classList.toggle('panel-open',active?.getAttribute('aria-controls')==='settings');
  for(const button of menus){
   const open=active===button;
   button.setAttribute('aria-expanded',String(open));
@@ -852,7 +871,7 @@ for(const button of menus)button.onclick=()=>{
    panel.scrollTop=0;panel.dispatchEvent(new Event('panelopen'));(panel.querySelector('[aria-pressed=true]')||panel.querySelector('select,button'))?.focus({preventScroll:true});
   }
 };
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('nav,.panel,#shapes,#colors,#palette,#moves,canvas'))showPanel(null)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('nav,#newProject,.panel,#shapes,#colors,#palette,#moves,canvas'))showPanel(null)});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!e.defaultPrevented&&!$('#palette').matches(':popover-open')){
   const open=menus.find(b=>b.getAttribute('aria-expanded')==='true');
@@ -881,7 +900,6 @@ const shapeSources={
  octagon:silhouette('<path d="M63.4 2 H136.6 Q140.6 2 143.43 4.83 L195.17 56.57 Q198 59.4 198 63.4 V136.6 Q198 140.6 195.17 143.43 L143.43 195.17 Q140.6 198 136.6 198 H63.4 Q59.4 198 56.57 195.17 L4.83 143.43 Q2 140.6 2 136.6 V63.4 Q2 59.4 4.83 56.57 L56.57 4.83 Q59.4 2 63.4 2Z"/>'),
  diamond:silhouette('<path d="M80 12 Q100 -6 120 12 L188 80 Q206 100 188 120 L120 188 Q100 206 80 188 L12 120 Q-6 100 12 80Z"/>')
 };
-$('#shapes [data-shape=octagon]').style.setProperty('--mask',`url("data:image/svg+xml,${encodeURIComponent(shapeSources.octagon)}")`);
 for(const button of document.querySelectorAll('[data-shape]'))button.onclick=async()=>{
  if(await load(shapeSources[button.dataset.shape],button.title,++token,{preserve:true})){
   if(!action)resizePreview();

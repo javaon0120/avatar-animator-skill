@@ -3,7 +3,7 @@
 <h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
-  <strong>AI로 SVG 캐릭터에 생기를 불어넣으세요.</strong>
+  <strong>나만의 봇 아바타를 만들어 보세요.</strong>
 </p>
 
 <p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
@@ -29,9 +29,9 @@ Bot Avatar Lab은 디자이너와 개발자가 SVG로 움직이는 캐릭터를 
 
 ### 모양과 색상 고르기
 
-도구 모음의 다섯 가지 모양 중 하나를 고르거나 SVG를 불러오세요. 색상을 선택하고 캐릭터를 드래그하면 여러 각도에서 볼 수 있습니다.
+도구 모음의 네 가지 모양 중 하나를 고르거나 SVG를 불러오세요. 색상을 선택하고 캐릭터를 드래그하면 여러 각도에서 볼 수 있습니다.
 
-![주황 물방울, 보라 사각형, 노란 삼각형, 파란 원, 분홍 팔각형.](docs/assets/guide/shapes.png)
+![주황 물방울, 보라 사각형, 노란 삼각형, 파란 원.](docs/assets/guide/shapes.png)
 
 [sprout.svg](docs/assets/guide/sprout.svg) 를 저장한 뒤 **+** 를 눌러 파일을 여세요. 색상을 `#25BD88` 로 설정하고 **Happy** 를 재생하세요.
 
@@ -88,7 +88,7 @@ Bot Avatar Lab은 디자이너와 개발자가 SVG로 움직이는 캐릭터를 
 | 투명 이미지 | 반복 애니메이션 |
 | :---: | :---: |
 | <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/examples/sprout.svg) | [GIF](docs/examples/bounce.gif) |
 
 #### 내보낸 코드
 
@@ -244,6 +244,8 @@ function answer(word, attempt) {
 npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
+[다운로드 v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+
 **2. 같은 프로젝트에서 새 대화를 열고 캔버스 실행하기**
 
 > Bot Avatar Lab을 열고 캔버스를 보여 줘.
@@ -261,7 +263,7 @@ npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 <details>
 <summary>지원 클라이언트와 로컬 설정</summary>
 
-브라우저와 같은 컴퓨터에서 스킬을 불러오고 Node.js 명령을 실행할 수 있어야 합니다. `persona` MCP 서버에 연결하면 도구를 직접 호출할 수 있습니다. OpenCode의 별도 플러그인은 `/avatar` 명령도 제공합니다. 초안은 브라우저에 저장되며 에이전트가 요청한 설정과 미리 보기는 대화에 포함될 수 있습니다.
+브라우저와 같은 컴퓨터에서 스킬을 불러오고 Node.js 명령을 실행할 수 있어야 합니다. `persona` MCP 서버에 연결하면 도구를 직접 호출할 수 있습니다. OpenCode의 별도 플러그인은 `/avatar` 명령도 제공합니다. 왼쪽 위 메뉴에서 프로젝트를 만들거나 전환하세요. 변경 사항은 컴퓨터에 자동 저장됩니다. 에이전트가 요청한 설정과 미리 보기는 대화에 포함될 수 있습니다.
 
 </details>
 
@@ -270,7 +272,7 @@ npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 
 | 용도 | Export에서 선택 |
 | --- | --- |
-| 이미지 | 투명한 현재 프레임은 **PNG**, 원본 윤곽은 **SVG**. |
+| 이미지 | 투명한 현재 프레임은 **PNG**, 현재 자세의 편집 가능한 경로은 **SVG**. |
 | 영상 | 반복 **GIF** 와 **MP4** 는 흰 배경이며 **WebM** 은 투명도를 유지합니다. |
 | 앱 연동 | **Web SDK** 또는 **React** 의 `index.html` 을 오프라인으로 확인하고 앱 상태를 `idle`, `think`, `nod` 등에 연결하세요. |
 | 백업 | **JSON** 으로 캐릭터 설정과 사용자 지정 동작을 저장하세요. |

@@ -3,7 +3,7 @@
 <h1 align="center">Bot Avatar Lab</h1>
 
 <p align="center">
-  <strong>Da vida a tus personajes SVG con IA.</strong>
+  <strong>Crea tu propio avatar de bot.</strong>
 </p>
 
 <p align="center"><sub><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <strong>Español</strong> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.pt-BR.md">Português</a> · <a href="README.ru.md">Русский</a></sub></p>
@@ -29,9 +29,9 @@ Exporta una imagen o un vídeo, o integra el personaje en tu aplicación con Rea
 
 ### Elige el aspecto
 
-Elige una de las cinco formas de la barra de herramientas o importa tu propio SVG. Cambia el color y arrastra el personaje para verlo desde distintos ángulos.
+Elige una de las cuatro formas de la barra de herramientas o importa tu propio SVG. Cambia el color y arrastra el personaje para verlo desde distintos ángulos.
 
-![Gota naranja, cuadrado morado, triángulo amarillo, círculo azul y octágono rosa.](docs/assets/guide/shapes.png)
+![Gota naranja, cuadrado morado, triángulo amarillo y círculo azul.](docs/assets/guide/shapes.png)
 
 Guarda [sprout.svg](docs/assets/guide/sprout.svg) y ábrelo con **+**. Elige el color `#25BD88` y reproduce **Happy**.
 
@@ -88,7 +88,7 @@ Guarda una imagen transparente, comparte un sticker animado o controla el person
 | Imagen | Animación |
 | :---: | :---: |
 | <img src="docs/examples/sprout.png" width="240" alt="Sprout"> | <img src="docs/examples/bounce.gif" width="240" alt="Bounce"> |
-| [PNG](docs/examples/sprout.png) · [SVG](docs/assets/guide/sprout.svg) | [GIF](docs/examples/bounce.gif) |
+| [PNG](docs/examples/sprout.png) · [SVG](docs/examples/sprout.svg) | [GIF](docs/examples/bounce.gif) |
 
 #### Código exportado
 
@@ -244,6 +244,8 @@ Necesitas [Node.js 22+](https://nodejs.org/), un navegador moderno y un agente d
 npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
+[Descargar v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+
 **2. Abre el lienzo en una nueva sesión del agente en ese proyecto**
 
 > Abre Bot Avatar Lab y muéstrame el lienzo.
@@ -261,7 +263,7 @@ Si el navegador no se abre, visita la URL local que devuelve el agente.
 <details>
 <summary>Clientes compatibles y configuración local</summary>
 
-El agente debe cargar la habilidad y ejecutar Node.js en el equipo del navegador. Con el servidor MCP `persona` puede invocar las herramientas directamente. El complemento de OpenCode añade `/avatar`. Los borradores se guardan en el navegador. Los ajustes y vistas previas que solicite el agente pueden incorporarse a la conversación.
+El agente debe cargar la habilidad y ejecutar Node.js en el equipo del navegador. Con el servidor MCP `persona` puede invocar las herramientas directamente. El complemento de OpenCode añade `/avatar`. Crea proyectos o cambia de proyecto en el menú superior izquierdo. Los cambios se guardan automáticamente en tu equipo. Los ajustes y vistas previas que solicite el agente pueden incorporarse a la conversación.
 
 </details>
 
@@ -270,7 +272,7 @@ El agente debe cargar la habilidad y ejecutar Node.js en el equipo del navegador
 
 | Objetivo | Opción de Export |
 | --- | --- |
-| Imagen fija | **PNG** para el fotograma con transparencia o **SVG** para la silueta original. |
+| Imagen fija | **PNG** para el fotograma con transparencia o **SVG** para los trazados editables de la pose actual. |
 | Animación | **GIF** en bucle y **MP4** tienen fondo blanco. **WebM** conserva la transparencia. |
 | Aplicación | Con **Web SDK** o **React**, abre `index.html` sin conexión y vincula los estados a `idle`, `think` y `nod`. |
 | Copia del proyecto | **JSON** guarda los ajustes y movimientos personalizados. |
