@@ -241,8 +241,10 @@ function answer(word, attempt) {
 **1. Установите навык из папки проекта**
 
 ```bash
-npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab
 ```
+
+В терминале выберите **Project** или **Global**. В **Universal** входят Codex, Cursor, OpenCode и Gemini CLI. Пробелом отметьте другие инструменты, например Claude Code, и нажмите Enter.
 
 [Скачать v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
 

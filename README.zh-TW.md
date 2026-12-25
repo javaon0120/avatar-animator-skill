@@ -241,8 +241,10 @@ function answer(word, attempt) {
 **1. 在專案目錄下安裝技能**
 
 ```bash
-npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab
 ```
+
+在終端機依提示選擇 **Project**（目前專案）或 **Global**（全域）。**Universal** 已包含 Codex、Cursor、OpenCode 和 Gemini CLI。按空白鍵勾選 Claude Code 等其他工具，再按 Enter 確認。
 
 [下載 v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
 

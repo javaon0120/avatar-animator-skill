@@ -241,8 +241,10 @@ function answer(word, attempt) {
 **1. プロジェクトのディレクトリでスキルをインストール**
 
 ```bash
-npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab
 ```
+
+ターミナルで **Project**（現在のプロジェクト）または **Global**（全体）を選びます。**Universal** には Codex、Cursor、OpenCode、Gemini CLI が含まれます。Claude Code などはスペースキーで選択し、Enter で確定します。
 
 [ダウンロード v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
 

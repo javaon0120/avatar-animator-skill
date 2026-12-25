@@ -241,8 +241,10 @@ Você precisa de [Node.js 22+](https://nodejs.org/), um navegador moderno e um a
 **1. Instale a skill na pasta do projeto**
 
 ```bash
-npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab
 ```
+
+No terminal, escolha **Project** ou **Global**. **Universal** inclui Codex, Cursor, OpenCode e Gemini CLI. Use a barra de espaço para selecionar outros agentes, como Claude Code, e confirme com Enter.
 
 [Baixar v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
 
