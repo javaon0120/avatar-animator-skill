@@ -241,7 +241,7 @@ function answer(word, attempt) {
 **1. Установите навык из папки проекта**
 
 ```bash
-npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
 **2. Начните новый диалог с агентом в том же проекте и откройте холст**
@@ -256,7 +256,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 ## Документация
 
-[Справочник на английском](skills/avatar-animator/SKILL.md) · [Руководство на китайском](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [Сообщить о проблеме](https://github.com/javaon0120/avatar-animator-skill/issues)
+[Справочник на английском](skills/avatar-animator/SKILL.md) · [Руководство на китайском](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [Сообщить о проблеме](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>Совместимые клиенты и настройка</summary>
@@ -283,8 +283,8 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 <summary>Можно ли попробовать без ИИ?</summary>
 
 ```bash
-git clone https://github.com/javaon0120/avatar-animator-skill.git
-cd avatar-animator-skill
+git clone https://github.com/javaon0120/bot-avatar-lab.git
+cd bot-avatar-lab
 node skills/avatar-animator/persona-mcp/server.mjs --ensure
 ```
 

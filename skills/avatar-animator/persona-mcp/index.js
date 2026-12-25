@@ -16,7 +16,7 @@ export default Plugin.define({
     // The host owns the lifecycle of the local bridge and discovers its tools.
     await ctx.mcp.transform(editor => {
       const existing = editor.get('persona')
-      if (existing) throw Error('Avatar Animator 检测到已有的 persona MCP，请移除旧版 persona 配置后再启用插件。')
+      if (existing) throw Error('Bot Avatar Lab 检测到已有的 persona MCP，请移除旧版 persona 配置后再启用插件。')
       editor.set('persona', {type:'local', protocol:'legacy', command:[node, entry], environment})
     })
     const execute = async ({sessionID}) => {
@@ -31,7 +31,7 @@ export default Plugin.define({
       if (result.isError) throw Error(`无法打开内置浏览器，请打开 ${url}`)
     }
     await ctx.command.transform(editor => {
-      editor.add({name:'avatar', description:'在内置浏览器打开 Avatar Animator', execute})
+      editor.add({name:'avatar', description:'在内置浏览器打开 Bot Avatar Lab', execute})
     })
   }
 })

@@ -241,7 +241,7 @@ You’ll need [Node.js 22+](https://nodejs.org/), a modern browser, and an AI ag
 **1. Install the skill** from your project directory.
 
 ```bash
-npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
 **2. Open the canvas** in a new agent session in that project.
@@ -256,7 +256,7 @@ If the browser doesn’t open automatically, follow the local URL your agent ret
 
 ## Documentation
 
-[Skill reference](skills/avatar-animator/SKILL.md) · [中文指南](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [Report an issue](https://github.com/javaon0120/avatar-animator-skill/issues)
+[Skill reference](skills/avatar-animator/SKILL.md) · [中文指南](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [Report an issue](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>Compatible clients and local setup</summary>
@@ -285,8 +285,8 @@ Video export depends on the encoders available in your browser.
 <summary>Can I try the studio without an AI agent?</summary>
 
 ```bash
-git clone https://github.com/javaon0120/avatar-animator-skill.git
-cd avatar-animator-skill
+git clone https://github.com/javaon0120/bot-avatar-lab.git
+cd bot-avatar-lab
 node skills/avatar-animator/persona-mcp/server.mjs --ensure
 ```
 

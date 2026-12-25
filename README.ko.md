@@ -241,7 +241,7 @@ function answer(word, attempt) {
 **1. 프로젝트 폴더에서 스킬 설치하기**
 
 ```bash
-npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
 **2. 같은 프로젝트에서 새 대화를 열고 캔버스 실행하기**
@@ -256,7 +256,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 ## 문서
 
-[스킬 설명서(영어)](skills/avatar-animator/SKILL.md) · [사용 안내서(중국어)](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [문제 신고](https://github.com/javaon0120/avatar-animator-skill/issues)
+[스킬 설명서(영어)](skills/avatar-animator/SKILL.md) · [사용 안내서(중국어)](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [문제 신고](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>지원 클라이언트와 로컬 설정</summary>
@@ -283,8 +283,8 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 <summary>AI 없이도 사용할 수 있나요?</summary>
 
 ```bash
-git clone https://github.com/javaon0120/avatar-animator-skill.git
-cd avatar-animator-skill
+git clone https://github.com/javaon0120/bot-avatar-lab.git
+cd bot-avatar-lab
 node skills/avatar-animator/persona-mcp/server.mjs --ensure
 ```
 

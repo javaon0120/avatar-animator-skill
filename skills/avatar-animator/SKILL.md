@@ -1,14 +1,14 @@
 ---
 name: avatar-animator
-description: Create and animate local SVG characters with Avatar Animator. Use when the user wants to design or adjust a character's shape, material, colors, expressions, or motions, or export it as an image, video, Web SDK, or React component.
+description: Create and animate local SVG characters with Bot Avatar Lab. Use when the user wants to design or adjust a character's shape, material, colors, expressions, or motions, or export it as an image, video, Web SDK, or React component.
 compatibility: Requires Node.js 22+ and a modern browser on the same machine. Works with MCP-capable clients or local commands.
 metadata:
   version: "1.8.1"
 ---
 
-# Avatar Animator
+# Bot Avatar Lab
 
-Avatar Animator turns simple vector shapes into lively animated characters. Use it to design a character, shape its expressions and motions, and export images, videos, or embeddable code.
+Create your own bot avatar with Bot Avatar Lab. Use it to design a character, shape its expressions and motions, and export images, videos, or embeddable code.
 
 When the user says "make it ...", work directly on the live canvas and look at the actual result. If they only ask how something works, answer without changing anything. Reply in the user's language.
 

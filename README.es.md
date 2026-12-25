@@ -241,7 +241,7 @@ Necesitas [Node.js 22+](https://nodejs.org/), un navegador moderno y un agente d
 **1. Instala la habilidad desde el directorio del proyecto**
 
 ```bash
-npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
 **2. Abre el lienzo en una nueva sesión del agente en ese proyecto**
@@ -256,7 +256,7 @@ Si el navegador no se abre, visita la URL local que devuelve el agente.
 
 ## Documentación
 
-[Referencia en inglés](skills/avatar-animator/SKILL.md) · [Guía en chino](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [Informar de un problema](https://github.com/javaon0120/avatar-animator-skill/issues)
+[Referencia en inglés](skills/avatar-animator/SKILL.md) · [Guía en chino](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [Informar de un problema](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>Clientes compatibles y configuración local</summary>
@@ -283,8 +283,8 @@ La exportación de vídeo depende de los codificadores del navegador.
 <summary>¿Puedo probar el editor sin IA?</summary>
 
 ```bash
-git clone https://github.com/javaon0120/avatar-animator-skill.git
-cd avatar-animator-skill
+git clone https://github.com/javaon0120/bot-avatar-lab.git
+cd bot-avatar-lab
 node skills/avatar-animator/persona-mcp/server.mjs --ensure
 ```
 

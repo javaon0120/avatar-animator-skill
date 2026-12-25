@@ -241,7 +241,7 @@ function answer(word, attempt) {
 **1. プロジェクトのディレクトリでスキルをインストール**
 
 ```bash
-npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
 **2. 同じプロジェクトで新しい会話を始め、キャンバスを開く**
@@ -256,7 +256,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 ## ドキュメント
 
-[スキル仕様（英語）](skills/avatar-animator/SKILL.md) · [操作ガイド（中国語）](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [問題を報告](https://github.com/javaon0120/avatar-animator-skill/issues)
+[スキル仕様（英語）](skills/avatar-animator/SKILL.md) · [操作ガイド（中国語）](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [問題を報告](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>対応クライアントとローカル設定</summary>
@@ -283,8 +283,8 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 <summary>AI なしでも試せますか？</summary>
 
 ```bash
-git clone https://github.com/javaon0120/avatar-animator-skill.git
-cd avatar-animator-skill
+git clone https://github.com/javaon0120/bot-avatar-lab.git
+cd bot-avatar-lab
 node skills/avatar-animator/persona-mcp/server.mjs --ensure
 ```
 

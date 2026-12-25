@@ -241,7 +241,7 @@ function answer(word, attempt) {
 **1. 在项目目录下安装技能**
 
 ```bash
-npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
 **2. 在该项目中新建对话，打开画布**
@@ -256,7 +256,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 ## 文档
 
-[技能说明（英文）](skills/avatar-animator/SKILL.md) · [中文使用指南](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [报告问题](https://github.com/javaon0120/avatar-animator-skill/issues)
+[技能说明（英文）](skills/avatar-animator/SKILL.md) · [中文使用指南](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [报告问题](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>兼容的客户端与本地设置</summary>
@@ -283,8 +283,8 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 <summary>可以不用 AI 试用吗？</summary>
 
 ```bash
-git clone https://github.com/javaon0120/avatar-animator-skill.git
-cd avatar-animator-skill
+git clone https://github.com/javaon0120/bot-avatar-lab.git
+cd bot-avatar-lab
 node skills/avatar-animator/persona-mcp/server.mjs --ensure
 ```
 

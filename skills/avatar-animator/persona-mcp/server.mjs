@@ -41889,7 +41889,7 @@ var frame = {
 };
 var tools = {
   start_studio: {
-    description: "Start or reuse Avatar Animator, open the local canvas if needed, and verify it in one call. For launch-only requests return the URL and readiness directly.",
+    description: "Start or reuse Bot Avatar Lab, open the local canvas if needed, and verify it in one call. For launch-only requests return the URL and readiness directly.",
     schema: external_exports.strictObject({})
   },
   get_canvas: {
@@ -42243,7 +42243,7 @@ var package_default = {
 };
 
 // server.mjs
-if (Number(process.versions.node.split(".")[0]) < 22) throw Error("Avatar Animator \u9700\u8981 Node.js 22 \u6216\u66F4\u9AD8\u7248\u672C\u3002");
+if (Number(process.versions.node.split(".")[0]) < 22) throw Error("Bot Avatar Lab \u9700\u8981 Node.js 22 \u6216\u66F4\u9AD8\u7248\u672C\u3002");
 var mode = process.argv[2];
 if (mode === "--url" || mode === "--ensure") {
   if (mode === "--ensure" && !running) await startBackground(import.meta.url, port);
@@ -42281,7 +42281,7 @@ if (mode === "--url" || mode === "--ensure") {
   ]);
   let local = await bridge();
   const mcp = new McpServer2({ name: "persona", version: package_default.version }, {
-    instructions: `Avatar Animator controls the live SVG character at ${url2}. For launch open ${url2} in the session browser when available, otherwise use start_studio once. For editing read get_canvas, and if disconnected open the canvas. Keep the existing character unless asked to change it. Adjust only requested fields with update_canvas. Use loop:true for continuous playback. Peek=user_shy_turn, Acknowledge=user_got_it, Doze=user_drowsy_startle. Use expression:auto and gaze:auto for free facial animation unless the user wants overrides. Use save_expression and save_motion to create original performances. Inspect get_design before edits, use edit_keyframe for local revisions. Check representative frames with capture_canvas. Save named versions via project. No extra Skill is required.`
+    instructions: `Bot Avatar Lab controls the live SVG character at ${url2}. For launch open ${url2} in the session browser when available, otherwise use start_studio once. For editing read get_canvas, and if disconnected open the canvas. Keep the existing character unless asked to change it. Adjust only requested fields with update_canvas. Use loop:true for continuous playback. Peek=user_shy_turn, Acknowledge=user_got_it, Doze=user_drowsy_startle. Use expression:auto and gaze:auto for free facial animation unless the user wants overrides. Use save_expression and save_motion to create original performances. Inspect get_design before edits, use edit_keyframe for local revisions. Check representative frames with capture_canvas. Save named versions via project. No extra Skill is required.`
   });
   for (const [name, { description, schema }] of Object.entries(tools)) {
     mcp.registerTool(name, { description, inputSchema: schema, annotations: { readOnlyHint: ["get_canvas", "get_design", "capture_canvas"].includes(name), openWorldHint: false } }, async (args) => {

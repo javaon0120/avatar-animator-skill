@@ -241,7 +241,7 @@ Il vous faut [Node.js 22+](https://nodejs.org/), un navigateur récent et un age
 **1. Installez la compétence depuis le dossier du projet**
 
 ```bash
-npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
 **2. Ouvrez la zone de dessin dans une nouvelle session du même projet**
@@ -256,7 +256,7 @@ Si le navigateur ne s’ouvre pas, suivez l’URL locale fournie par l’agent.
 
 ## Documentation
 
-[Référence en anglais](skills/avatar-animator/SKILL.md) · [Guide en chinois](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [Signaler un problème](https://github.com/javaon0120/avatar-animator-skill/issues)
+[Référence en anglais](skills/avatar-animator/SKILL.md) · [Guide en chinois](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [Signaler un problème](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>Clients compatibles et configuration locale</summary>
@@ -283,8 +283,8 @@ L’export vidéo dépend des encodeurs disponibles dans votre navigateur.
 <summary>Puis-je essayer le studio sans IA ?</summary>
 
 ```bash
-git clone https://github.com/javaon0120/avatar-animator-skill.git
-cd avatar-animator-skill
+git clone https://github.com/javaon0120/bot-avatar-lab.git
+cd bot-avatar-lab
 node skills/avatar-animator/persona-mcp/server.mjs --ensure
 ```
 

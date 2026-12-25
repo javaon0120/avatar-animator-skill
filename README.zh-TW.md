@@ -241,7 +241,7 @@ function answer(word, attempt) {
 **1. 在專案目錄下安裝技能**
 
 ```bash
-npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
+npx skills add javaon0120/bot-avatar-lab --skill avatar-animator
 ```
 
 **2. 在該專案中建立對話，開啟畫布**
@@ -256,7 +256,7 @@ npx skills add javaon0120/avatar-animator-skill --skill avatar-animator
 
 ## 文件
 
-[技能說明（英文）](skills/avatar-animator/SKILL.md) · [中文使用指南](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/avatar-animator-skill/avatar-animator) · [報告問題](https://github.com/javaon0120/avatar-animator-skill/issues)
+[技能說明（英文）](skills/avatar-animator/SKILL.md) · [中文使用指南](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [報告問題](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>相容的用戶端與本機設定</summary>
@@ -283,8 +283,8 @@ AI 助理需要能載入技能，並在瀏覽器所在的電腦上執行 Node.js
 <summary>可以不用 AI 試用嗎？</summary>
 
 ```bash
-git clone https://github.com/javaon0120/avatar-animator-skill.git
-cd avatar-animator-skill
+git clone https://github.com/javaon0120/bot-avatar-lab.git
+cd bot-avatar-lab
 node skills/avatar-animator/persona-mcp/server.mjs --ensure
 ```
 
